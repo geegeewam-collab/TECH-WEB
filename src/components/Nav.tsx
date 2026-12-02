@@ -61,27 +61,29 @@ export default function Nav() {
         </button>
       </div>
 
-      <div className={styles.overlay} role="dialog" aria-modal="true" hidden={!open}>
-        <nav className={styles.overlayLinks} aria-label="Mobile">
-          {site.nav.map((item) => (
+      {open && (
+        <div className={styles.overlay} role="dialog" aria-modal="true">
+          <nav className={styles.overlayLinks} aria-label="Mobile">
+            {site.nav.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={styles.overlayLink}
+                onClick={() => setOpen(false)}
+              >
+                {item.label}
+              </Link>
+            ))}
             <Link
-              key={item.href}
-              href={item.href}
-              className={styles.overlayLink}
+              href="/contact"
+              className={styles.overlayCta}
               onClick={() => setOpen(false)}
             >
-              {item.label}
+              Let&apos;s talk
             </Link>
-          ))}
-          <Link
-            href="/contact"
-            className={styles.overlayCta}
-            onClick={() => setOpen(false)}
-          >
-            Let&apos;s talk
-          </Link>
-        </nav>
-      </div>
+          </nav>
+        </div>
+      )}
     </header>
   );
 }
