@@ -1,21 +1,58 @@
-/* Cream "room" — the 20% in the 70/20/10 palette */
+/* Terracotta "room" — Geegee's signature colour, owned by no other brand */
 .section {
   position: relative;
   padding-block: clamp(5rem, 11vw, 10rem);
-  background: var(--cream);
-  color: var(--obsidian);
+  background: var(--terracotta);
+  color: var(--cream-strong);
+  overflow: hidden;
+}
+
+/* faint technical grid inside the terracotta */
+.section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      rgba(25, 25, 25, 0.1) 1px,
+      transparent 1px
+    ),
+    linear-gradient(90deg, rgba(25, 25, 25, 0.1) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
+  -webkit-mask-image: radial-gradient(
+    ellipse at 70% 30%,
+    #000 10%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.inner {
+  position: relative;
 }
 
 .section h2,
 .section h3 {
-  color: var(--obsidian);
+  color: var(--cream-strong);
+}
+
+/* re-colour shared technical elements for the terracotta ground */
+.section :global(.label) {
+  color: var(--cream-strong);
+}
+.section :global(.label-index) {
+  color: rgba(25, 25, 25, 0.55);
+}
+.section :global(.tick)::before,
+.section :global(.tick)::after {
+  color: rgba(25, 25, 25, 0.5);
 }
 
 .line {
   font-size: var(--step-3);
   font-weight: 500;
   max-width: 20ch;
-  margin-top: 1rem;
+  margin-top: 1.2rem;
 }
 
 .pillars {
@@ -27,7 +64,7 @@
 }
 
 .pillar {
-  border-top: 1px solid rgba(25, 25, 25, 0.16);
+  border-top: 1px solid rgba(241, 233, 221, 0.35);
   padding-top: 1.6rem;
 }
 
@@ -35,7 +72,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--terracotta);
+  color: var(--obsidian);
 }
 
 .name {
@@ -45,7 +82,7 @@
 }
 
 .outcome {
-  color: #5c5148; /* warm dark taupe — readable on cream */
+  color: var(--cream-strong);
   font-size: var(--step-1);
   line-height: 1.5;
   max-width: 34ch;

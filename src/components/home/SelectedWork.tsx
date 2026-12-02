@@ -1,14 +1,15 @@
 import Link from "next/link";
 import { featuredProjects } from "@/content/work";
 import Reveal from "@/components/Reveal";
+import SectionLabel from "@/components/SectionLabel";
 import styles from "./SelectedWork.module.css";
 
 export default function SelectedWork() {
   return (
     <section className={styles.section} aria-labelledby="work-heading">
-      <div className={`container ${styles.head}`}>
+      <div className={`container tick ${styles.head}`}>
         <Reveal>
-          <p className="eyebrow">Selected work</p>
+          <SectionLabel index="03">Selected work</SectionLabel>
           <h2 id="work-heading" className={styles.title}>
             Proof, not promises.
           </h2>

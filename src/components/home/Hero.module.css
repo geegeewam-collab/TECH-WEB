@@ -91,11 +91,31 @@
   transform: translateX(3px);
 }
 
+/* technical meta strip along the bottom of the hero */
+.meta {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) 1s forwards;
+  z-index: 1;
+}
+
 .scrollCue {
   position: absolute;
   bottom: 2rem;
-  left: 50%;
-  transform: translateX(-50%);
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -127,6 +147,7 @@
   .kicker,
   .line,
   .actions,
+  .meta,
   .scrollCue {
     opacity: 1;
     transform: none;
@@ -136,6 +157,9 @@
 
 @media (max-width: 760px) {
   .scrollCue {
+    display: none;
+  }
+  .meta span:last-child {
     display: none;
   }
 }

@@ -3,6 +3,7 @@ import { home } from "@/content/home";
 import { orderedVentures } from "@/content/ventures";
 import type { WorkStatus } from "@/content/types";
 import Reveal from "@/components/Reveal";
+import SectionLabel from "@/components/SectionLabel";
 import styles from "./VenturesTeaser.module.css";
 
 const statusLabel: Record<WorkStatus, string> = {
@@ -16,9 +17,9 @@ export default function VenturesTeaser() {
 
   return (
     <section className={styles.section} aria-labelledby="ventures-heading">
-      <div className="container">
+      <div className="container tick">
         <Reveal className={styles.head}>
-          <p className="eyebrow">Ventures</p>
+          <SectionLabel index="04">Ventures</SectionLabel>
           <h2 id="ventures-heading" className={styles.headline}>
             {headline}
           </h2>

@@ -8,7 +8,7 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <div className={`container ${styles.inner}`}>
+      <div className={`container tick ${styles.inner}`}>
         <p className={styles.kicker}>{kicker}</p>
 
         <h1 id="hero-heading" className={styles.headline}>
@@ -28,6 +28,11 @@ export default function Hero() {
             {ctaLabel}
           </Link>
         </div>
+      </div>
+
+      <div className={`container ${styles.meta}`} aria-hidden="true">
+        <span>Nairobi · 1.2921° S, 36.8219° E</span>
+        <span>Product studio · Est. Nairobi</span>
       </div>
 
       <div className={styles.scrollCue} aria-hidden="true">
