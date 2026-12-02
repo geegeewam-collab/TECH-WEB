@@ -6,7 +6,7 @@ export const ventures: Venture[] = [
   {
     slug: "nfly",
     name: "NFLY",
-    what: "Tap-to-pay on the everyday places money changes hands.",
+    what: "Tap or scan to pay — M-Pesa on the everyday places money changes hands.",
     status: "in-development",
     url: "",
     order: 1,

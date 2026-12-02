@@ -15,17 +15,6 @@ export const projects: Project[] = [
     draft: true,
   },
   {
-    slug: "paybolt",
-    name: "PayBolt",
-    outcome: "Getting paid instantly, over M-Pesa.",
-    tags: ["Payments", "M-Pesa", "Daraja"],
-    status: "live",
-    liveUrl: "",
-    featured: true,
-    order: 2,
-    draft: true,
-  },
-  {
     slug: "frameworx",
     name: "FrameWorx",
     outcome: "Delivered photographers' galleries, client-ready.",
@@ -43,8 +32,8 @@ export const projects: Project[] = [
     tags: ["Hospitality", "SaaS", "Supabase"],
     status: "live",
     liveUrl: "",
-    featured: false,
-    order: 4,
+    featured: true,
+    order: 2,
     draft: true,
   },
 ];
