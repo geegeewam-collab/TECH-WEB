@@ -2,6 +2,7 @@
   "use strict";
   document.documentElement.classList.remove("no-js");
 
+  /* ── Mobile menu ── */
   const menuButton = document.querySelector("[data-menu-toggle]");
   const nav = document.querySelector("[data-primary-nav]");
 
@@ -18,26 +19,24 @@
       document.body.classList.toggle("menu-open", willOpen);
     });
     nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
-    document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape") closeMenu();
-    });
-    document.addEventListener("click", (event) => {
-      if (!nav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeMenu(); });
+    document.addEventListener("click", (e) => {
+      if (!nav.contains(e.target) && !menuButton.contains(e.target)) closeMenu();
     });
   }
 
-  // Mark the current navigation destination without relying on client-side routing.
-  const currentPath = window.location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+  /* ── Active nav link ── */
+  const currentPath = location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
   document.querySelectorAll("[data-nav-link]").forEach((link) => {
-    const target = new URL(link.href, window.location.origin).pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+    const target = new URL(link.href, location.origin).pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
     if (target === currentPath || (target !== "/" && currentPath.startsWith(target + "/"))) {
       link.setAttribute("aria-current", "page");
     }
   });
 
-  // Small reveal transitions; content remains visible when reduced motion is enabled.
+  /* ── Scroll reveal ── */
   const revealItems = document.querySelectorAll(".reveal");
-  if ("IntersectionObserver" in window && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if ("IntersectionObserver" in window && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -45,28 +44,37 @@
           obs.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12, rootMargin: "0px 0px -35px 0px" });
+    }, { threshold: 0.1, rootMargin: "0px 0px -40px 0px" });
     revealItems.forEach((item) => observer.observe(item));
   } else {
     revealItems.forEach((item) => item.classList.add("is-visible"));
   }
 
-  // Portfolio filters are progressive enhancement: every project is visible by default.
-  const filterButtons = document.querySelectorAll("[data-filter]");
-  const projectCards = document.querySelectorAll("[data-project-card]");
-  filterButtons.forEach((button) => {
-    button.addEventListener("click", () => {
-      const filter = button.getAttribute("data-filter");
-      filterButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-      projectCards.forEach((card) => {
-        const categories = (card.getAttribute("data-category") || "").split(" ");
-        card.hidden = filter !== "all" && !categories.includes(filter);
-      });
-    });
-  });
-
-  // Footer year is maintained automatically.
+  /* ── Footer year ── */
   document.querySelectorAll("[data-current-year]").forEach((node) => {
     node.textContent = String(new Date().getFullYear());
   });
+
+  /* ── Ticker pause on hover ── */
+  document.querySelectorAll(".ticker-track").forEach((track) => {
+    track.addEventListener("mouseenter", () => { track.style.animationPlayState = "paused"; });
+    track.addEventListener("mouseleave", () => { track.style.animationPlayState = "running"; });
+  });
+
+  /* ── Navbar scroll state ── */
+  let ticking = false;
+  const header = document.querySelector(".nav-shell");
+  if (header) {
+    window.addEventListener("scroll", () => {
+      if (!ticking) {
+        requestAnimationFrame(() => {
+          header.style.borderColor = scrollY > 60
+            ? "rgba(245,240,235,.14)"
+            : "";
+          ticking = false;
+        });
+        ticking = true;
+      }
+    }, { passive: true });
+  }
 })();
