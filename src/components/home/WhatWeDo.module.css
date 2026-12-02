@@ -1,6 +1,14 @@
+/* Cream "room" — the 20% in the 70/20/10 palette */
 .section {
-  padding-block: clamp(4.5rem, 10vw, 9rem);
-  border-top: 1px solid var(--hairline);
+  position: relative;
+  padding-block: clamp(5rem, 11vw, 10rem);
+  background: var(--cream);
+  color: var(--obsidian);
+}
+
+.section h2,
+.section h3 {
+  color: var(--obsidian);
 }
 
 .line {
@@ -19,7 +27,7 @@
 }
 
 .pillar {
-  border-top: 1px solid var(--hairline);
+  border-top: 1px solid rgba(25, 25, 25, 0.16);
   padding-top: 1.6rem;
 }
 
@@ -37,10 +45,15 @@
 }
 
 .outcome {
-  color: var(--muted);
+  color: #5c5148; /* warm dark taupe — readable on cream */
   font-size: var(--step-1);
   line-height: 1.5;
   max-width: 34ch;
+}
+
+.section ::selection {
+  background: var(--obsidian);
+  color: var(--cream);
 }
 
 @media (max-width: 760px) {
