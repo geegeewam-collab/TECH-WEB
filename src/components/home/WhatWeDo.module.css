@@ -1,0 +1,51 @@
+.section {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.line {
+  font-size: var(--step-3);
+  font-weight: 500;
+  max-width: 20ch;
+  margin-top: 1rem;
+}
+
+.pillars {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.pillar {
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.6rem;
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--terracotta);
+}
+
+.name {
+  font-size: var(--step-4);
+  font-weight: 500;
+  margin: 0.6rem 0 1rem;
+}
+
+.outcome {
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  max-width: 34ch;
+}
+
+@media (max-width: 760px) {
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 2.4rem;
+  }
+}

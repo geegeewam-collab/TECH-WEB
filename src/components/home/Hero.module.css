@@ -1,0 +1,141 @@
+.hero {
+  position: relative;
+  min-height: calc(100dvh - 72px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* subtle terracotta glow + grain atmosphere */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: 50%;
+  width: min(140vw, 1100px);
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(166, 83, 61, 0.16) 0%,
+    rgba(166, 83, 61, 0) 62%
+  );
+  pointer-events: none;
+  z-index: 0;
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3rem, 10vh, 7rem);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  opacity: 0;
+  animation: rise 0.7s var(--ease-out) forwards;
+  animation-delay: 0.05s;
+}
+
+.headline {
+  font-size: var(--step-5);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  max-width: 16ch;
+}
+
+.line {
+  display: block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  animation: rise 0.8s var(--ease-out) forwards;
+}
+
+.accentLine {
+  color: var(--terracotta);
+}
+
+.actions {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step-0);
+  color: var(--cream-strong);
+  padding: 0.85rem 1.7rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.cta::after {
+  content: "→";
+  transition: transform 0.3s var(--ease);
+}
+.cta:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+}
+.cta:hover::after {
+  transform: translateX(3px);
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) 0.9s forwards;
+}
+.scrollText {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.scrollLine {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(to bottom, var(--terracotta), transparent);
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kicker,
+  .line,
+  .actions,
+  .scrollCue {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .scrollCue {
+    display: none;
+  }
+}

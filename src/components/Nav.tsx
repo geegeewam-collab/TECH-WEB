@@ -1,0 +1,87 @@
+"use client";
+
+import Link from "next/link";
+import { useEffect, useState } from "react";
+import Logo from "./Logo";
+import { site } from "@/content/site";
+import styles from "./Nav.module.css";
+
+export default function Nav() {
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 40);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, []);
+
+  // lock scroll when the mobile overlay is open
+  useEffect(() => {
+    document.body.style.overflow = open ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [open]);
+
+  return (
+    <header
+      className={`${styles.nav} ${scrolled ? styles.scrolled : ""}`}
+      data-open={open}
+    >
+      <div className={`container ${styles.inner}`}>
+        <Logo />
+
+        <nav className={styles.links} aria-label="Primary">
+          {site.nav.map((item) => (
+            <Link key={item.href} href={item.href} className={styles.link}>
+              {item.label}
+            </Link>
+          ))}
+          <Link href="/contact" className={styles.cta}>
+            Let&apos;s talk
+          </Link>
+        </nav>
+
+        <button
+          className={styles.toggle}
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          onClick={() => setOpen((v) => !v)}
+        >
+          <span className={styles.bar} />
+          <span className={styles.bar} />
+        </button>
+      </div>
+
+      <div className={styles.overlay} role="dialog" aria-modal="true" hidden={!open}>
+        <nav className={styles.overlayLinks} aria-label="Mobile">
+          {site.nav.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.overlayLink}
+              onClick={() => setOpen(false)}
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="/contact"
+            className={styles.overlayCta}
+            onClick={() => setOpen(false)}
+          >
+            Let&apos;s talk
+          </Link>
+        </nav>
+      </div>
+    </header>
+  );
+}

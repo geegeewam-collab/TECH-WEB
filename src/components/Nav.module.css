@@ -1,0 +1,116 @@
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  transition: background 0.4s var(--ease), border-color 0.4s var(--ease),
+    backdrop-filter 0.4s var(--ease);
+  border-bottom: 1px solid transparent;
+}
+
+.scrolled {
+  background: rgba(25, 25, 25, 0.72);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom-color: var(--hairline);
+}
+
+.inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 72px;
+}
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.1rem, 2vw, 2.2rem);
+}
+
+.link {
+  font-size: var(--step--1);
+  letter-spacing: 0.01em;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+.link:hover {
+  color: var(--cream);
+}
+
+.cta {
+  font-size: var(--step--1);
+  color: var(--cream-strong);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+}
+.cta:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+}
+
+/* mobile toggle */
+.toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  padding: 8px;
+}
+.bar {
+  width: 24px;
+  height: 1.5px;
+  background: var(--cream);
+  transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
+}
+.nav[data-open="true"] .bar:nth-child(1) {
+  transform: translateY(6.5px) rotate(45deg);
+}
+.nav[data-open="true"] .bar:nth-child(2) {
+  transform: translateY(-6.5px) rotate(-45deg);
+}
+
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--obsidian);
+  display: grid;
+  place-items: center;
+  z-index: 40;
+}
+
+.overlayLinks {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.6rem;
+}
+.overlayLink {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  color: var(--cream-strong);
+}
+.overlayLink:hover {
+  color: var(--terracotta);
+}
+.overlayCta {
+  margin-top: 1rem;
+  font-size: var(--step-0);
+  color: var(--cream-strong);
+  padding: 0.7rem 1.6rem;
+  border: 1px solid var(--terracotta);
+  border-radius: 999px;
+  background: var(--terracotta-soft);
+}
+
+@media (max-width: 760px) {
+  .links {
+    display: none;
+  }
+  .toggle {
+    display: flex;
+  }
+}
