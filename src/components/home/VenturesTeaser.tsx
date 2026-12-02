@@ -17,9 +17,9 @@ export default function VenturesTeaser() {
 
   return (
     <section className={styles.section} aria-labelledby="ventures-heading">
-      <div className="container tick">
+      <div className="container">
         <Reveal className={styles.head}>
-          <SectionLabel index="04">Ventures</SectionLabel>
+          <SectionLabel>Ventures</SectionLabel>
           <h2 id="ventures-heading" className={styles.headline}>
             {headline}
           </h2>

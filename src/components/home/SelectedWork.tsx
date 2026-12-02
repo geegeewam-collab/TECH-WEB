@@ -7,9 +7,9 @@ import styles from "./SelectedWork.module.css";
 export default function SelectedWork() {
   return (
     <section className={styles.section} aria-labelledby="work-heading">
-      <div className={`container tick ${styles.head}`}>
+      <div className={`container ${styles.head}`}>
         <Reveal>
-          <SectionLabel index="03">Selected work</SectionLabel>
+          <SectionLabel>Selected work</SectionLabel>
           <h2 id="work-heading" className={styles.title}>
             Proof, not promises.
           </h2>

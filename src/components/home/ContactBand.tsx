@@ -8,7 +8,7 @@ export default function ContactBand() {
 
   return (
     <section className={styles.section} aria-labelledby="contact-band-heading">
-      <div className={`container tick ${styles.inner}`}>
+      <div className={`container ${styles.inner}`}>
         <Reveal>
           <h2 id="contact-band-heading" className={styles.line}>
             {line}

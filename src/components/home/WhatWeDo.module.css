@@ -1,101 +1,44 @@
-/* Terracotta "room" — Geegee's signature colour, owned by no other brand */
 .section {
-  position: relative;
-  padding-block: clamp(5rem, 11vw, 10rem);
-  background: var(--terracotta);
-  color: var(--cream-strong);
-  overflow: hidden;
-}
-
-/* faint technical grid inside the terracotta */
-.section::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background-image: linear-gradient(
-      rgba(25, 25, 25, 0.1) 1px,
-      transparent 1px
-    ),
-    linear-gradient(90deg, rgba(25, 25, 25, 0.1) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse at 70% 30%, #000 10%, transparent 70%);
-  -webkit-mask-image: radial-gradient(
-    ellipse at 70% 30%,
-    #000 10%,
-    transparent 70%
-  );
-  pointer-events: none;
-}
-
-.inner {
-  position: relative;
-}
-
-.section h2,
-.section h3 {
-  color: var(--cream-strong);
-}
-
-/* re-colour shared technical elements for the terracotta ground */
-.section :global(.label) {
-  color: var(--cream-strong);
-}
-.section :global(.label-index) {
-  color: rgba(25, 25, 25, 0.55);
-}
-.section :global(.tick)::before,
-.section :global(.tick)::after {
-  color: rgba(25, 25, 25, 0.5);
+  padding-block: clamp(6rem, 14vw, 12rem);
 }
 
 .line {
   font-size: var(--step-3);
-  font-weight: 500;
-  max-width: 20ch;
-  margin-top: 1.2rem;
+  font-weight: 400;
+  max-width: 22ch;
 }
 
 .pillars {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(2rem, 5vw, 4rem);
-  margin-top: clamp(3rem, 6vw, 5rem);
-}
-
-.pillar {
-  border-top: 1px solid rgba(241, 233, 221, 0.35);
-  padding-top: 1.6rem;
+  gap: clamp(3rem, 7vw, 6rem);
+  margin-top: clamp(4rem, 8vw, 6.5rem);
 }
 
 .index {
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--obsidian);
+  color: var(--terracotta); /* the one clay accent in this section */
 }
 
 .name {
   font-size: var(--step-4);
-  font-weight: 500;
-  margin: 0.6rem 0 1rem;
+  font-weight: 400;
+  margin: 0.8rem 0 1.1rem;
 }
 
 .outcome {
-  color: var(--cream-strong);
+  color: var(--muted);
   font-size: var(--step-1);
-  line-height: 1.5;
+  line-height: 1.55;
   max-width: 34ch;
-}
-
-.section ::selection {
-  background: var(--obsidian);
-  color: var(--cream);
 }
 
 @media (max-width: 760px) {
   .pillars {
     grid-template-columns: 1fr;
-    gap: 2.4rem;
+    gap: 3rem;
   }
 }

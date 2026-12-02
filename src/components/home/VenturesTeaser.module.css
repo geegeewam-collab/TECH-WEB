@@ -1,6 +1,5 @@
 .section {
   padding-block: clamp(4.5rem, 10vw, 9rem);
-  border-top: 1px solid var(--hairline);
 }
 
 .head {
@@ -33,7 +32,7 @@
   min-height: 300px;
   padding: clamp(1.6rem, 3vw, 2.4rem);
   background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
-  border: 1px solid var(--hairline);
+  border: 1px solid rgba(240, 234, 224, 0.04);
   border-radius: var(--radius);
   overflow: hidden;
   transition: border-color 0.4s var(--ease), transform 0.4s var(--ease),
@@ -53,7 +52,7 @@
   pointer-events: none;
 }
 .card:hover {
-  border-color: rgba(166, 83, 61, 0.55);
+  border-color: rgba(240, 234, 224, 0.1);
   transform: translateY(-4px);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
 }
@@ -70,10 +69,7 @@
   font-size: 0.68rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
+  color: var(--dim);
 }
 .dot {
   width: 6px;

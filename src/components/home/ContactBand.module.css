@@ -1,6 +1,5 @@
 .section {
   padding-block: clamp(5rem, 12vw, 11rem);
-  border-top: 1px solid var(--hairline);
   position: relative;
   overflow: hidden;
 }

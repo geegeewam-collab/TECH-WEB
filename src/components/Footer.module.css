@@ -1,5 +1,4 @@
 .footer {
-  border-top: 1px solid var(--hairline);
   background: var(--bg-raised);
   margin-top: clamp(4rem, 8vw, 9rem);
 }

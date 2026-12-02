@@ -11,7 +11,7 @@
   background: rgba(25, 25, 25, 0.9);
   backdrop-filter: saturate(140%) blur(20px);
   -webkit-backdrop-filter: saturate(140%) blur(20px);
-  border-bottom-color: var(--hairline);
+  border-bottom-color: rgba(240, 234, 224, 0.04);
 }
 
 .inner {
@@ -40,14 +40,14 @@
 .cta {
   font-size: var(--step--1);
   color: var(--cream-strong);
-  padding: 0.5rem 1rem;
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  transition: border-color 0.25s var(--ease), background 0.25s var(--ease);
+  transition: color 0.25s var(--ease);
+}
+.cta::after {
+  content: " →";
+  color: var(--terracotta);
 }
 .cta:hover {
-  border-color: var(--terracotta);
-  background: var(--terracotta-soft);
+  color: var(--cream);
 }
 
 /* mobile toggle */

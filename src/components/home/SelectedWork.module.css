@@ -1,6 +1,5 @@
 .section {
   padding-block: clamp(4.5rem, 10vw, 9rem);
-  border-top: 1px solid var(--hairline);
 }
 
 .head {
@@ -15,11 +14,8 @@
   list-style: none;
 }
 
-.row {
-  border-top: 1px solid var(--hairline);
-}
-.row:last-of-type {
-  border-bottom: 1px solid var(--hairline);
+.row + .row {
+  border-top: 1px solid rgba(240, 234, 224, 0.05);
 }
 
 .rowLink {
@@ -55,17 +51,17 @@
   list-style: none;
   display: flex;
   flex-wrap: wrap;
-  gap: 0.5rem;
 }
 .tag {
   font-family: var(--font-mono);
   font-size: 0.68rem;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--muted);
-  border: 1px solid var(--hairline);
-  border-radius: 999px;
-  padding: 0.3rem 0.75rem;
+  color: var(--dim);
+}
+.tag + .tag::before {
+  content: "·";
+  margin-inline: 0.6rem;
 }
 
 /* placeholder product panel — floats on obsidian with a soft shadow */
@@ -73,7 +69,6 @@
   aspect-ratio: 16 / 10;
   border-radius: var(--radius);
   background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
-  border: 1px solid var(--hairline);
   box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.8);
   display: grid;
   place-items: center;
