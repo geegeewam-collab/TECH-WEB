@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { home } from "@/content/home";
+import HeroLight from "./HeroLight";
 import styles from "./Hero.module.css";
 
 export default function Hero() {
@@ -8,6 +9,7 @@ export default function Hero() {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
+      <HeroLight />
       <div className={`container ${styles.inner}`}>
         <p className={styles.kicker}>{kicker}</p>
 
@@ -15,10 +17,19 @@ export default function Hero() {
           {headlineLines.map((line, i) => (
             <span
               key={line}
-              className={`${styles.line} ${i === last ? styles.accentLine : ""}`}
+              className={styles.line}
               style={{ animationDelay: `${0.15 + i * 0.12}s` }}
             >
-              {line}
+              {i === last ? (
+                <>
+                  {line.slice(0, line.lastIndexOf(" ") + 1)}
+                  <em className={styles.accent}>
+                    {line.slice(line.lastIndexOf(" ") + 1)}
+                  </em>
+                </>
+              ) : (
+                line
+              )}
             </span>
           ))}
         </h1>

@@ -6,22 +6,28 @@
   overflow: hidden;
 }
 
-/* subtle terracotta glow + grain atmosphere */
-.hero::before {
-  content: "";
+/* signature moment — light that follows the cursor (HeroLight.tsx) */
+.light {
+  --x: 62%;
+  --y: 40%;
   position: absolute;
-  top: -20%;
-  left: 50%;
-  width: min(140vw, 1100px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(166, 83, 61, 0.16) 0%,
-    rgba(166, 83, 61, 0) 62%
-  );
-  pointer-events: none;
+  inset: 0;
   z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    min(70vw, 720px) circle at var(--x) var(--y),
+    rgba(166, 83, 61, 0.2) 0%,
+    rgba(166, 83, 61, 0.07) 38%,
+    rgba(166, 83, 61, 0) 70%
+  );
+  opacity: 0;
+  animation: fadeIn 1.6s var(--ease-out) 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
 }
 
 .inner {
@@ -43,11 +49,10 @@
 }
 
 .headline {
-  font-size: var(--step-5);
+  font-size: clamp(2.7rem, 1.5rem + 5vw, 5.5rem);
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.03em;
-  max-width: 16ch;
 }
 
 .line {
@@ -57,7 +62,9 @@
   animation: rise 0.8s var(--ease-out) forwards;
 }
 
-.accentLine {
+/* the one clay accent in the hero — a single word */
+.accent {
+  font-style: italic;
   color: var(--terracotta);
 }
 

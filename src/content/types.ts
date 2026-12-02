@@ -49,6 +49,9 @@ export interface Project {
   tags: string[];
   status: WorkStatus;
   liveUrl?: string;
+  /** Product screens for the cinematic showcase, e.g. "/work/arverdor/1.webp".
+   *  Empty → art-directed stand-in screens are shown instead. */
+  screens?: string[];
   featured: boolean; // show on homepage
   order: number;
   draft?: boolean; // placeholder copy pending Grifo's final content
