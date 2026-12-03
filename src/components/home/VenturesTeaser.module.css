@@ -1,0 +1,118 @@
+.section {
+  padding-block: clamp(4.5rem, 10vw, 9rem);
+}
+
+.head {
+  max-width: 44ch;
+}
+.headline {
+  font-size: var(--step-4);
+  font-weight: 500;
+  margin: 1rem 0 1.2rem;
+}
+.support {
+  color: var(--muted);
+  font-size: var(--step-1);
+  max-width: 40ch;
+}
+
+.grid {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1rem, 2.5vw, 1.75rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 300px;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
+  border: 1px solid rgba(240, 234, 224, 0.04);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 85% 0%,
+    rgba(166, 83, 61, 0.14),
+    transparent 55%
+  );
+  opacity: 0.6;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.card:hover {
+  border-color: rgba(240, 234, 224, 0.1);
+  transform: translateY(-4px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.85);
+}
+.card:hover::after {
+  opacity: 1;
+}
+
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--terracotta);
+}
+
+.name {
+  font-size: var(--step-3);
+  font-weight: 500;
+  margin: auto 0 0.7rem;
+  padding-top: 2.5rem;
+}
+.what {
+  color: var(--muted);
+  font-size: var(--step-0);
+  max-width: 34ch;
+}
+
+.go {
+  margin-top: 1.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  transition: color 0.25s var(--ease);
+}
+.go span {
+  display: inline-block;
+  color: var(--terracotta);
+  transition: transform 0.3s var(--ease);
+}
+.card:hover .go span {
+  transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .card {
+    min-height: 240px;
+  }
+}

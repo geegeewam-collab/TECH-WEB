@@ -1,0 +1,44 @@
+.section {
+  padding-block: clamp(6rem, 14vw, 12rem);
+}
+
+.line {
+  font-size: var(--step-3);
+  font-weight: 400;
+  max-width: 22ch;
+}
+
+.pillars {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(3rem, 7vw, 6rem);
+  margin-top: clamp(4rem, 8vw, 6.5rem);
+}
+
+.index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--terracotta); /* the one clay accent in this section */
+}
+
+.name {
+  font-size: var(--step-4);
+  font-weight: 400;
+  margin: 0.8rem 0 1.1rem;
+}
+
+.outcome {
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.55;
+  max-width: 34ch;
+}
+
+@media (max-width: 760px) {
+  .pillars {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}

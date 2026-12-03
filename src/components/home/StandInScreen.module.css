@@ -1,0 +1,189 @@
+/* Shared surface tones for silhouette UI */
+.screen {
+  --ink-1: rgba(240, 234, 224, 0.14);
+  --ink-2: rgba(240, 234, 224, 0.08);
+  --ink-3: rgba(240, 234, 224, 0.045);
+  position: absolute;
+  inset: 0;
+  padding: 5%;
+  background: linear-gradient(165deg, #1f1c1a, #161514);
+  display: flex;
+  flex-direction: column;
+  gap: 6%;
+}
+
+.screen span,
+.screen i {
+  display: block;
+  border-radius: 999px;
+}
+
+/* ---------- landing ---------- */
+.topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.logo {
+  width: 12%;
+  height: 0.7rem;
+  background: var(--ink-1);
+}
+.navs {
+  display: flex !important;
+  gap: 0.6rem;
+}
+.navs i {
+  width: 2.2rem;
+  height: 0.45rem;
+  background: var(--ink-2);
+}
+.heroRow {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6%;
+  align-items: center;
+}
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+.h1 {
+  width: 92%;
+  height: 1.3rem;
+  background: var(--ink-1);
+}
+.h1short {
+  width: 64%;
+  height: 1.3rem;
+  background: var(--ink-1);
+  margin-bottom: 0.6rem;
+}
+.p {
+  width: 80%;
+  height: 0.45rem;
+  background: var(--ink-2);
+}
+.btn {
+  margin-top: 0.8rem;
+  width: 34%;
+  height: 1.5rem;
+  background: rgba(166, 83, 61, 0.75);
+}
+.heroMedia {
+  height: 88%;
+  border-radius: 10px;
+  background: radial-gradient(circle at 70% 25%, rgba(166, 83, 61, 0.35), transparent 60%),
+    linear-gradient(160deg, #2b2724, #1c1a18);
+}
+
+/* ---------- catalogue ---------- */
+.h2 {
+  width: 34%;
+  height: 1.1rem;
+  background: var(--ink-1);
+}
+.cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 4%;
+}
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  min-height: 0;
+}
+.cardMedia {
+  flex: 1;
+  border-radius: 8px;
+  background: linear-gradient(160deg, #2a2623, #1d1b19);
+}
+.card:nth-child(2) .cardMedia {
+  background: radial-gradient(circle at 30% 30%, rgba(166, 83, 61, 0.3), transparent 65%),
+    linear-gradient(160deg, #2a2623, #1d1b19);
+}
+.cardLine {
+  width: 80%;
+  height: 0.42rem;
+  background: var(--ink-1);
+}
+.cardLineShort {
+  width: 46%;
+  height: 0.42rem;
+  background: var(--ink-3);
+}
+
+/* ---------- dashboard ---------- */
+.dashboard {
+  flex-direction: row;
+  padding: 0;
+  gap: 0;
+}
+.side {
+  width: 18%;
+  padding: 5% 3%;
+  background: rgba(240, 234, 224, 0.025);
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+}
+.sideItem,
+.sideActive {
+  height: 0.5rem;
+  width: 80%;
+  background: var(--ink-2);
+}
+.sideActive {
+  background: rgba(166, 83, 61, 0.7);
+}
+.main {
+  flex: 1;
+  padding: 5%;
+  display: flex;
+  flex-direction: column;
+  gap: 7%;
+}
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4%;
+}
+.stat {
+  border-radius: 8px;
+  background: rgba(240, 234, 224, 0.035);
+  padding: 9% 10%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.statLabel {
+  width: 50%;
+  height: 0.38rem;
+  background: var(--ink-3);
+}
+.statValue {
+  width: 70%;
+  height: 0.95rem;
+  background: var(--ink-1);
+}
+.chart {
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  gap: 3%;
+  padding-top: 4%;
+}
+.bar,
+.barAccent {
+  flex: 1;
+  border-radius: 4px 4px 0 0 !important;
+  background: var(--ink-2);
+}
+.barAccent {
+  background: rgba(166, 83, 61, 0.8);
+}

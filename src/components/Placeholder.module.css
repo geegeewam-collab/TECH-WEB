@@ -1,0 +1,30 @@
+.wrap {
+  min-height: calc(100dvh - 72px);
+  display: flex;
+  align-items: center;
+}
+.inner {
+  padding-block: clamp(4rem, 12vh, 8rem);
+}
+.title {
+  font-size: var(--step-5);
+  font-weight: 500;
+  margin: 1.2rem 0 1.4rem;
+}
+.note {
+  color: var(--muted);
+  font-size: var(--step-1);
+  max-width: 42ch;
+  margin-bottom: 2.4rem;
+}
+.back {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  transition: color 0.25s var(--ease);
+}
+.back:hover {
+  color: var(--terracotta);
+}
