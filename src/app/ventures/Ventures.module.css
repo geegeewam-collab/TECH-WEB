@@ -1,0 +1,161 @@
+.page {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.hero {
+  padding-top: clamp(8rem, 16vw, 14rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.title {
+  margin-top: 1.25rem;
+  font-size: var(--step-5);
+  line-height: 0.98;
+  max-width: 11ch;
+}
+
+.sub {
+  margin-top: 1.5rem;
+  max-width: 36rem;
+  font-size: var(--step-1);
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.sections {
+  display: flex;
+  flex-direction: column;
+}
+
+.venture {
+  padding: clamp(3rem, 6vw, 5.5rem) 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.statusBar {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.5rem;
+}
+
+.statusDot {
+  width: 0.42rem;
+  height: 0.42rem;
+  border-radius: 50%;
+  background: var(--terracotta);
+  box-shadow: 0 0 0 4px var(--terracotta-soft);
+}
+
+.statusText {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.name {
+  font-size: var(--step-4);
+  line-height: 1.02;
+  margin-bottom: 1.25rem;
+}
+
+.description {
+  max-width: 50ch;
+  font-size: var(--step-1);
+  line-height: 1.65;
+  color: var(--cream);
+}
+
+.placeholder {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding: 3rem;
+  background: var(--bg-card);
+  border-radius: var(--radius);
+  border: 1px solid rgba(240, 234, 224, 0.04);
+}
+
+.placeholderText {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.visitLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--cream);
+  transition: color 0.25s var(--ease);
+}
+
+.visitLink span {
+  color: var(--terracotta);
+  transition: transform 0.3s var(--ease);
+}
+
+.visitLink:hover,
+.visitLink:focus-visible {
+  color: var(--cream-strong);
+}
+
+.visitLink:hover span,
+.visitLink:focus-visible span {
+  transform: translateX(4px);
+}
+
+.bottomCta {
+  padding-top: clamp(3rem, 5vw, 4.5rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.bottomLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  color: var(--cream-strong);
+  margin-bottom: 1rem;
+}
+
+.bottomLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  transition: color 0.25s var(--ease);
+}
+
+.bottomLink span {
+  transition: transform 0.3s var(--ease);
+}
+
+.bottomLink:hover,
+.bottomLink:focus-visible {
+  color: var(--terracotta-bright);
+}
+
+.bottomLink:hover span,
+.bottomLink:focus-visible span {
+  transform: translateX(4px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .visitLink,
+  .visitLink span,
+  .bottomLink,
+  .bottomLink span {
+    transition: none;
+  }
+}

@@ -1,0 +1,173 @@
+.page {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.hero {
+  padding-top: clamp(8rem, 16vw, 14rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.title {
+  margin-top: 1.25rem;
+  max-width: 18ch;
+  font-size: var(--step-4);
+  line-height: 1.08;
+}
+
+.tagline {
+  margin-top: 1.5rem;
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  font-style: italic;
+  color: var(--muted);
+}
+
+.philosophy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(2rem, 4vw, 3.5rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.philosophyText {
+  max-width: 54ch;
+  font-size: var(--step-1);
+  line-height: 1.75;
+  color: var(--cream);
+}
+
+.pillarsSection {
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+}
+
+.pillarsHeading {
+  margin-top: 1.25rem;
+  margin-bottom: clamp(2rem, 4vw, 3rem);
+  font-size: var(--step-3);
+  line-height: 1.1;
+}
+
+.pillarsGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+}
+
+.pillar {
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.pillarName {
+  font-size: var(--step-2);
+  line-height: 1.1;
+  margin-bottom: 1rem;
+  color: var(--cream-strong);
+}
+
+.pillarOutcome {
+  max-width: 34rem;
+  font-size: var(--step-0);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.processSection {
+  padding-top: clamp(1rem, 2vw, 2rem);
+  padding-bottom: clamp(4rem, 8vw, 7rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.processGrid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.stepNumber {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+}
+
+.stepTitle {
+  font-family: var(--font-body);
+  font-size: var(--step-1);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--cream-strong);
+}
+
+.stepText {
+  max-width: 30rem;
+  font-size: var(--step-0);
+  line-height: 1.75;
+  color: var(--muted);
+}
+
+.bottomBand {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--hairline);
+}
+
+.bottomLabel {
+  font-family: var(--font-display);
+  font-size: var(--step-2);
+  line-height: 1.2;
+  color: var(--cream-strong);
+  margin-bottom: 1rem;
+}
+
+.bottomLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  transition: color 0.25s var(--ease);
+}
+
+.bottomLink span {
+  transition: transform 0.3s var(--ease);
+}
+
+.bottomLink:hover,
+.bottomLink:focus-visible {
+  color: var(--terracotta-bright);
+}
+
+.bottomLink:hover span,
+.bottomLink:focus-visible span {
+  transform: translateX(4px);
+}
+
+@media (min-width: 760px) {
+  .pillarsGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .processGrid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottomLink,
+  .bottomLink span {
+    transition: none;
+  }
+}
