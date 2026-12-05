@@ -5,5 +5,10 @@
 */
 window.GG_SITE_CONFIG = {
   contactEmail: "",
-  formEndpoint: ""
+  formEndpoint: "",
+  tawkPropertyId: "",
+  tawkWidgetId: "",
+  ga4MeasurementId: "",
+  whatsappNumber: "",
+  whatsappMessage: "Hi Geegee Co! I'm interested in working together."
 };
