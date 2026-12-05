@@ -8,10 +8,10 @@
 }
 
 .scrolled {
-  background: rgba(0, 0, 0, 0.92);
+  background: rgba(250, 246, 241, 0.88);
   backdrop-filter: saturate(140%) blur(20px);
   -webkit-backdrop-filter: saturate(140%) blur(20px);
-  border-bottom-color: rgba(255, 255, 255, 0.06);
+  border-bottom-color: rgba(0, 0, 0, 0.06);
 }
 
 .inner {
@@ -34,7 +34,7 @@
   transition: color 0.25s var(--ease);
 }
 .link:hover {
-  color: var(--cream);
+  color: var(--black);
 }
 
 .cta {
@@ -47,7 +47,7 @@
   color: var(--terracotta);
 }
 .cta:hover {
-  color: var(--cream);
+  color: var(--black);
 }
 
 /* mobile toggle */
@@ -63,7 +63,7 @@
 .bar {
   width: 24px;
   height: 1.5px;
-  background: var(--cream);
+  background: var(--black);
   transition: transform 0.3s var(--ease), opacity 0.3s var(--ease);
 }
 .nav[data-open="true"] .bar:nth-child(1) {
@@ -76,7 +76,7 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: var(--obsidian);
+  background: var(--white);
   display: grid;
   place-items: center;
   z-index: 40;

@@ -2,7 +2,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
-  color: var(--white, #fff);
+  color: var(--black, #000);
   line-height: 1;
   transition: color 0.3s var(--ease);
 }

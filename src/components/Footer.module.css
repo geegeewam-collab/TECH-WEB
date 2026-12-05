@@ -44,7 +44,7 @@
   width: fit-content;
 }
 .link:hover {
-  color: var(--cream);
+  color: var(--black);
 }
 .meta {
   color: var(--dim);

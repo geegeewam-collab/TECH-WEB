@@ -16,8 +16,8 @@
   pointer-events: none;
   background: radial-gradient(
     min(70vw, 720px) circle at var(--x) var(--y),
-    rgba(255, 133, 0, 0.18) 0%,
-    rgba(255, 133, 0, 0.06) 38%,
+    rgba(255, 133, 0, 0.12) 0%,
+    rgba(255, 133, 0, 0.04) 38%,
     rgba(255, 133, 0, 0) 70%
   );
   opacity: 0;

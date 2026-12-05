@@ -1,23 +1,24 @@
 /* ==========================================================================
    Geegee Co — Design System
-   Three-colour identity: Black #000 · White #fff · Orange #ff8500
+   Three-colour identity: Black #000 · Cream #FAF6F1 · Orange #ff8500
+   Light ground — the logo is black on cream, the site follows suit.
    ========================================================================== */
 
 :root {
   /* --- Core palette (3 colours only) --- */
-  --black: #000000; /* primary ground */
-  --bg-raised: #0a0a0a; /* raised sections — near-black */
-  --bg-card: #141414; /* cards / panels */
-  --hairline: #1e1e1e; /* borders / dividers */
+  --black: #000000; /* primary type & logo */
+  --bg-raised: #f3ede6; /* raised sections — slightly warmer */
+  --bg-card: #ffffff; /* cards / panels — white */
+  --hairline: #e4ddd5; /* borders / dividers */
 
-  --white: #ffffff; /* primary type */
-  --white-strong: #ffffff; /* strongest headings */
-  --muted: #888888; /* secondary text */
-  --dim: #555555; /* faint labels, captions */
+  --white: #faf6f1; /* primary ground — warm cream */
+  --white-strong: #000000; /* strongest headings — black */
+  --muted: #6b6560; /* secondary text */
+  --dim: #9a938c; /* faint labels, captions */
 
   --orange: #ff8500; /* signature accent */
-  --orange-bright: #ff9d2e; /* hover / active */
-  --orange-soft: rgba(255, 133, 0, 0.12); /* tints / glows */
+  --orange-bright: #e67800; /* hover / active — slightly deeper on light */
+  --orange-soft: rgba(255, 133, 0, 0.1); /* tints / glows */
 
   /* legacy aliases — keeps every var(--xxx) working without find-replace */
   --obsidian: var(--black);
@@ -28,8 +29,8 @@
   --terracotta-soft: var(--orange-soft);
 
   /* --- Semantic --- */
-  --bg: var(--black);
-  --fg: var(--white);
+  --bg: var(--white);
+  --fg: var(--black);
   --accent: var(--orange);
 
   /* --- Type (self-hosted via Fontsource) --- */
@@ -89,8 +90,8 @@ html {
 
 body {
   background-color: var(--bg);
-  /* subtle noise texture — dark sections read as material, not empty */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* subtle paper-grain texture — cream reads as material, not flat */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.6 0 0 0 0 0.55 0 0 0 0 0.48 0 0 0 0.04 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   color: var(--fg);
   font-family: var(--font-body);
@@ -131,7 +132,7 @@ svg {
 
 ::selection {
   background: var(--terracotta);
-  color: var(--cream-strong);
+  color: #ffffff;
 }
 
 :focus-visible {
@@ -180,7 +181,7 @@ svg {
   top: 0;
   z-index: 100;
   background: var(--terracotta);
-  color: var(--cream-strong);
+  color: #ffffff;
   padding: 0.7rem 1.1rem;
   border-radius: 0 0 var(--radius-sm) 0;
   font-size: var(--step--1);
