@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import styles from "./Hero.module.css";
 
 /**
- * Signature moment #1 — a soft terracotta light that drifts toward the cursor.
+ * Signature moment #1 — a soft orange light that drifts toward the cursor.
  * Touch devices get a slow autonomous drift; reduced-motion gets a still light.
  * The loop only runs while the hero is on screen.
  */

@@ -1,0 +1,93 @@
+.page {
+  padding-bottom: clamp(5rem, 12vw, 10rem);
+}
+
+.hero {
+  padding-top: clamp(4rem, 10vh, 7rem);
+  padding-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.headline {
+  font-size: var(--step-4);
+  margin-top: 1.2rem;
+}
+
+.sub {
+  color: var(--muted);
+  font-size: var(--step-1);
+  max-width: 38ch;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+/* --- project grid --- */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255, 133, 0, 0.06);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+.gradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-raised));
+}
+
+.info {
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.tag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: var(--hairline);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.name {
+  font-size: var(--step-2);
+  margin-bottom: 0.5rem;
+}
+
+.outcome {
+  color: var(--muted);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+@media (max-width: 760px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

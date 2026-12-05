@@ -1,29 +1,36 @@
 /* ==========================================================================
    Geegee Co — Design System
-   Warm-dark · 70% dark/neutral · 20% cream · 10% terracotta · copper sparingly
+   Three-colour identity: Black #000 · White #fff · Orange #ff8500
    ========================================================================== */
 
 :root {
-  /* --- Core palette --- */
-  --obsidian: #171716; /* primary ground */
-  --bg-raised: #1d1b19; /* raised sections */
-  --bg-card: #292522; /* warm graphite */ /* cards / panels */
-  --hairline: #2c2825; /* borders / dividers */
+  /* --- Core palette (3 colours only) --- */
+  --black: #000000; /* primary ground */
+  --bg-raised: #0a0a0a; /* raised sections — near-black */
+  --bg-card: #141414; /* cards / panels */
+  --hairline: #1e1e1e; /* borders / dividers */
 
-  --cream: #f0eae0; /* warm ivory */ /* light / primary type */
-  --cream-strong: #faf7f2; /* strongest headings */
-  --muted: #a89b8c; /* secondary text, warm taupe */
-  --dim: #6f6558; /* faint labels, captions */
+  --white: #ffffff; /* primary type */
+  --white-strong: #ffffff; /* strongest headings */
+  --muted: #888888; /* secondary text */
+  --dim: #555555; /* faint labels, captions */
 
-  --terracotta: #a6533d; /* signature accent */
-  --terracotta-bright: #c4664c; /* hover / active */
-  --terracotta-soft: rgba(166, 83, 61, 0.12); /* tints / glows */
-  --copper: #b68a59; /* premium detail only */
+  --orange: #ff8500; /* signature accent */
+  --orange-bright: #ff9d2e; /* hover / active */
+  --orange-soft: rgba(255, 133, 0, 0.12); /* tints / glows */
+
+  /* legacy aliases — keeps every var(--xxx) working without find-replace */
+  --obsidian: var(--black);
+  --cream: var(--white);
+  --cream-strong: var(--white-strong);
+  --terracotta: var(--orange);
+  --terracotta-bright: var(--orange-bright);
+  --terracotta-soft: var(--orange-soft);
 
   /* --- Semantic --- */
-  --bg: var(--obsidian);
-  --fg: var(--cream);
-  --accent: var(--terracotta);
+  --bg: var(--black);
+  --fg: var(--white);
+  --accent: var(--orange);
 
   /* --- Type (self-hosted via Fontsource) --- */
   /* NOTE: body is Hanken Grotesk (stand-in). TODO: swap to General Sans
@@ -82,8 +89,8 @@ html {
 
 body {
   background-color: var(--bg);
-  /* subtle film grain — dark sections read as material, not empty */
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.95 0 0 0 0 0.91 0 0 0 0 0.87 0 0 0 0.045 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  /* subtle noise texture — dark sections read as material, not empty */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.03 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   background-repeat: repeat;
   color: var(--fg);
   font-family: var(--font-body);
@@ -157,8 +164,7 @@ svg {
   color: var(--terracotta);
 }
 
-/* quiet section label — used only where a visitor needs a signpost.
-   Terracotta here is one of the "restrained clay accents". */
+/* quiet section label — used only where a visitor needs a signpost. */
 .label {
   font-family: var(--font-mono);
   font-size: 0.72rem;

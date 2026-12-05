@@ -1,31 +1,25 @@
 .logo {
   display: inline-flex;
-  align-items: baseline;
-  font-family: var(--font-display);
-  color: var(--cream-strong);
+  align-items: center;
+  gap: 0.55rem;
+  color: var(--white, #fff);
   line-height: 1;
   transition: color 0.3s var(--ease);
 }
 
+.mark {
+  width: auto;
+  height: 1.7rem;
+  flex-shrink: 0;
+}
+
 .wordmark {
-  font-size: 1.45rem;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
   font-weight: 600;
-  letter-spacing: -0.03em;
-}
-
-.dot {
-  color: var(--terracotta);
-}
-
-.monogram {
-  font-size: 1.5rem;
-  font-weight: 700;
-  letter-spacing: -0.06em;
+  letter-spacing: -0.01em;
 }
 
 .logo:hover {
-  color: var(--cream);
-}
-.logo:hover .dot {
-  color: var(--terracotta-bright);
+  color: var(--orange, #ff8500);
 }

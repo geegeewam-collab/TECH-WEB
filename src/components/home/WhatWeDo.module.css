@@ -20,7 +20,7 @@
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;
-  color: var(--terracotta); /* the one clay accent in this section */
+  color: var(--terracotta);
 }
 
 .name {

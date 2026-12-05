@@ -1,0 +1,91 @@
+.page {
+  padding-bottom: clamp(5rem, 12vw, 10rem);
+}
+
+.hero {
+  padding-top: clamp(4rem, 10vh, 7rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.headline {
+  font-size: var(--step-4);
+  margin-top: 1.2rem;
+}
+
+.outcome {
+  color: var(--muted);
+  font-size: var(--step-1);
+  max-width: 42ch;
+  margin-top: 1rem;
+  line-height: 1.5;
+}
+
+/* --- meta strip --- */
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--hairline);
+}
+
+.metaItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.metaLabel {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.metaValue {
+  font-size: var(--step-0);
+  color: var(--white);
+}
+
+.liveLink {
+  font-size: var(--step-0);
+  color: var(--orange);
+  transition: color 0.25s var(--ease);
+}
+.liveLink:hover {
+  color: var(--orange-bright);
+}
+
+/* --- gallery --- */
+.gallery {
+  display: grid;
+  gap: clamp(1rem, 2vw, 1.5rem);
+  margin-top: clamp(2rem, 5vw, 4rem);
+}
+
+.screen {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+}
+
+/* --- back --- */
+.backSection {
+  margin-top: clamp(3rem, 6vw, 5rem);
+}
+
+.back {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition: color 0.25s var(--ease);
+}
+.back:hover {
+  color: var(--orange);
+}

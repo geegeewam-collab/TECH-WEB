@@ -1,14 +1,59 @@
 import type { Metadata } from "next";
-import Placeholder from "@/components/Placeholder";
+import { orderedVentures } from "@/content/ventures";
+import styles from "./ventures.module.css";
 
-export const metadata: Metadata = { title: "Ventures" };
+export const metadata: Metadata = {
+  title: "Ventures",
+  description:
+    "Products we build and run ourselves — the ideas Geegee Co backs.",
+};
 
 export default function VenturesPage() {
+  const statusLabel: Record<string, string> = {
+    live: "Live",
+    "in-development": "In development",
+    "coming-soon": "Coming soon",
+  };
+
   return (
-    <Placeholder
-      eyebrow="Ventures"
-      title="Some things we keep."
-      note="The products we build and run ourselves get their own page in Phase 2."
-    />
+    <main className={styles.page}>
+      <section className={`container ${styles.hero}`}>
+        <span className="eyebrow">Ventures</span>
+        <h1 className={styles.headline}>Some things we keep.</h1>
+        <p className={styles.sub}>
+          We don&apos;t only build for clients. A few ideas we back ourselves
+          — and run.
+        </p>
+      </section>
+
+      <section className={`container ${styles.list}`}>
+        {orderedVentures.map((venture, i) => (
+          <article key={venture.slug} className={styles.card}>
+            <span className={styles.index}>
+              {String(i + 1).padStart(2, "0")}
+            </span>
+            <div className={styles.content}>
+              <div className={styles.top}>
+                <h2 className={styles.name}>{venture.name}</h2>
+                <span className={styles.status}>
+                  {statusLabel[venture.status]}
+                </span>
+              </div>
+              <p className={styles.what}>{venture.what}</p>
+              {venture.url && (
+                <a
+                  href={venture.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={styles.link}
+                >
+                  Visit ↗
+                </a>
+              )}
+            </div>
+          </article>
+        ))}
+      </section>
+    </main>
   );
 }

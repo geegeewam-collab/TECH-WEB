@@ -3,7 +3,7 @@ import type { SiteSettings } from "./types";
 export const site: SiteSettings = {
   name: "Geegee Co",
   wordmark: "geegee",
-  tagline: "Built different. Built here.",
+  tagline: "Built Here. Built Different.",
   nav: [
     { label: "Work", href: "/work" },
     { label: "Ventures", href: "/ventures" },
