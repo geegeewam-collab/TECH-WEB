@@ -20,17 +20,6 @@ export const projects: Project[] = [
     draft: true,
   },
   {
-    slug: "frameworx",
-    name: "FrameWorx",
-    outcome: "Delivered photographers' galleries, client-ready.",
-    tags: ["Creative tools", "SaaS", "Next.js"],
-    status: "live",
-    liveUrl: "",
-    featured: true,
-    order: 3,
-    draft: true,
-  },
-  {
     slug: "african-el-suites",
     name: "African El Suites",
     outcome: "Ran a property's bookings without the back-and-forth.",
