@@ -922,3 +922,54 @@ img, svg { display: block; max-width: 100%; }
    UTILITY
    ═══════════════════════════════════════════════ */
 button:disabled { opacity: .6; cursor: wait; }
+
+/* ═══════════════════════════════════════════════
+   WHATSAPP FLOATING BUTTON
+   ═══════════════════════════════════════════════ */
+.gg-whatsapp-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: #25d366;
+  color: #fff;
+  box-shadow: 0 4px 14px rgba(37,211,102,.4);
+  transition: transform .2s ease, box-shadow .2s ease;
+  text-decoration: none;
+}
+.gg-whatsapp-fab:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 20px rgba(37,211,102,.55);
+}
+.gg-whatsapp-fab__pulse {
+  position: absolute;
+  top: 2px;
+  right: 2px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 2px solid var(--bg, #0a0a0a);
+  animation: gg-pulse 2s infinite;
+}
+@keyframes gg-pulse {
+  0%   { transform: scale(1);   opacity: 1; }
+  50%  { transform: scale(1.3); opacity: .7; }
+  100% { transform: scale(1);   opacity: 1; }
+}
+@media (max-width: 600px) {
+  .gg-whatsapp-fab {
+    width: 48px;
+    height: 48px;
+    bottom: 16px;
+    right: 16px;
+  }
+  .gg-whatsapp-fab svg { width: 24px; height: 24px; }
+  .gg-whatsapp-fab__pulse { width: 10px; height: 10px; }
+}
