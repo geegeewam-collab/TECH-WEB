@@ -62,22 +62,23 @@ export default async function AdminOverviewPage() {
         <p className={styles.pageSubtitle}>How the business is doing right now.</p>
       </header>
 
-      <div className={styles.statGrid}>
-        <div className={styles.statCard}>
+      <div className={styles.statStrip}>
+        <div className={styles.statItem}>
           <span className={styles.statValue}>{clientCount ?? 0}</span>
           <span className={styles.statLabel}>Clients</span>
         </div>
-        <div className={styles.statCard}>
+        <div className={styles.statItem}>
           <span className={styles.statValue}>{activeProjectCount ?? 0}</span>
           <span className={styles.statLabel}>Active projects</span>
         </div>
-        <div className={styles.statCard}>
+        <div className={styles.statItem}>
           <span className={styles.statValue}>{pendingInvoiceCount ?? 0}</span>
           <span className={styles.statLabel}>Pending invoices</span>
         </div>
-        <div className={styles.statCard}>
+        <div className={styles.statItem}>
           <span className={styles.statValue}>
-            {currency} {revenueThisMonth.toLocaleString()}
+            <span className={styles.statCurrency}>{currency}</span>
+            {revenueThisMonth.toLocaleString()}
           </span>
           <span className={styles.statLabel}>Paid this month</span>
         </div>
