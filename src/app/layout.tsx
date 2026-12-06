@@ -7,6 +7,7 @@ import "@fontsource-variable/geist-mono";
 import { site } from "@/content/site";
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
+import TawkChat from "@/components/TawkChat";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -42,6 +43,7 @@ export default function RootLayout({
         <Nav />
         <main id="main">{children}</main>
         <Footer />
+        <TawkChat />
       </body>
     </html>
   );
