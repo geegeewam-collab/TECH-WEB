@@ -1,6 +1,6 @@
 .footer {
   background: var(--bg-raised);
-  margin-top: clamp(4rem, 8vw, 9rem);
+  margin-top: 0;
 }
 
 .inner {

@@ -5,11 +5,7 @@ import SectionLabel from "@/components/SectionLabel";
 import WorkShowcaseItem from "./WorkShowcaseItem";
 import styles from "./SelectedWork.module.css";
 
-/**
- * Signature moment #2 — cinematic pinned scroll.
- * Each featured project holds the screen while its product screens
- * glide through a device frame, then hands over to the next.
- */
+/** Featured client work in a clear, responsive editorial sequence. */
 export default function SelectedWork({
   featuredProjects,
 }: {

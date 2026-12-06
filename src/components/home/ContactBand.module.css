@@ -1,67 +1,95 @@
 .section {
-  padding-block: clamp(4rem, 9vw, 7.5rem);
   position: relative;
   overflow: hidden;
+  padding-block: clamp(4.5rem, 8vw, 7rem);
   border-top: 1px solid var(--hairline);
 }
 
-.revealInner {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-.revealInner :global(.label) {
-  margin-bottom: 1.1rem;
-}
 .section::before {
-  content: "";
   position: absolute;
-  bottom: -40%;
-  left: 50%;
-  width: min(120vw, 900px);
+  right: -14rem;
+  bottom: -30rem;
+  width: min(75vw, 760px);
   aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(255, 133, 0, 0.1) 0%,
-    rgba(255, 133, 0, 0) 60%
-  );
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 133, 0, 0.11), transparent 68%);
+  content: "";
   pointer-events: none;
 }
 
 .inner {
   position: relative;
-  text-align: center;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 3rem;
+}
+
+.revealInner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 1rem 3rem;
+}
+
+.revealInner :global(.label) {
+  grid-column: 1 / -1;
+  margin-bottom: 0.5rem;
 }
 
 .line {
-  font-size: var(--step-5);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-  margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
+  max-width: 12ch;
+  font-size: clamp(3rem, 7.2vw, 6.5rem);
+  font-weight: 400;
+  letter-spacing: -0.035em;
+  line-height: 0.98;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: var(--step-1);
-  color: var(--cream-strong);
-  padding: 0.9rem 2rem;
+  gap: 0.65rem;
+  margin-bottom: 0.3rem;
+  padding: 0.9rem 1.6rem;
   border: 1px solid var(--terracotta);
   border-radius: 999px;
   background: var(--terracotta-soft);
+  color: var(--black);
+  font-size: var(--step-0);
+  white-space: nowrap;
   transition: background 0.3s var(--ease), transform 0.3s var(--ease);
 }
+
 .cta span {
+  color: var(--terracotta-bright);
   transition: transform 0.3s var(--ease);
 }
+
 .cta:hover {
-  background: rgba(255, 133, 0, 0.18);
+  background: rgba(255, 133, 0, 0.17);
+  transform: translateY(-2px);
 }
+
 .cta:hover span {
   transform: translateX(4px);
+}
+
+@media (max-width: 760px) {
+  .section {
+    padding-block: 4.5rem;
+  }
+
+  .revealInner {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+
+  .line {
+    max-width: 11ch;
+    font-size: clamp(3rem, 13vw, 4.5rem);
+  }
+
+  .cta {
+    width: fit-content;
+  }
 }
