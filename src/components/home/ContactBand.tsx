@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { home } from "@/content/home";
+import type { HomeContent } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import styles from "./ContactBand.module.css";
 
-export default function ContactBand() {
-  const { line, ctaLabel, ctaHref } = home.contactBand;
+export default function ContactBand({
+  contactBand,
+}: {
+  contactBand: HomeContent["contactBand"];
+}) {
+  const { line, ctaLabel, ctaHref } = contactBand;
 
   return (
     <section className={styles.section} aria-labelledby="contact-band-heading">

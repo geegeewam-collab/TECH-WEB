@@ -1,9 +1,13 @@
-import { home } from "@/content/home";
+import type { HomeContent } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import styles from "./WhatWeDo.module.css";
 
-export default function WhatWeDo() {
-  const { sectionLine, pillars } = home.whatWeDo;
+export default function WhatWeDo({
+  whatWeDo,
+}: {
+  whatWeDo: HomeContent["whatWeDo"];
+}) {
+  const { sectionLine, pillars } = whatWeDo;
 
   return (
     <section className={styles.section} aria-labelledby="what-heading">
