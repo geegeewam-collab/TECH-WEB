@@ -1,0 +1,47 @@
+import type { Metadata } from "next";
+// Self-hosted fonts (Fontsource). Body is a Hanken Grotesk stand-in —
+// TODO: swap to General Sans (Fontshare) woff2 when available.
+import "@fontsource-variable/fraunces";
+import "@fontsource-variable/hanken-grotesk";
+import "@fontsource-variable/geist-mono";
+import { getSiteSettings } from "@/lib/content";
+import "./globals.css";
+
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  const site = await getSiteSettings();
+  return {
+    metadataBase: new URL("https://geegee.co.ke"),
+    title: {
+      default: `${site.name} — ${site.tagline}`,
+      template: `%s — ${site.name}`,
+    },
+    description:
+      "A Nairobi product company. We solve problems and ship digital products — some for clients, some we own and operate ourselves.",
+    openGraph: {
+      type: "website",
+      locale: "en_KE",
+      siteName: site.name,
+      title: `${site.name} — ${site.tagline}`,
+      description:
+        "A Nairobi product company. We solve problems and ship digital products — some for clients, some we own.",
+    },
+    robots: { index: true, follow: true },
+  };
+}
+
+// Deliberately minimal: fonts, globals, metadata only. The marketing site's
+// nav/footer/chat widget live in (marketing)/layout.tsx so /admin and
+// /portal get their own clean shell instead of the public site chrome.
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en">
+      <body>{children}</body>
+    </html>
+  );
+}

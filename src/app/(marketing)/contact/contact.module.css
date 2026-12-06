@@ -1,0 +1,94 @@
+.page {
+  padding-top: 10rem;
+  padding-bottom: 6rem;
+}
+
+.hero {
+  margin-bottom: 4rem;
+}
+
+.headline {
+  font-family: var(--font-display);
+  font-size: clamp(2.4rem, 5vw, 3.6rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--black);
+  margin: 0.5rem 0 1rem;
+}
+
+.sub {
+  font-size: 1.05rem;
+  color: var(--muted);
+  max-width: 32rem;
+}
+
+/* ── channel grid ───────────────────────────── */
+
+.grid {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.channels {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.channel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.channelLabel {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--dim);
+}
+
+.channelValue {
+  font-size: 1rem;
+  color: var(--black);
+  text-decoration: none;
+}
+
+a.channelValue:hover {
+  color: var(--orange);
+}
+
+/* ── socials ─────────────────────────────────── */
+
+.socials {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.socialLinks {
+  display: flex;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.socialLink {
+  font-size: 0.95rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.socialLink:hover {
+  color: var(--orange);
+}
+
+/* ── responsive ──────────────────────────────── */
+
+@media (max-width: 600px) {
+  .channels {
+    grid-template-columns: 1fr;
+  }
+}

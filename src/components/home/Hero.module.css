@@ -1,0 +1,172 @@
+.hero {
+  position: relative;
+  min-height: calc(100dvh - 72px);
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+/* signature moment — light that follows the cursor (HeroLight.tsx) */
+.light {
+  --x: 62%;
+  --y: 40%;
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    min(70vw, 720px) circle at var(--x) var(--y),
+    rgba(255, 133, 0, 0.12) 0%,
+    rgba(255, 133, 0, 0.04) 38%,
+    rgba(255, 133, 0, 0) 70%
+  );
+  opacity: 0;
+  animation: fadeIn 1.6s var(--ease-out) 0.2s forwards;
+}
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+  }
+}
+
+.inner {
+  position: relative;
+  z-index: 1;
+  padding-block: clamp(3rem, 10vh, 7rem);
+}
+
+.kicker {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: clamp(1.4rem, 3vw, 2.2rem);
+  opacity: 0;
+  animation: rise 0.7s var(--ease-out) forwards;
+  animation-delay: 0.05s;
+}
+
+.headline {
+  font-size: clamp(2.7rem, 1.5rem + 5vw, 5.5rem);
+  font-weight: 500;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+}
+
+.line {
+  display: block;
+  opacity: 0;
+  transform: translateY(0.4em);
+  animation: rise 0.8s var(--ease-out) forwards;
+}
+
+/* accent word in the hero headline */
+.accent {
+  font-style: italic;
+  color: var(--terracotta);
+}
+
+.actions {
+  margin-top: clamp(2rem, 4vw, 3rem);
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) forwards;
+}
+
+.cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: var(--step-0);
+  color: var(--cream-strong);
+  padding: 0.85rem 1.7rem;
+  border: 1px solid var(--hairline);
+  border-radius: 999px;
+  transition: border-color 0.3s var(--ease), background 0.3s var(--ease),
+    transform 0.3s var(--ease);
+}
+.cta::after {
+  content: "→";
+  transition: transform 0.3s var(--ease);
+}
+.cta:hover {
+  border-color: var(--terracotta);
+  background: var(--terracotta-soft);
+}
+.cta:hover::after {
+  transform: translateX(3px);
+}
+
+/* technical meta strip along the bottom of the hero */
+.meta {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) 1s forwards;
+  z-index: 1;
+}
+
+.scrollCue {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  margin-inline: auto;
+  width: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) 0.9s forwards;
+}
+.scrollText {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.scrollLine {
+  width: 1px;
+  height: 46px;
+  background: linear-gradient(to bottom, var(--terracotta), transparent);
+}
+
+@keyframes rise {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kicker,
+  .line,
+  .actions,
+  .meta,
+  .scrollCue {
+    opacity: 1;
+    transform: none;
+    animation: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .scrollCue {
+    display: none;
+  }
+  .meta span:last-child {
+    display: none;
+  }
+}
