@@ -1,5 +1,6 @@
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isAdminUser } from "@/lib/admin-auth";
 import AdminShell from "@/components/admin/AdminShell";
 
 export default async function AdminDashboardLayout({
@@ -21,10 +22,10 @@ export default async function AdminDashboardLayout({
     .eq("id", user.id)
     .maybeSingle();
 
-  if (profile?.role !== "admin") redirect("/admin/login");
+  if (!isAdminUser(user.email, profile?.role)) redirect("/admin/login");
 
   return (
-    <AdminShell adminName={profile.full_name || user.email || "Admin"}>
+    <AdminShell adminName={profile?.full_name || user.email || "Admin"}>
       {children}
     </AdminShell>
   );

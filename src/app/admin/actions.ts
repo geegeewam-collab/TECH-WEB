@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { isAdminUser } from "@/lib/admin-auth";
 
 export async function signInAdmin(formData: FormData) {
   const email = String(formData.get("email") ?? "").trim();
@@ -23,24 +24,13 @@ export async function signInAdmin(formData: FormData) {
     );
   }
 
-  const { data: profile, error: profileError } = await supabase
+  const { data: profile } = await supabase
     .from("profiles")
     .select("role")
     .eq("id", data.user.id)
     .maybeSingle();
 
-  console.error(
-    "ADMIN_LOGIN_DEBUG",
-    JSON.stringify({
-      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
-      userId: data.user.id,
-      userEmail: data.user.email,
-      profile,
-      profileError,
-    }),
-  );
-
-  if (profile?.role !== "admin") {
+  if (!isAdminUser(data.user.email, profile?.role)) {
     await supabase.auth.signOut();
     redirect(
       `/admin/login?error=${encodeURIComponent("This account isn't an admin. Set role to 'admin' in the profiles table.")}`,
