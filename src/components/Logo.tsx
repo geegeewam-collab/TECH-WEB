@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { site } from "@/content/site";
 import styles from "./Logo.module.css";
 
 type Props = {
   variant?: "wordmark" | "mark";
   className?: string;
+  siteName?: string;
 };
 
 /**
@@ -12,7 +12,11 @@ type Props = {
  * mark: standalone icon for tight spaces / favicons.
  * wordmark (default): mark + text lockup.
  */
-export default function Logo({ variant = "wordmark", className }: Props) {
+export default function Logo({
+  variant = "wordmark",
+  className,
+  siteName = "Geegee Co",
+}: Props) {
   const mark = (
     <svg
       className={styles.mark}
@@ -44,7 +48,7 @@ export default function Logo({ variant = "wordmark", className }: Props) {
     <Link
       href="/"
       className={`${styles.logo} ${className ?? ""}`}
-      aria-label={`${site.name} — home`}
+      aria-label={`${siteName} — home`}
     >
       {mark}
       {variant === "wordmark" && (

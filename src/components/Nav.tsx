@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
-import { site } from "@/content/site";
+import type { NavLink } from "@/content/types";
 import styles from "./Nav.module.css";
 
-export default function Nav() {
+export default function Nav({
+  nav,
+  siteName,
+}: {
+  nav: NavLink[];
+  siteName: string;
+}) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -37,10 +43,10 @@ export default function Nav() {
       data-open={open}
     >
       <div className={`container ${styles.inner}`}>
-        <Logo />
+        <Logo siteName={siteName} />
 
         <nav className={styles.links} aria-label="Primary">
-          {site.nav.map((item) => (
+          {nav.map((item) => (
             <Link key={item.href} href={item.href} className={styles.link}>
               {item.label}
             </Link>
@@ -64,7 +70,7 @@ export default function Nav() {
       {open && (
         <div className={styles.overlay} role="dialog" aria-modal="true">
           <nav className={styles.overlayLinks} aria-label="Mobile">
-            {site.nav.map((item) => (
+            {nav.map((item) => (
               <Link
                 key={item.href}
                 href={item.href}

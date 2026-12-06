@@ -87,3 +87,52 @@ export interface HomeContent {
     ctaHref: string;
   };
 }
+
+// --- Dashboard / portal types ---------------------------------------------
+// These mirror the client_projects, deliverables, invoices and profiles
+// tables. Unlike the public content above, these are always read live from
+// Supabase (scoped by RLS) — there's no static fallback for per-client data.
+
+export type ClientProjectStatus = "in_progress" | "review" | "complete";
+export type InvoiceStatus = "pending" | "paid" | "overdue";
+export type ProfileRole = "client" | "admin";
+
+export interface ClientProfile {
+  id: string;
+  fullName: string | null;
+  companyName: string | null;
+  phone: string | null;
+  role: ProfileRole;
+  email?: string;
+  createdAt: string;
+}
+
+export interface ClientProjectRecord {
+  id: string;
+  clientId: string;
+  name: string;
+  description: string | null;
+  status: ClientProjectStatus;
+  createdAt: string;
+}
+
+export interface Deliverable {
+  id: string;
+  projectId: string;
+  fileName: string;
+  fileUrl: string;
+  fileSize: number | null;
+  uploadedAt: string;
+}
+
+export interface Invoice {
+  id: string;
+  clientId: string;
+  projectId: string | null;
+  amount: number;
+  currency: string;
+  description: string | null;
+  status: InvoiceStatus;
+  dueDate: string | null;
+  createdAt: string;
+}

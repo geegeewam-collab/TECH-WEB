@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import Image from "next/image";
-import { allProjects } from "@/content/work";
+import { getAllProjects } from "@/lib/content";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
@@ -9,7 +9,11 @@ export const metadata: Metadata = {
   description: "Client projects built by Geegee Co — proof, not promises.",
 };
 
-export default function WorkPage() {
+export const revalidate = 60;
+
+export default async function WorkPage() {
+  const allProjects = await getAllProjects();
+
   return (
     <main className={styles.page}>
       <section className={`container ${styles.hero}`}>

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { orderedVentures } from "@/content/ventures";
+import { getVentures } from "@/lib/content";
 import styles from "./ventures.module.css";
 
 export const metadata: Metadata = {
@@ -8,7 +8,11 @@ export const metadata: Metadata = {
     "Products we build and run ourselves — the ideas Geegee Co backs.",
 };
 
-export default function VenturesPage() {
+export const revalidate = 60;
+
+export default async function VenturesPage() {
+  const orderedVentures = await getVentures();
+
   const statusLabel: Record<string, string> = {
     live: "Live",
     "in-development": "In development",

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import { site } from "@/content/site";
+import type { SiteSettings } from "@/content/types";
 import styles from "./Footer.module.css";
 
-export default function Footer() {
+export default function Footer({ site }: { site: SiteSettings }) {
   const year = new Date().getFullYear();
   const socials = site.contact.socials.filter((s) => s.href);
 
@@ -11,7 +11,7 @@ export default function Footer() {
     <footer className={styles.footer}>
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
-          <Logo />
+          <Logo siteName={site.name} />
           <p className={styles.tagline}>{site.tagline}</p>
         </div>
 

@@ -1,10 +1,14 @@
 import Link from "next/link";
-import { home } from "@/content/home";
+import type { HomeContent } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import styles from "./StudioTeaser.module.css";
 
-export default function StudioTeaser() {
-  const { body, linkLabel } = home.studioTeaser;
+export default function StudioTeaser({
+  studioTeaser,
+}: {
+  studioTeaser: HomeContent["studioTeaser"];
+}) {
+  const { body, linkLabel } = studioTeaser;
 
   return (
     <section className={styles.section} aria-labelledby="studio-heading">

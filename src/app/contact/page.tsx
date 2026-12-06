@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { site } from "@/content/site";
+import { getSiteSettings } from "@/lib/content";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -7,7 +7,10 @@ export const metadata: Metadata = {
   description: "Get in touch with Geegee Co — we reply within 24 hours.",
 };
 
-export default function ContactPage() {
+export const revalidate = 60;
+
+export default async function ContactPage() {
+  const site = await getSiteSettings();
   const whatsappUrl = `https://wa.me/${site.contact.whatsapp}`;
 
   return (

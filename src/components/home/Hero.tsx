@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { home } from "@/content/home";
+import type { Hero as HeroContent } from "@/content/types";
 import HeroLight from "./HeroLight";
 import styles from "./Hero.module.css";
 
-export default function Hero() {
-  const { kicker, headlineLines, ctaLabel, ctaHref } = home.hero;
+export default function Hero({ hero }: { hero: HeroContent }) {
+  const { kicker, headlineLines, ctaLabel, ctaHref } = hero;
   const last = headlineLines.length - 1;
 
   return (

@@ -1,7 +1,5 @@
 import Link from "next/link";
-import { home } from "@/content/home";
-import { orderedVentures } from "@/content/ventures";
-import type { WorkStatus } from "@/content/types";
+import type { HomeContent, Venture, WorkStatus } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import styles from "./VenturesTeaser.module.css";
@@ -12,8 +10,14 @@ const statusLabel: Record<WorkStatus, string> = {
   "coming-soon": "Coming soon",
 };
 
-export default function VenturesTeaser() {
-  const { headline, supportingLine } = home.venturesTeaser;
+export default function VenturesTeaser({
+  venturesTeaser,
+  ventures,
+}: {
+  venturesTeaser: HomeContent["venturesTeaser"];
+  ventures: Venture[];
+}) {
+  const { headline, supportingLine } = venturesTeaser;
 
   return (
     <section className={styles.section} aria-labelledby="ventures-heading">
@@ -27,7 +31,7 @@ export default function VenturesTeaser() {
         </Reveal>
 
         <ul className={styles.grid}>
-          {orderedVentures.map((v, i) => (
+          {ventures.map((v, i) => (
             <Reveal as="li" key={v.slug} delay={i * 90}>
               <Link href="/ventures" className={styles.card}>
                 <span className={styles.status}>

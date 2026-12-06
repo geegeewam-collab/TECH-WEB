@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { featuredProjects } from "@/content/work";
+import type { Project } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import SectionLabel from "@/components/SectionLabel";
 import WorkShowcaseItem from "./WorkShowcaseItem";
@@ -10,7 +10,11 @@ import styles from "./SelectedWork.module.css";
  * Each featured project holds the screen while its product screens
  * glide through a device frame, then hands over to the next.
  */
-export default function SelectedWork() {
+export default function SelectedWork({
+  featuredProjects,
+}: {
+  featuredProjects: Project[];
+}) {
   const total = featuredProjects.length;
 
   return (
