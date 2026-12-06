@@ -85,6 +85,210 @@
   max-width: 34ch;
 }
 
+/* --- merged sections (Selected work / Ventures) --- */
+.section {
+  padding-top: clamp(4rem, 9vw, 7.5rem);
+  border-top: 1px solid var(--hairline);
+  scroll-margin-top: 90px; /* so #work / #ventures don't land under the sticky nav */
+}
+
+.sectionHead {
+  max-width: 48ch;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.sectionTitle {
+  font-size: var(--step-3);
+  font-weight: 400;
+  margin-top: 1rem;
+}
+
+.sectionSub {
+  color: var(--muted);
+  font-size: var(--step-1);
+  line-height: 1.5;
+  margin-top: 1rem;
+  max-width: 38ch;
+}
+
+/* selected work — image cards */
+.workGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.workCard {
+  display: flex;
+  flex-direction: column;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background: var(--bg-card);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+.workCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(255, 133, 0, 0.06);
+}
+
+.thumb {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: var(--bg-raised);
+}
+
+.thumbGradient {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, var(--bg-card), var(--bg-raised));
+}
+
+.workInfo {
+  padding: clamp(1.2rem, 2.5vw, 1.8rem);
+}
+
+.workTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.8rem;
+}
+
+.workTag {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: var(--hairline);
+  padding: 0.25rem 0.55rem;
+  border-radius: 999px;
+}
+
+.workName {
+  font-size: var(--step-2);
+  margin-bottom: 0.5rem;
+}
+
+.workOutcome {
+  color: var(--muted);
+  font-size: var(--step-0);
+  line-height: 1.5;
+}
+
+/* ventures — row cards */
+.ventureList {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
+}
+
+.ventureCard {
+  position: relative;
+  display: flex;
+  gap: clamp(1.2rem, 3vw, 2rem);
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+.ventureCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    circle at 90% 0%,
+    rgba(255, 133, 0, 0.08),
+    transparent 55%
+  );
+  opacity: 0.7;
+  transition: opacity 0.4s var(--ease);
+  pointer-events: none;
+}
+.ventureCard:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.1);
+}
+.ventureCard:hover::after {
+  opacity: 1;
+}
+
+.ventureIndex {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.4rem;
+  height: 2.4rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: var(--orange);
+  flex-shrink: 0;
+}
+
+.ventureContent {
+  position: relative;
+  flex: 1;
+}
+
+.ventureTop {
+  display: flex;
+  align-items: baseline;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+}
+
+.ventureName {
+  font-size: var(--step-2);
+}
+
+.ventureStatus {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--dim);
+  background: var(--hairline);
+  padding: 0.25rem 0.6rem;
+  border-radius: 999px;
+}
+
+.ventureWhat {
+  color: var(--muted);
+  font-size: var(--step-0);
+  line-height: 1.55;
+  max-width: 50ch;
+  margin-top: 0.6rem;
+}
+
+.ventureLink {
+  display: inline-block;
+  margin-top: 0.8rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--orange);
+  transition: color 0.25s var(--ease);
+}
+.ventureLink:hover {
+  color: var(--orange-bright);
+}
+
+@media (max-width: 760px) {
+  .workGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* --- CTA --- */
 .cta {
   padding-top: clamp(4rem, 8vw, 7rem);

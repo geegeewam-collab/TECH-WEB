@@ -1,10 +1,18 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import type { NavLink } from "@/content/types";
 import styles from "./Nav.module.css";
+
+/** "/" only matches the homepage exactly; other links match by prefix
+ *  so nested routes under them still count as the same section. */
+function isActive(pathname: string, href: string) {
+  if (href === "/") return pathname === "/";
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
 
 export default function Nav({
   nav,
@@ -13,6 +21,7 @@ export default function Nav({
   nav: NavLink[];
   siteName: string;
 }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -46,13 +55,31 @@ export default function Nav({
         <Logo siteName={siteName} />
 
         <nav className={styles.links} aria-label="Primary">
-          {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.link}>
-              {item.label}
-            </Link>
-          ))}
-          <Link href="/contact" className={styles.cta}>
+          {nav.map((item) => {
+            const active = isActive(pathname, item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                className={`${styles.link} ${active ? styles.linkActive : ""}`}
+                aria-current={active ? "page" : undefined}
+              >
+                {item.label}
+                {active && <span className={styles.dot} aria-hidden="true" />}
+              </Link>
+            );
+          })}
+          <Link
+            href="/contact"
+            className={`${styles.cta} ${
+              isActive(pathname, "/contact") ? styles.linkActive : ""
+            }`}
+            aria-current={isActive(pathname, "/contact") ? "page" : undefined}
+          >
             Let&apos;s talk
+            {isActive(pathname, "/contact") && (
+              <span className={styles.dot} aria-hidden="true" />
+            )}
           </Link>
         </nav>
 
@@ -70,22 +97,35 @@ export default function Nav({
       {open && (
         <div className={styles.overlay} role="dialog" aria-modal="true">
           <nav className={styles.overlayLinks} aria-label="Mobile">
-            {nav.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={styles.overlayLink}
-                onClick={() => setOpen(false)}
-              >
-                {item.label}
-              </Link>
-            ))}
+            {nav.map((item) => {
+              const active = isActive(pathname, item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`${styles.overlayLink} ${
+                    active ? styles.linkActive : ""
+                  }`}
+                  aria-current={active ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                >
+                  {item.label}
+                  {active && <span className={styles.dot} aria-hidden="true" />}
+                </Link>
+              );
+            })}
             <Link
               href="/contact"
-              className={styles.overlayCta}
+              className={`${styles.overlayCta} ${
+                isActive(pathname, "/contact") ? styles.linkActive : ""
+              }`}
+              aria-current={isActive(pathname, "/contact") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               Let&apos;s talk
+              {isActive(pathname, "/contact") && (
+                <span className={styles.dot} aria-hidden="true" />
+              )}
             </Link>
           </nav>
         </div>

@@ -42,9 +42,8 @@ async function adminClient() {
 
 function revalidatePublicPages() {
   revalidatePath("/");
-  revalidatePath("/work");
+  revalidatePath("/studio");
   revalidatePath("/work/[slug]", "page");
-  revalidatePath("/ventures");
   revalidatePath("/contact");
 }
 
