@@ -45,11 +45,28 @@
 }
 
 .pillar {
-  padding-top: 1.5rem;
-  border-top: 1px solid var(--hairline);
+  padding: clamp(1.75rem, 3vw, 2.5rem);
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius);
+  transition: border-color 0.4s var(--ease), transform 0.4s var(--ease),
+    box-shadow 0.4s var(--ease);
+}
+.pillar:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.1);
 }
 
 .pillarIndex {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.1em;

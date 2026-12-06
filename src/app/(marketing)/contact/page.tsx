@@ -27,6 +27,7 @@ export default async function ContactPage() {
         {/* direct channels */}
         <div className={styles.channels}>
           <div className={styles.channel}>
+            <span className={styles.channelIcon} aria-hidden="true">✉</span>
             <span className={styles.channelLabel}>Email</span>
             <a
               href={`mailto:${site.contact.email}`}
@@ -37,6 +38,7 @@ export default async function ContactPage() {
           </div>
 
           <div className={styles.channel}>
+            <span className={styles.channelIcon} aria-hidden="true">↗</span>
             <span className={styles.channelLabel}>WhatsApp</span>
             <a
               href={whatsappUrl}
@@ -49,6 +51,7 @@ export default async function ContactPage() {
           </div>
 
           <div className={styles.channel}>
+            <span className={styles.channelIcon} aria-hidden="true">◎</span>
             <span className={styles.channelLabel}>Location</span>
             <span className={styles.channelValue}>
               {site.contact.location}
@@ -57,6 +60,7 @@ export default async function ContactPage() {
 
           {site.contact.availability && (
             <div className={styles.channel}>
+              <span className={styles.channelIcon} aria-hidden="true">●</span>
               <span className={styles.channelLabel}>Availability</span>
               <span className={styles.channelValue}>
                 {site.contact.availability}

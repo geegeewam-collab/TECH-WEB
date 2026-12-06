@@ -1,10 +1,10 @@
 .page {
-  padding-top: 10rem;
-  padding-bottom: 6rem;
+  padding-top: clamp(4rem, 10vh, 7rem);
+  padding-bottom: clamp(5rem, 12vw, 10rem);
 }
 
 .hero {
-  margin-bottom: 4rem;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
 .headline {
@@ -33,13 +33,36 @@
 .channels {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
+  gap: clamp(1rem, 2.5vw, 1.5rem);
 }
 
 .channel {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 0.35rem;
+  padding: clamp(1.5rem, 3vw, 2rem);
+  background: linear-gradient(160deg, var(--bg-card), var(--bg-raised));
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  border-radius: var(--radius);
+  transition: border-color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+.channel:hover {
+  border-color: rgba(0, 0, 0, 0.1);
+  transform: translateY(-3px);
+}
+
+.channelIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.2rem;
+  height: 2.2rem;
+  margin-bottom: 0.5rem;
+  border-radius: 50%;
+  background: var(--orange-soft);
+  color: var(--orange);
+  font-size: 1rem;
 }
 
 .channelLabel {
