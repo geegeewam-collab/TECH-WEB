@@ -4,9 +4,6 @@ import type { Metadata } from "next";
 import "@fontsource-variable/fraunces";
 import "@fontsource-variable/hanken-grotesk";
 import "@fontsource-variable/geist-mono";
-import Nav from "@/components/Nav";
-import Footer from "@/components/Footer";
-import TawkChat from "@/components/TawkChat";
 import { getSiteSettings } from "@/lib/content";
 import "./globals.css";
 
@@ -34,24 +31,17 @@ export async function generateMetadata(): Promise<Metadata> {
   };
 }
 
-export default async function RootLayout({
+// Deliberately minimal: fonts, globals, metadata only. The marketing site's
+// nav/footer/chat widget live in (marketing)/layout.tsx so /admin and
+// /portal get their own clean shell instead of the public site chrome.
+export default function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
-  const site = await getSiteSettings();
-
   return (
     <html lang="en">
-      <body>
-        <a href="#main" className="skip-link">
-          Skip to content
-        </a>
-        <Nav nav={site.nav} siteName={site.name} />
-        <main id="main">{children}</main>
-        <Footer site={site} />
-        <TawkChat />
-      </body>
+      <body>{children}</body>
     </html>
   );
 }
