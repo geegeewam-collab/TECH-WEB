@@ -23,11 +23,22 @@ export async function signInAdmin(formData: FormData) {
     );
   }
 
-  const { data: profile } = await supabase
+  const { data: profile, error: profileError } = await supabase
     .from("profiles")
     .select("role")
     .eq("id", data.user.id)
     .maybeSingle();
+
+  console.error(
+    "ADMIN_LOGIN_DEBUG",
+    JSON.stringify({
+      supabaseUrl: process.env.NEXT_PUBLIC_SUPABASE_URL,
+      userId: data.user.id,
+      userEmail: data.user.email,
+      profile,
+      profileError,
+    }),
+  );
 
   if (profile?.role !== "admin") {
     await supabase.auth.signOut();
