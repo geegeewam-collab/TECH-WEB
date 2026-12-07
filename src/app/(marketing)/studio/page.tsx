@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import styles from "./studio.module.css";
 
@@ -11,9 +12,20 @@ export const metadata: Metadata = {
 export default function StudioPage() {
   return (
     <main className={styles.page}>
-      <section className={`container ${styles.hero}`}>
-        <span className="eyebrow">The studio</span>
-        <h1 className={styles.headline}>Built Here. Built Different.</h1>
+      <section className={styles.heroFull}>
+        <Image
+          src="/studio/hero.png"
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className={styles.heroImage}
+        />
+        <div className={styles.heroOverlay} />
+        <div className={`container ${styles.heroContent}`}>
+          <span className={styles.heroEyebrow}>The studio</span>
+          <h1 className={styles.headline}>Built Here. Built Different.</h1>
+        </div>
       </section>
 
       <section className={`container ${styles.body}`}>
@@ -28,6 +40,21 @@ export default function StudioPage() {
             work.
           </p>
         </div>
+
+        <figure className={styles.workspace}>
+          <div className={styles.workspaceImageWrap}>
+            <Image
+              src="/studio/workspace.jpg"
+              alt="Geegee Co's desk setup — dual monitors and a quiet corner to build in"
+              fill
+              sizes="(max-width: 760px) 100vw, 900px"
+              className={styles.workspaceImage}
+            />
+          </div>
+          <figcaption className={styles.workspaceCaption}>
+            Where the work happens — Nairobi
+          </figcaption>
+        </figure>
 
         <div className={styles.pillars}>
           <div className={styles.pillar}>
