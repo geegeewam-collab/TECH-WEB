@@ -33,7 +33,7 @@ export default function SelectedWork({
       ))}
 
       <div className={`container ${styles.more}`}>
-        <Link href="/work" className={styles.moreLink}>
+        <Link href="/studio#work" className={styles.moreLink}>
           View all work <span aria-hidden="true">→</span>
         </Link>
       </div>

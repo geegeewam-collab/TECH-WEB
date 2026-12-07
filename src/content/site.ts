@@ -5,10 +5,8 @@ export const site: SiteSettings = {
   wordmark: "geegee",
   tagline: "Built Here. Built Different.",
   nav: [
-    { label: "Work", href: "/work" },
-    { label: "Ventures", href: "/ventures" },
+    { label: "Home", href: "/" },
     { label: "Studio", href: "/studio" },
-    { label: "Contact", href: "/contact" },
   ],
   contact: {
     email: "griffins@geegee.co.ke",

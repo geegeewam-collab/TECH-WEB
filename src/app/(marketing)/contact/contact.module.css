@@ -1,5 +1,5 @@
 .page {
-  padding-top: 10rem;
+  padding-top: clamp(4rem, 10vh, 7rem);
   padding-bottom: 6rem;
 }
 
