@@ -111,27 +111,30 @@ export default async function StudioPage() {
       </section>
 
       {/* --- Ventures: the ones we keep and run ourselves --- */}
-      <section id="ventures" className={`container ${styles.section}`}>
-        <span className="eyebrow">Ventures</span>
-        <h2 className={styles.sectionHeadline}>Some things we keep.</h2>
-        <p className={styles.sectionSub}>
-          We don&apos;t only build for clients. A few ideas we back ourselves
-          — and run.
-        </p>
-
-        <div className={styles.ventureList}>
-          {orderedVentures.map((venture, i) => (
-            <article key={venture.slug} className={styles.ventureCard}>
-              <span className={styles.ventureIndex}>
-                {String(i + 1).padStart(2, "0")}
+      <section id="ventures" className={styles.venturesBand}>
+        <div className={`container ${styles.venturesInner}`}>
+          <div className={styles.venturesHead}>
+            <div>
+              <span className={styles.venturesEyebrow}>
+                <span aria-hidden="true" />
+                Ventures
               </span>
-              <div className={styles.ventureContent}>
-                <div className={styles.ventureTop}>
-                  <h3 className={styles.ventureName}>{venture.name}</h3>
-                  <span className={styles.ventureStatus}>
-                    {statusLabel[venture.status]}
-                  </span>
-                </div>
+              <h2 className={styles.venturesHeadline}>Some things we keep.</h2>
+            </div>
+            <p className={styles.venturesSub}>
+              A few ideas we back ourselves — and run.
+            </p>
+          </div>
+
+          <div className={styles.ventureGrid}>
+            {orderedVentures.map((venture) => (
+              <article key={venture.slug} className={styles.ventureCard}>
+                <span className={styles.ventureArc} aria-hidden="true" />
+                <span className={styles.ventureStatus}>
+                  <span className={styles.ventureDot} aria-hidden="true" />
+                  {statusLabel[venture.status]}
+                </span>
+                <h3 className={styles.ventureName}>{venture.name}</h3>
                 <p className={styles.ventureWhat}>{venture.what}</p>
                 {venture.url && (
                   <a
@@ -140,12 +143,12 @@ export default async function StudioPage() {
                     rel="noopener noreferrer"
                     className={styles.ventureLink}
                   >
-                    Visit ↗
+                    Explore ↗
                   </a>
                 )}
-              </div>
-            </article>
-          ))}
+              </article>
+            ))}
+          </div>
         </div>
       </section>
 
