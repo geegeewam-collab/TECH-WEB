@@ -7,11 +7,34 @@
   border-bottom: 1px solid transparent;
 }
 
+/* home only — floats over the full-bleed hero instead of pushing it down */
+.homeNav {
+  position: fixed;
+  width: 100%;
+}
+
 .scrolled {
   background: rgba(250, 246, 241, 0.88);
   backdrop-filter: saturate(140%) blur(20px);
   -webkit-backdrop-filter: saturate(140%) blur(20px);
   border-bottom-color: rgba(0, 0, 0, 0.06);
+}
+
+/* home hero is a dark photo — lighten the nav text until it's scrolled past */
+.onDark {
+  --logo-color: var(--white);
+}
+.onDark .link {
+  color: rgba(250, 246, 241, 0.82);
+}
+.onDark .link:hover {
+  color: var(--white);
+}
+.onDark .cta {
+  color: var(--white);
+}
+.onDark .toggle .bar {
+  background: var(--white);
 }
 
 .inner {
