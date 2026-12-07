@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import type { NavLink } from "@/content/types";
@@ -13,6 +14,8 @@ export default function Nav({
   nav: NavLink[];
   siteName: string;
 }) {
+  const pathname = usePathname();
+  const isHome = pathname === "/";
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -37,9 +40,13 @@ export default function Nav({
     };
   }, [open]);
 
+  const onDark = isHome && !scrolled;
+
   return (
     <header
-      className={`${styles.nav} ${scrolled ? styles.scrolled : ""}`}
+      className={`${styles.nav} ${isHome ? styles.homeNav : ""} ${
+        scrolled ? styles.scrolled : ""
+      } ${onDark ? styles.onDark : ""}`}
       data-open={open}
     >
       <div className={`container ${styles.inner}`}>

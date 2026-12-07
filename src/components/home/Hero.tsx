@@ -1,6 +1,6 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Hero as HeroContent } from "@/content/types";
-import HeroLight from "./HeroLight";
 import styles from "./Hero.module.css";
 
 export default function Hero({ hero }: { hero: HeroContent }) {
@@ -9,7 +9,15 @@ export default function Hero({ hero }: { hero: HeroContent }) {
 
   return (
     <section className={styles.hero} aria-labelledby="hero-heading">
-      <HeroLight />
+      <Image
+        src="/home/hero.png"
+        alt=""
+        fill
+        priority
+        sizes="100vw"
+        className={styles.heroImage}
+      />
+      <div className={styles.heroOverlay} />
       <div className={`container ${styles.inner}`}>
         <p className={styles.kicker}>{kicker}</p>
 
