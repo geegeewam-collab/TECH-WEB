@@ -98,7 +98,7 @@ export default async function CaseStudyPage({
 
       {/* back link */}
       <section className={`container ${styles.backSection}`}>
-        <Link href="/work" className={styles.back}>
+        <Link href="/studio#work" className={styles.back}>
           ← All work
         </Link>
       </section>

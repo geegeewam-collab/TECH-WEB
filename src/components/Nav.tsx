@@ -42,6 +42,11 @@ export default function Nav({
 
   const onDark = isHome && !scrolled;
 
+  const isActive = (href: string) =>
+    href === "/"
+      ? pathname === "/"
+      : pathname === href || (href === "/studio" && pathname.startsWith("/work"));
+
   return (
     <header
       className={`${styles.nav} ${isHome ? styles.homeNav : ""} ${
@@ -54,12 +59,27 @@ export default function Nav({
 
         <nav className={styles.links} aria-label="Primary">
           {nav.map((item) => (
-            <Link key={item.href} href={item.href} className={styles.link}>
+            <Link
+              key={item.href}
+              href={item.href}
+              className={styles.link}
+              aria-current={isActive(item.href) ? "page" : undefined}
+            >
               {item.label}
+              {isActive(item.href) && (
+                <span className={styles.dot} aria-hidden="true" />
+              )}
             </Link>
           ))}
-          <Link href="/contact" className={styles.cta}>
+          <Link
+            href="/contact"
+            className={styles.cta}
+            aria-current={isActive("/contact") ? "page" : undefined}
+          >
             Let&apos;s talk
+            {isActive("/contact") && (
+              <span className={styles.dot} aria-hidden="true" />
+            )}
           </Link>
         </nav>
 
@@ -82,17 +102,25 @@ export default function Nav({
                 key={item.href}
                 href={item.href}
                 className={styles.overlayLink}
+                aria-current={isActive(item.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {item.label}
+                {isActive(item.href) && (
+                  <span className={styles.dot} aria-hidden="true" />
+                )}
               </Link>
             ))}
             <Link
               href="/contact"
               className={styles.overlayCta}
+              aria-current={isActive("/contact") ? "page" : undefined}
               onClick={() => setOpen(false)}
             >
               Let&apos;s talk
+              {isActive("/contact") && (
+                <span className={styles.dot} aria-hidden="true" />
+              )}
             </Link>
           </nav>
         </div>

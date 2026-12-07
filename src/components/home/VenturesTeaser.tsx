@@ -33,7 +33,7 @@ export default function VenturesTeaser({
         <ul className={styles.grid}>
           {ventures.map((v, i) => (
             <Reveal as="li" key={v.slug} delay={i * 90}>
-              <Link href="/ventures" className={styles.card}>
+              <Link href="/studio#ventures" className={styles.card}>
                 <span className={styles.status}>
                   <span className={styles.dot} aria-hidden="true" />
                   {statusLabel[v.status]}
