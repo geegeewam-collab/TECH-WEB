@@ -1,4 +1,5 @@
 .section {
+  background: var(--black);
   padding-block: clamp(5rem, 12vw, 11rem);
   position: relative;
   overflow: hidden;
@@ -13,7 +14,7 @@
   transform: translateX(-50%);
   background: radial-gradient(
     circle,
-    rgba(255, 133, 0, 0.1) 0%,
+    rgba(255, 133, 0, 0.16) 0%,
     rgba(255, 133, 0, 0) 60%
   );
   pointer-events: none;
@@ -27,10 +28,30 @@
   align-items: center;
 }
 
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--terracotta);
+  margin-bottom: 1.2rem;
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.4rem;
+  height: 1px;
+  background: var(--terracotta);
+}
+
 .line {
   font-size: var(--step-5);
   font-weight: 500;
   letter-spacing: -0.03em;
+  color: var(--white);
   margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
 }
 
@@ -39,11 +60,11 @@
   align-items: center;
   gap: 0.6rem;
   font-size: var(--step-1);
-  color: var(--cream-strong);
+  color: var(--white);
   padding: 0.9rem 2rem;
   border: 1px solid var(--terracotta);
   border-radius: 999px;
-  background: var(--terracotta-soft);
+  background: rgba(255, 133, 0, 0.14);
   transition: background 0.3s var(--ease), transform 0.3s var(--ease);
 }
 .cta span {

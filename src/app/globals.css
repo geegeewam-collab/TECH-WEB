@@ -158,11 +158,21 @@ svg {
 }
 
 .eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
   font-family: var(--font-mono);
   font-size: var(--step--1);
   letter-spacing: 0.18em;
   text-transform: uppercase;
   color: var(--terracotta);
+}
+.eyebrow::before {
+  content: "";
+  display: inline-block;
+  width: 1.4rem;
+  height: 1px;
+  background: var(--terracotta);
 }
 
 /* quiet section label — used only where a visitor needs a signpost. */

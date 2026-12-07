@@ -152,11 +152,14 @@ export default async function StudioPage() {
         </div>
       </section>
 
-      <section className={`container ${styles.cta}`}>
-        <h2 className={styles.ctaLine}>Ready to build?</h2>
-        <Link href="/contact" className={styles.ctaLink}>
-          Let&apos;s talk <span>→</span>
-        </Link>
+      <section className={styles.ctaBand}>
+        <div className={`container ${styles.cta}`}>
+          <span className={styles.ctaEyebrow}>Let&apos;s build</span>
+          <h2 className={styles.ctaLine}>Ready to build?</h2>
+          <Link href="/contact" className={styles.ctaLink}>
+            Let&apos;s talk <span>→</span>
+          </Link>
+        </div>
       </section>
     </main>
   );

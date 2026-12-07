@@ -14,6 +14,7 @@ export default function ContactBand({
     <section className={styles.section} aria-labelledby="contact-band-heading">
       <div className={`container ${styles.inner}`}>
         <Reveal>
+          <span className={styles.eyebrow}>Let&apos;s build</span>
           <h2 id="contact-band-heading" className={styles.line}>
             {line}
           </h2>
