@@ -1,21 +1,21 @@
 .section {
   position: relative;
   overflow: hidden;
-  background: var(--black);
-  color: var(--white);
-  border-top: 1px solid rgba(250, 246, 241, 0.14);
+  background: var(--bg-raised);
+  color: var(--black);
+  border-top: 1px solid var(--hairline);
   padding-block: clamp(5rem, 12vw, 10rem);
 }
 .section::before,
 .section::after {
   content: "";
   position: absolute;
-  border: 1px solid rgba(250, 246, 241, 0.12);
+  border: 1px solid var(--hairline);
   border-radius: 50%;
   pointer-events: none;
 }
 .section::before {
-  border-color: rgba(255, 133, 0, 0.3);
+  border-color: rgba(255, 133, 0, 0.45);
   width: clamp(24rem, 50vw, 44rem);
   aspect-ratio: 1;
   left: -12rem;
@@ -41,7 +41,7 @@
   font-weight: 500;
   line-height: 0.98;
   letter-spacing: -0.04em;
-  color: var(--white);
+  color: var(--black);
   margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
 }
 
@@ -51,14 +51,14 @@
   gap: 0.8rem;
   padding: 1.05rem 2.2rem;
   border-radius: 999px;
-  background: var(--orange);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
   font-size: var(--step-1);
   transition: background 0.3s var(--ease), color 0.3s var(--ease),
     gap 0.4s var(--ease-out);
 }
 .cta:hover {
-  background: var(--white);
+  background: var(--orange);
   color: var(--black);
   gap: 1.2rem;
 }
