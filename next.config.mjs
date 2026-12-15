@@ -6,15 +6,10 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    // Work and Ventures are sections on /about; /studio was renamed to /about.
+    // /studio was renamed to /about; Ventures now live on /work.
     return [
       { source: "/studio", destination: "/about", permanent: true },
-      { source: "/work", destination: "/about#work", permanent: false },
-      {
-        source: "/ventures",
-        destination: "/about#ventures",
-        permanent: false,
-      },
+      { source: "/ventures", destination: "/work#products", permanent: false },
     ];
   },
 };

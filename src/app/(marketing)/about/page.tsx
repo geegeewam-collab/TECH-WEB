@@ -1,8 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
-import { getAllProjects, getVentures } from "@/lib/content";
-import type { WorkStatus } from "@/content/types";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
@@ -11,25 +8,17 @@ export const metadata: Metadata = {
     "Geegee Co is a Nairobi company that builds products, for clients and for the world. Client work, and products we launch and run ourselves.",
 };
 
-export const revalidate = 60;
-
-const statusLabel: Record<WorkStatus, string> = {
-  live: "Live",
-  "in-development": "In development",
-  "coming-soon": "Coming soon",
-};
-
-export default async function AboutPage() {
-  const [allProjects, orderedVentures] = await Promise.all([
-    getAllProjects(),
-    getVentures(),
-  ]);
-
+export default function AboutPage() {
   return (
     <main className={styles.page}>
       <section className={`container ${styles.hero}`}>
         <span className="eyebrow">The company</span>
-        <h1 className={styles.headline}>Built Here. Built Different.</h1>
+        <h1 className={styles.headline}>
+          <span>Built here.</span>
+          <span>
+            Built <em>different.</em>
+          </span>
+        </h1>
       </section>
 
       <section className={`container ${styles.body}`}>
@@ -46,7 +35,7 @@ export default async function AboutPage() {
         </div>
 
         <div className={styles.pillars}>
-          <div className={styles.pillar}>
+          <div className={`${styles.pillar} ${styles.pillarBlack}`}>
             <span className={styles.pillarIndex}>01</span>
             <h2 className={styles.pillarName}>Make</h2>
             <p className={styles.pillarText}>
@@ -54,100 +43,13 @@ export default async function AboutPage() {
               actually solves the problem.
             </p>
           </div>
-          <div className={styles.pillar}>
+          <div className={`${styles.pillar} ${styles.pillarOrange}`}>
             <span className={styles.pillarIndex}>02</span>
             <h2 className={styles.pillarName}>Shape</h2>
             <p className={styles.pillarText}>
               Brand, identity, design and direction — so the solution gets
               understood, trusted and remembered.
             </p>
-          </div>
-        </div>
-      </section>
-
-      {/* --- Work: client projects, proof not promises --- */}
-      <section id="work" className={`container ${styles.section}`}>
-        <span className="eyebrow">Work</span>
-        <h2 className={styles.sectionHeadline}>Proof, not promises.</h2>
-        <p className={styles.sectionSub}>
-          Every project here shipped, runs, and earns for someone.
-        </p>
-
-        <div className={styles.workGrid}>
-          {allProjects.map((project) => (
-            <Link
-              key={project.slug}
-              href={`/work/${project.slug}`}
-              className={styles.workCard}
-            >
-              <div className={styles.workThumb}>
-                {project.screens?.[0] ? (
-                  <Image
-                    src={project.screens[0]}
-                    alt={`${project.name} — product screen`}
-                    fill
-                    sizes="(max-width: 760px) 100vw, 50vw"
-                    style={{ objectFit: "cover" }}
-                  />
-                ) : (
-                  <div className={styles.workGradient} aria-hidden="true" />
-                )}
-              </div>
-
-              <div className={styles.workInfo}>
-                <div className={styles.workTags}>
-                  {project.tags.map((tag) => (
-                    <span key={tag} className={styles.workTag}>
-                      {tag}
-                    </span>
-                  ))}
-                </div>
-                <h3 className={styles.workName}>{project.name}</h3>
-                <p className={styles.workOutcome}>{project.outcome}</p>
-              </div>
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {/* --- Ventures: the ones we keep and run ourselves --- */}
-      <section id="ventures" className={styles.venturesBand}>
-        <div className={`container ${styles.venturesInner}`}>
-          <div className={styles.venturesHead}>
-            <div>
-              <span className={styles.venturesEyebrow}>
-                <span aria-hidden="true" />
-                Ventures
-              </span>
-              <h2 className={styles.venturesHeadline}>Some things we keep.</h2>
-            </div>
-            <p className={styles.venturesSub}>
-              A few ideas we back ourselves — and run.
-            </p>
-          </div>
-
-          <div className={styles.ventureGrid}>
-            {orderedVentures.map((venture) => (
-              <article key={venture.slug} className={styles.ventureCard}>
-                <span className={styles.ventureArc} aria-hidden="true" />
-                <span className={styles.ventureStatus}>
-                  <span className={styles.ventureDot} aria-hidden="true" />
-                  {statusLabel[venture.status]}
-                </span>
-                <h3 className={styles.ventureName}>{venture.name}</h3>
-                <p className={styles.ventureWhat}>{venture.what}</p>
-                {venture.url && (
-                  <a
-                    href={venture.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className={styles.ventureLink}
-                  >
-                    Explore ↗
-                  </a>
-                )}
-              </article>
-            ))}
           </div>
         </div>
       </section>

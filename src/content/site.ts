@@ -6,6 +6,7 @@ export const site: SiteSettings = {
   tagline: "Built Here. Built Different.",
   nav: [
     { label: "Home", href: "/" },
+    { label: "Work", href: "/work" },
     { label: "About", href: "/about" },
   ],
   contact: {
