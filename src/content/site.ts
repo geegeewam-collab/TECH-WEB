@@ -6,7 +6,7 @@ export const site: SiteSettings = {
   tagline: "Built Here. Built Different.",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Studio", href: "/studio" },
+    { label: "About", href: "/about" },
   ],
   contact: {
     email: "griffins@geegee.co.ke",

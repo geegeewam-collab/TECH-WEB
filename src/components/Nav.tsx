@@ -45,7 +45,7 @@ export default function Nav({
   const isActive = (href: string) =>
     href === "/"
       ? pathname === "/"
-      : pathname === href || (href === "/studio" && pathname.startsWith("/work"));
+      : pathname === href || (href === "/about" && pathname.startsWith("/work"));
 
   return (
     <header

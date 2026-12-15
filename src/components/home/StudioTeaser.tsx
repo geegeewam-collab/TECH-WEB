@@ -1,6 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { HomeContent } from "@/content/types";
+import { LogoMark } from "@/components/Logo";
 import Reveal from "@/components/Reveal";
 import styles from "./StudioTeaser.module.css";
 
@@ -18,19 +18,13 @@ export default function StudioTeaser({
           <h2 id="studio-heading" className={styles.body}>
             {body}
           </h2>
-          <Link href="/studio" className={styles.link}>
+          <Link href="/about" className={styles.link}>
             {linkLabel} <span aria-hidden="true">→</span>
           </Link>
         </Reveal>
 
         <Reveal className={styles.imageWrap} delay={100}>
-          <Image
-            src="/home/workspace.jpg"
-            alt="Geegee Co's desk setup — dual monitors and a quiet corner to build in"
-            fill
-            sizes="(max-width: 900px) 0px, 50vw"
-            className={styles.image}
-          />
+          <LogoMark className={styles.mark} />
         </Reveal>
       </div>
     </section>

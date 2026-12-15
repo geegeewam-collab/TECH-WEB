@@ -47,7 +47,8 @@ export const getSiteSettings = cache(async function getSiteSettings(): Promise<S
       name: data.name,
       wordmark: data.wordmark,
       tagline: data.tagline,
-      nav: data.nav,
+      // Nav isn't editable in admin, so always use the code version.
+      nav: staticSite.nav,
       contact: data.contact,
     };
   } catch (err) {

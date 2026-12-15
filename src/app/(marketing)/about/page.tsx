@@ -3,12 +3,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { getAllProjects, getVentures } from "@/lib/content";
 import type { WorkStatus } from "@/content/types";
-import styles from "./studio.module.css";
+import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "Studio",
+  title: "About",
   description:
-    "Inside Geegee Co — a Nairobi studio that builds digital products with an owner's mindset. Client work and the ventures we run ourselves.",
+    "Geegee Co is a Nairobi company that builds products, for clients and for the world. Client work, and products we launch and run ourselves.",
 };
 
 export const revalidate = 60;
@@ -19,7 +19,7 @@ const statusLabel: Record<WorkStatus, string> = {
   "coming-soon": "Coming soon",
 };
 
-export default async function StudioPage() {
+export default async function AboutPage() {
   const [allProjects, orderedVentures] = await Promise.all([
     getAllProjects(),
     getVentures(),
@@ -28,20 +28,20 @@ export default async function StudioPage() {
   return (
     <main className={styles.page}>
       <section className={`container ${styles.hero}`}>
-        <span className="eyebrow">The studio</span>
+        <span className="eyebrow">The company</span>
         <h1 className={styles.headline}>Built Here. Built Different.</h1>
       </section>
 
       <section className={`container ${styles.body}`}>
         <div className={styles.block}>
           <p className={styles.lead}>
-            Geegee Co is a small Nairobi studio with an owner&apos;s mindset.
+            Geegee Co is a Nairobi company that builds products, for clients and for the world.
           </p>
           <p className={styles.text}>
-            We build digital products for clients across payments, tourism and
-            the creative world — and we build and run a few of our own. We care
-            about the result more than the deliverable, and it shows in the
-            work.
+            We design and build digital products for clients across payments,
+            tourism and the creative world. We also launch and run products of
+            our own, open to anyone, so we know what it takes to make one work
+            long after it ships.
           </p>
         </div>
 

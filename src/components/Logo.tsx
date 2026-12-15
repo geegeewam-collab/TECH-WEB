@@ -7,19 +7,10 @@ type Props = {
   siteName?: string;
 };
 
-/**
- * Brand identity — figure-8 mark with orange eye + "GeeGee Co." wordmark.
- * mark: standalone icon for tight spaces / favicons.
- * wordmark (default): mark + text lockup.
- */
-export default function Logo({
-  variant = "wordmark",
-  className,
-  siteName = "Geegee Co",
-}: Props) {
-  const mark = (
+export function LogoMark({ className }: { className?: string }) {
+  return (
     <svg
-      className={styles.mark}
+      className={className}
       viewBox="0 0 280 600"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -43,6 +34,19 @@ export default function Logo({
       />
     </svg>
   );
+}
+
+/**
+ * Brand identity — figure-8 mark with orange eye + "GeeGee Co." wordmark.
+ * mark: standalone icon for tight spaces / favicons.
+ * wordmark (default): mark + text lockup.
+ */
+export default function Logo({
+  variant = "wordmark",
+  className,
+  siteName = "Geegee Co",
+}: Props) {
+  const mark = <LogoMark className={styles.mark} />;
 
   return (
     <Link

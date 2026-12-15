@@ -6,12 +6,13 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
   },
   async redirects() {
-    // Work and Ventures are now sections on /studio rather than standalone pages.
+    // Work and Ventures are sections on /about; /studio was renamed to /about.
     return [
-      { source: "/work", destination: "/studio#work", permanent: false },
+      { source: "/studio", destination: "/about", permanent: true },
+      { source: "/work", destination: "/about#work", permanent: false },
       {
         source: "/ventures",
-        destination: "/studio#ventures",
+        destination: "/about#ventures",
         permanent: false,
       },
     ];

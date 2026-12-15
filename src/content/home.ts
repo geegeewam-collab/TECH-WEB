@@ -29,8 +29,8 @@ export const home: HomeContent = {
   },
   studioTeaser: {
     body:
-      "Geegee Co is a small Nairobi studio with an owner's mindset. We build digital products for clients across payments, tourism and the creative world — and we build and run a few of our own. We care about the result more than the deliverable, and it shows in the work.",
-    linkLabel: "Inside the studio",
+      "Geegee Co is a Nairobi company that builds products, for clients and for the world. We design and build digital products for clients across payments, tourism and the creative world. We also launch and run products of our own, open to anyone, so we know what it takes to make one work long after it ships.",
+    linkLabel: "About Geegee Co",
   },
   contactBand: {
     line: "Let's build something.",
