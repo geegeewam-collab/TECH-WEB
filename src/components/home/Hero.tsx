@@ -19,7 +19,7 @@ export default function Hero({ hero }: { hero: HeroContent }) {
       />
       <div className={styles.heroOverlay} />
       <div className={`container ${styles.inner}`}>
-        <p className={styles.kicker}>{kicker}</p>
+        {kicker && <p className={styles.kicker}>{kicker}</p>}
 
         <h1 id="hero-heading" className={styles.headline}>
           {headlineLines.map((line, i) => (

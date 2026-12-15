@@ -2,12 +2,8 @@ import type { HomeContent } from "./types";
 
 export const home: HomeContent = {
   hero: {
-    kicker: "Built different. Built here.",
-    headlineLines: [
-      "We solve problems.",
-      "We ship products.",
-      "We own a few ourselves.",
-    ],
+    kicker: "",
+    headlineLines: ["Built here.", "Built different."],
     ctaLabel: "Let's talk",
     ctaHref: "/contact",
   },
