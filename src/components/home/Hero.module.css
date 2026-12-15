@@ -39,6 +39,13 @@
   padding-block: clamp(5.5rem, 10vh, 7rem) clamp(3rem, 10vh, 7rem);
 }
 
+/* desktop: nudge the headline block left and down so it sits clear of the hand */
+@media (min-width: 900px) {
+  .inner {
+    transform: translate(-1.75rem, 2.5rem);
+  }
+}
+
 .kicker {
   font-family: var(--font-mono);
   font-size: var(--step--1);
