@@ -153,18 +153,27 @@
 }
 
 .more {
-  padding-block: clamp(3rem, 6vw, 5rem) 0;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(4rem, 8vw, 7rem);
 }
 .moreLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.95rem 1.7rem;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
   font-family: var(--font-mono);
-  font-size: var(--step--1);
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--black);
-  transition: color 0.25s var(--ease);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    gap 0.4s var(--ease-out);
 }
 .moreLink:hover {
-  color: var(--terracotta);
+  background: var(--orange);
+  color: var(--black);
+  gap: 1.3rem;
 }
 
 /* ---------- small screens & reduced motion: no pinning ---------- */

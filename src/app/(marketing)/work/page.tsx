@@ -9,13 +9,12 @@ import {
 import type { Project, Venture, WorkStatus } from "@/content/types";
 import Reveal from "@/components/Reveal";
 import ContactBand from "@/components/home/ContactBand";
-import WorkStrip, { type StripItem } from "./WorkStrip";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
   title: "Work",
   description:
-    "Products Geegee Co has built for clients, and products we launch and run ourselves — from Nairobi, for the world.",
+    "Selected client work, and the products Geegee Co builds and runs itself.",
 };
 
 export const revalidate = 60;
@@ -136,7 +135,7 @@ function ProductRow({ venture, index }: { venture: Venture; index: number }) {
   );
 }
 
-const marqueeWords = ["Built here", "Built different"];
+const marqueeWords = ["Made in Nairobi", "Made to last"];
 
 export default async function WorkPage() {
   const [projects, ventures, home] = await Promise.all([
@@ -144,23 +143,6 @@ export default async function WorkPage() {
     getVentures(),
     getHomeContent(),
   ]);
-
-  // interleave screens across projects: A1, B1, A2, B2 …
-  const stripItems: StripItem[] = [];
-  const maxScreens = Math.max(0, ...projects.map((p) => p.screens?.length ?? 0));
-  for (let s = 0; s < maxScreens; s++) {
-    for (const p of projects) {
-      const src = p.screens?.[s];
-      if (src) {
-        stripItems.push({
-          href: `/work/${p.slug}`,
-          src,
-          name: p.name,
-          tag: p.tags[0] ?? "",
-        });
-      }
-    }
-  }
 
   return (
     <main className={styles.page}>
@@ -199,13 +181,10 @@ export default async function WorkPage() {
         </div>
 
         <p className={styles.lede}>
-          Proof, not promises — products we&apos;ve built for clients, and
-          products we run ourselves.
+          A selection of what we&apos;ve shipped — and what we&apos;re still
+          building.
         </p>
       </section>
-
-      {/* --- Gallery strip --- */}
-      {stripItems.length > 0 && <WorkStrip items={stripItems} />}
 
       {/* --- Marquee --- */}
       <div className={styles.marquee} aria-hidden="true">
@@ -226,7 +205,7 @@ export default async function WorkPage() {
       <section id="client-work" className={styles.work}>
         <div className={`container ${styles.sectionLabel}`}>
           <span>01</span>
-          <span>Built for clients</span>
+          <span>Client work</span>
           <i aria-hidden="true" />
           <span className={styles.count}>{pad(projects.length)}</span>
         </div>
@@ -244,7 +223,7 @@ export default async function WorkPage() {
           <div className={`container ${styles.bandInner}`}>
             <div className={styles.bandLabel}>
               <span>02</span>
-              <span>Built by us</span>
+              <span>Our products</span>
               <i aria-hidden="true" />
               <span className={styles.count}>{pad(ventures.length)}</span>
             </div>
@@ -253,8 +232,7 @@ export default async function WorkPage() {
                 Built for the <em>world.</em>
               </h2>
               <p className={styles.bandSub}>
-                Products of our own — launched, run and backed by us, open to
-                anyone.
+                Our own products — launched, run and backed by us.
               </p>
             </Reveal>
 

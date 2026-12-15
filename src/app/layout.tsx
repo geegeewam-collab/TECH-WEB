@@ -18,14 +18,14 @@ export async function generateMetadata(): Promise<Metadata> {
       template: `%s — ${site.name}`,
     },
     description:
-      "A Nairobi product company. We solve problems and ship digital products — some for clients, some we own and operate ourselves.",
+      "Geegee Co is a Nairobi company that builds products, for clients and for the world.",
     openGraph: {
       type: "website",
       locale: "en_KE",
       siteName: site.name,
       title: `${site.name} — ${site.tagline}`,
       description:
-        "A Nairobi product company. We solve problems and ship digital products — some for clients, some we own.",
+        "Geegee Co is a Nairobi company that builds products, for clients and for the world.",
     },
     robots: { index: true, follow: true },
   };

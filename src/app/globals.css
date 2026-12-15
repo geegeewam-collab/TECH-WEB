@@ -202,3 +202,8 @@ svg {
   opacity: 1;
   transform: none;
 }
+
+/* dark contact band flows straight into the dark footer — no cream gap */
+main:has([aria-labelledby="contact-band-heading"]:last-child) + footer {
+  margin-top: 0;
+}

@@ -1,44 +1,84 @@
 .section {
-  padding-block: clamp(6rem, 14vw, 12rem);
+  padding-block: clamp(5rem, 12vw, 10rem);
+  overflow-x: clip;
 }
 
 .line {
-  font-size: var(--step-3);
-  font-weight: 400;
-  max-width: 22ch;
+  font-size: var(--step-4);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  max-width: 18ch;
 }
 
 .pillars {
   list-style: none;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: clamp(3rem, 7vw, 6rem);
-  margin-top: clamp(4rem, 8vw, 6.5rem);
+  gap: clamp(1.1rem, 2.4vw, 1.8rem);
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.pillar {
+  --ink: var(--white);
+  --soft: rgba(250, 246, 241, 0.68);
+  --line: rgba(250, 246, 241, 0.26);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 3rem;
+  min-height: clamp(17rem, 28vw, 23rem);
+  padding: clamp(1.6rem, 3.6vw, 2.8rem);
+  border-radius: clamp(1.5rem, 3vw, 2.2rem);
+  overflow: hidden;
+  background: var(--black);
+  color: var(--ink);
+}
+.pillar:nth-child(even) {
+  --ink: var(--black);
+  --soft: rgba(0, 0, 0, 0.72);
+  --line: rgba(0, 0, 0, 0.34);
+  background: var(--orange);
+}
+.pillar::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: -22%;
+  top: -48%;
+  width: 82%;
+  aspect-ratio: 1;
+  border: 1px solid var(--line);
+  border-radius: 50%;
 }
 
 .index {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  letter-spacing: 0.1em;
-  color: var(--terracotta);
+  font-size: var(--step--1);
+  letter-spacing: 0.12em;
+  color: var(--soft);
 }
 
 .name {
-  font-size: var(--step-4);
-  font-weight: 400;
-  margin: 0.8rem 0 1.1rem;
+  font-size: var(--step-5);
+  font-weight: 500;
+  line-height: 0.9;
+  letter-spacing: -0.045em;
+  color: inherit;
+  margin-bottom: 1rem;
 }
 
 .outcome {
-  color: var(--muted);
-  font-size: var(--step-1);
-  line-height: 1.55;
-  max-width: 34ch;
+  color: var(--soft);
+  font-size: var(--step-0);
+  line-height: 1.5;
+  max-width: 32ch;
 }
 
 @media (max-width: 760px) {
   .pillars {
     grid-template-columns: 1fr;
-    gap: 3rem;
   }
 }

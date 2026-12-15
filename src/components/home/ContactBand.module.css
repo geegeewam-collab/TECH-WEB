@@ -1,22 +1,31 @@
 .section {
-  padding-block: clamp(5rem, 12vw, 11rem);
   position: relative;
   overflow: hidden;
+  background: var(--black);
+  color: var(--white);
+  border-top: 1px solid rgba(250, 246, 241, 0.14);
+  padding-block: clamp(5rem, 12vw, 10rem);
 }
-.section::before {
+.section::before,
+.section::after {
   content: "";
   position: absolute;
-  bottom: -40%;
-  left: 50%;
-  width: min(120vw, 900px);
-  aspect-ratio: 1;
-  transform: translateX(-50%);
-  background: radial-gradient(
-    circle,
-    rgba(255, 133, 0, 0.1) 0%,
-    rgba(255, 133, 0, 0) 60%
-  );
+  border: 1px solid rgba(250, 246, 241, 0.12);
+  border-radius: 50%;
   pointer-events: none;
+}
+.section::before {
+  border-color: rgba(255, 133, 0, 0.3);
+  width: clamp(24rem, 50vw, 44rem);
+  aspect-ratio: 1;
+  left: -12rem;
+  bottom: -18rem;
+}
+.section::after {
+  width: clamp(16rem, 30vw, 28rem);
+  aspect-ratio: 1;
+  right: -6rem;
+  top: -10rem;
 }
 
 .inner {
@@ -30,28 +39,26 @@
 .line {
   font-size: var(--step-5);
   font-weight: 500;
-  letter-spacing: -0.03em;
+  line-height: 0.98;
+  letter-spacing: -0.04em;
+  color: var(--white);
   margin-bottom: clamp(1.8rem, 4vw, 2.6rem);
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
-  gap: 0.6rem;
-  font-size: var(--step-1);
-  color: var(--cream-strong);
-  padding: 0.9rem 2rem;
-  border: 1px solid var(--terracotta);
+  gap: 0.8rem;
+  padding: 1.05rem 2.2rem;
   border-radius: 999px;
-  background: var(--terracotta-soft);
-  transition: background 0.3s var(--ease), transform 0.3s var(--ease);
-}
-.cta span {
-  transition: transform 0.3s var(--ease);
+  background: var(--orange);
+  color: var(--black);
+  font-size: var(--step-1);
+  transition: background 0.3s var(--ease), color 0.3s var(--ease),
+    gap 0.4s var(--ease-out);
 }
 .cta:hover {
-  background: rgba(255, 133, 0, 0.18);
-}
-.cta:hover span {
-  transform: translateX(4px);
+  background: var(--white);
+  color: var(--black);
+  gap: 1.2rem;
 }

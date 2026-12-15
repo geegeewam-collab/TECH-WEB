@@ -122,82 +122,6 @@
   animation: fadeUp 0.9s var(--ease-out) 0.55s forwards;
 }
 
-/* --- Collage strip -------------------------------------------------------- */
-.strip {
-  display: flex;
-  align-items: center;
-  gap: clamp(0.9rem, 2vw, 1.6rem);
-  margin-top: clamp(2.5rem, 6vw, 4.5rem);
-  padding-block: 2.2rem;
-  padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
-  overflow-x: auto;
-  scroll-snap-type: x proximity;
-  scroll-padding-inline: max(var(--gutter), calc((100vw - var(--max)) / 2));
-  scrollbar-width: none;
-  cursor: grab;
-  user-select: none;
-  -webkit-overflow-scrolling: touch;
-}
-.strip:active {
-  cursor: grabbing;
-}
-.strip::-webkit-scrollbar {
-  display: none;
-}
-.stripEnd {
-  flex: 0 0 1px;
-}
-
-.tile {
-  position: relative;
-  flex: 0 0 auto;
-  height: clamp(15rem, 33vw, 28rem);
-  border-radius: clamp(1.2rem, 2.2vw, 1.8rem);
-  overflow: hidden;
-  background: var(--bg-raised);
-  scroll-snap-align: start;
-  box-shadow: 0 30px 60px -34px rgba(0, 0, 0, 0.5);
-  transition: transform 0.7s var(--ease-out), box-shadow 0.7s var(--ease-out);
-}
-.tileDown {
-  transform: rotate(-1.6deg) translateY(0.9rem);
-}
-.tileUp {
-  transform: rotate(1.4deg) translateY(-0.7rem);
-}
-.tile:hover {
-  transform: rotate(0deg) translateY(-8px) scale(1.02);
-  box-shadow: 0 44px 80px -34px rgba(255, 133, 0, 0.45);
-}
-.tile img {
-  pointer-events: none;
-}
-
-.tileCap {
-  position: absolute;
-  left: 0.8rem;
-  bottom: 0.8rem;
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  padding: 0.45rem 0.95rem;
-  border-radius: 999px;
-  background: rgba(250, 246, 241, 0.92);
-  backdrop-filter: blur(8px);
-  color: var(--black);
-}
-.tileCap b {
-  font-size: 0.82rem;
-  font-weight: 600;
-}
-.tileCap span {
-  font-family: var(--font-mono);
-  font-size: 0.6rem;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
 /* --- Marquee ------------------------------------------------------------- */
 .marquee {
   margin: clamp(3rem, 7vw, 5.5rem) -3% clamp(3rem, 7vw, 5.5rem);
@@ -693,7 +617,6 @@
   .marqueeTrack {
     animation: none;
   }
-  .tile,
   .screenMain,
   .screenSecond,
   .pill {

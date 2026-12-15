@@ -8,7 +8,7 @@ export const home: HomeContent = {
     ctaHref: "/contact",
   },
   whatWeDo: {
-    sectionLine: "We solve problems — and shape how they're seen.",
+    sectionLine: "Make it work. Make it seen.",
     pillars: [
       {
         name: "Make",
@@ -25,11 +25,10 @@ export const home: HomeContent = {
   venturesTeaser: {
     headline: "Some things we keep.",
     supportingLine:
-      "We don't only build for clients. A few ideas we back ourselves — and run.",
+      "We don't only build for clients. A few products we back ourselves — and run.",
   },
   studioTeaser: {
-    body:
-      "Geegee Co is a Nairobi company that builds products, for clients and for the world. We design and build digital products for clients across payments, tourism and the creative world. We also launch and run products of our own, open to anyone, so we know what it takes to make one work long after it ships.",
+    body: "We launch, run and stand behind everything we build.",
     linkLabel: "About Geegee Co",
   },
   contactBand: {
