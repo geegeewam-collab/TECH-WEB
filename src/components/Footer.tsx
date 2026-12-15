@@ -4,7 +4,6 @@ import type { SiteSettings } from "@/content/types";
 import styles from "./Footer.module.css";
 
 export default function Footer({ site }: { site: SiteSettings }) {
-  const year = new Date().getFullYear();
   const socials = site.contact.socials.filter((s) => s.href);
 
   return (
@@ -12,7 +11,6 @@ export default function Footer({ site }: { site: SiteSettings }) {
       <div className={`container ${styles.inner}`}>
         <div className={styles.brand}>
           <Logo siteName={site.name} />
-          <p className={styles.tagline}>{site.tagline}</p>
         </div>
 
         <nav className={styles.col} aria-label="Footer">
@@ -50,9 +48,9 @@ export default function Footer({ site }: { site: SiteSettings }) {
 
       <div className={`container ${styles.base}`}>
         <span className={styles.mono}>
-          © {year} {site.name}
+          © {site.name}
         </span>
-        <span className={styles.mono}>Nairobi · for everywhere</span>
+        <span className={styles.mono}>{site.tagline}</span>
       </div>
     </footer>
   );
