@@ -1,6 +1,7 @@
 import Nav from "@/components/Nav";
 import Footer from "@/components/Footer";
 import TawkChat from "@/components/TawkChat";
+import { Analytics } from "@vercel/analytics/next";
 import { getSiteSettings } from "@/lib/content";
 
 export default async function MarketingLayout({
@@ -19,6 +20,7 @@ export default async function MarketingLayout({
       <main id="main">{children}</main>
       <Footer site={site} />
       <TawkChat />
+      <Analytics />
     </>
   );
 }
