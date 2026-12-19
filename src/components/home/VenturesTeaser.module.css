@@ -12,7 +12,7 @@
   right: -12rem;
   width: clamp(26rem, 52vw, 46rem);
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 133, 0, 0.28);
+  border: 1px solid rgba(250, 246, 241, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -90,8 +90,8 @@
 }
 /* hover floods the card orange */
 .card:hover {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--bg-raised);
+  border-color: var(--bg-raised);
   color: var(--black);
   transform: translateY(-4px);
 }
@@ -195,8 +195,8 @@
     border-color 0.3s var(--ease), gap 0.4s var(--ease-out);
 }
 .moreLink:hover {
-  background: var(--orange);
-  border-color: var(--orange);
+  background: var(--bg-raised);
+  border-color: var(--bg-raised);
   color: var(--black);
   gap: 1.3rem;
 }
