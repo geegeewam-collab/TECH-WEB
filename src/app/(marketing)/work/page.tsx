@@ -12,9 +12,9 @@ import ContactBand from "@/components/home/ContactBand";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
-  title: "Work",
+  title: "Products & selected work",
   description:
-    "Selected client work, and the products Geegee Co builds and runs itself.",
+    "Explore GeeGee Co. products and selected examples of technology delivered in the real world.",
 };
 
 export const revalidate = 60;
@@ -146,11 +146,10 @@ export default async function WorkPage() {
 
   return (
     <main className={styles.page}>
-      {/* --- Hero: one giant word --- */}
       <section className={styles.hero}>
         <div className={styles.heroWord}>
-          <h1 className={styles.giant} aria-label="Work">
-            {"Work".split("").map((ch, i) => (
+          <h1 className={styles.giant} aria-label="Explore">
+            {"Explore".split("").map((ch, i) => (
               <span
                 key={i}
                 className={styles.letter}
@@ -181,12 +180,11 @@ export default async function WorkPage() {
         </div>
 
         <p className={styles.lede}>
-          A selection of what we&apos;ve shipped — and what we&apos;re still
-          building.
+          Products we are building and selected work delivered with our
+          partners.
         </p>
       </section>
 
-      {/* --- Marquee --- */}
       <div className={styles.marquee} aria-hidden="true">
         <div className={styles.marqueeTrack}>
           {[0, 1, 2, 3].map((k) => (
@@ -201,28 +199,12 @@ export default async function WorkPage() {
         </div>
       </div>
 
-      {/* --- 01 · Client work --- */}
-      <section id="client-work" className={styles.work}>
-        <div className={`container ${styles.sectionLabel}`}>
-          <span>01</span>
-          <span>Client work</span>
-          <i aria-hidden="true" />
-          <span className={styles.count}>{pad(projects.length)}</span>
-        </div>
-        <div className={`container ${styles.cases}`}>
-          {projects.map((project, i) => (
-            <Case key={project.slug} project={project} index={i} />
-          ))}
-        </div>
-      </section>
-
-      {/* --- 02 · Products we run --- */}
       {ventures.length > 0 && (
         <section id="products" className={styles.band}>
           <span className={styles.ring} aria-hidden="true" />
           <div className={`container ${styles.bandInner}`}>
             <div className={styles.bandLabel}>
-              <span>02</span>
+              <span>01</span>
               <span>Our products</span>
               <i aria-hidden="true" />
               <span className={styles.count}>{pad(ventures.length)}</span>
@@ -232,7 +214,7 @@ export default async function WorkPage() {
                 Built for the <em>world.</em>
               </h2>
               <p className={styles.bandSub}>
-                Our own products — launched, run and backed by us.
+                Products we create, develop and operate ourselves.
               </p>
             </Reveal>
 
@@ -244,6 +226,20 @@ export default async function WorkPage() {
           </div>
         </section>
       )}
+
+      <section id="client-work" className={styles.work}>
+        <div className={`container ${styles.sectionLabel}`}>
+          <span>02</span>
+          <span>Selected client work</span>
+          <i aria-hidden="true" />
+          <span className={styles.count}>{pad(projects.length)}</span>
+        </div>
+        <div className={`container ${styles.cases}`}>
+          {projects.map((project, i) => (
+            <Case key={project.slug} project={project} index={i} />
+          ))}
+        </div>
+      </section>
 
       <ContactBand contactBand={home.contactBand} />
     </main>

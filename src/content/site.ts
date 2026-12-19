@@ -1,24 +1,23 @@
 import type { SiteSettings } from "./types";
 
 export const site: SiteSettings = {
-  name: "Geegee Co",
+  name: "GeeGee Co.",
   wordmark: "geegee",
   tagline: "Built Here. Built Different.",
   nav: [
     { label: "Home", href: "/" },
-    { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
+    { label: "Products", href: "/work#products" },
+    { label: "Selected work", href: "/work#client-work" },
+    { label: "Company", href: "/about" },
   ],
   contact: {
     email: "griffins@geegee.co.ke",
-    // TODO (Grifo): confirm the WhatsApp number — placeholder for now.
+    // Confirm the production WhatsApp number before publishing.
     whatsapp: "254700000000",
     location: "Nairobi, Kenya",
     responseTime: "We reply within 24 hours.",
-    // TODO (Grifo): set real availability or leave empty to hide.
-    availability: "Taking on 1–2 new projects this quarter.",
+    availability: "",
     socials: [
-      // TODO (Grifo): add real handles; empty links are hidden.
       { label: "LinkedIn", href: "" },
       { label: "Instagram", href: "" },
       { label: "X", href: "" },

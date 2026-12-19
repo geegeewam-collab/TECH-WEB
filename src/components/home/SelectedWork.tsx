@@ -5,11 +5,6 @@ import SectionLabel from "@/components/SectionLabel";
 import WorkShowcaseItem from "./WorkShowcaseItem";
 import styles from "./SelectedWork.module.css";
 
-/**
- * Signature moment #2 — cinematic pinned scroll.
- * Each featured project holds the screen while its product screens
- * glide through a device frame, then hands over to the next.
- */
 export default function SelectedWork({
   featuredProjects,
 }: {
@@ -21,9 +16,9 @@ export default function SelectedWork({
     <section className={styles.section} aria-labelledby="work-heading">
       <div className={`container ${styles.head}`}>
         <Reveal>
-          <SectionLabel>Selected work</SectionLabel>
+          <SectionLabel>Selected client work</SectionLabel>
           <h2 id="work-heading" className={styles.title}>
-            Proof, not promises.
+            Built in the real world.
           </h2>
         </Reveal>
       </div>
@@ -33,8 +28,8 @@ export default function SelectedWork({
       ))}
 
       <div className={`container ${styles.more}`}>
-        <Link href="/work" className={styles.moreLink}>
-          View all work <span aria-hidden="true">→</span>
+        <Link href="/work#client-work" className={styles.moreLink}>
+          View selected work <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>

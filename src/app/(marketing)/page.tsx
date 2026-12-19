@@ -19,12 +19,12 @@ export default async function HomePage() {
   return (
     <>
       <Hero hero={home.hero} />
-      <WhatWeDo whatWeDo={home.whatWeDo} />
-      <SelectedWork featuredProjects={featuredProjects} />
       <VenturesTeaser
         venturesTeaser={home.venturesTeaser}
         ventures={ventures}
       />
+      <WhatWeDo whatWeDo={home.whatWeDo} />
+      <SelectedWork featuredProjects={featuredProjects} />
       <StudioTeaser studioTeaser={home.studioTeaser} />
       <ContactBand contactBand={home.contactBand} />
     </>

@@ -2,38 +2,38 @@ import type { HomeContent } from "./types";
 
 export const home: HomeContent = {
   hero: {
-    kicker: "",
-    headlineLines: ["Built here.", "Built different."],
-    ctaLabel: "Let's talk",
-    ctaHref: "/contact",
+    kicker: "Independent technology company",
+    headlineLines: ["We build", "what's next."],
+    ctaLabel: "Explore our products",
+    ctaHref: "/work#products",
   },
   whatWeDo: {
-    sectionLine: "Make it work. Make it seen.",
+    sectionLine: "Technology should move things forward.",
     pillars: [
       {
-        name: "Make",
+        name: "Engineering",
         outcome:
-          "Products, platforms, payments and systems — the engineering that actually solves the problem.",
+          "We turn complex problems into dependable software, platforms and connected systems.",
       },
       {
-        name: "Shape",
+        name: "Applied innovation",
         outcome:
-          "Brand, identity, design and direction — so the solution gets understood, trusted and remembered.",
+          "We bring emerging technology into practical use — making everyday business operations work better.",
       },
     ],
   },
   venturesTeaser: {
-    headline: "Some things we keep.",
+    headline: "Our products. Our bets.",
     supportingLine:
-      "We don't only build for clients. A few products we back ourselves — and run.",
+      "We create, develop and operate technology of our own — starting with ideas that solve real problems.",
   },
   studioTeaser: {
-    body: "We launch, run and stand behind everything we build.",
-    linkLabel: "About Geegee Co",
+    body: "We build, launch and stand behind technology. GeeGee Co. is an independent technology company based in Nairobi, working across products, platforms and business systems.",
+    linkLabel: "Inside GeeGee Co",
   },
   contactBand: {
-    line: "Let's build something.",
-    ctaLabel: "Let's talk",
+    line: "Have a problem worth solving?",
+    ctaLabel: "Start a conversation",
     ctaHref: "/contact",
   },
 };

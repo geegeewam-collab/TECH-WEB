@@ -4,9 +4,9 @@ import ContactBand from "@/components/home/ContactBand";
 import styles from "./about.module.css";
 
 export const metadata: Metadata = {
-  title: "About",
+  title: "Company",
   description:
-    "Geegee Co is a Nairobi company that builds products, for clients and for the world.",
+    "GeeGee Co. is an independent technology company building products, platforms and systems from Nairobi, Kenya.",
 };
 
 export const revalidate = 60;
@@ -17,22 +17,25 @@ export default async function AboutPage() {
   return (
     <main className={styles.page}>
       <section className={`container ${styles.hero}`}>
-        <span className="eyebrow">About</span>
+        <span className="eyebrow">The company</span>
         <h1 className={styles.headline}>
-          <span>A Nairobi company</span>
-          <span>that builds for clients,</span>
-          <span>
-            and for <em>the world.</em>
-          </span>
+          <span>We build</span>
+          <span>what&apos;s <em>next.</em></span>
         </h1>
       </section>
 
       <section className={`container ${styles.body}`}>
         <p className={styles.text}>
-          We design and build digital products for clients across payments,
-          tourism and the creative world. We also launch and run products of
-          our own, so we know what it takes to make one work long after it
-          ships.
+          GeeGee Co. is an independent technology company based in Nairobi,
+          Kenya. We engineer products, platforms and connected systems that
+          make businesses work better. We explore emerging technology, turn
+          useful ideas into real products, and build the infrastructure
+          businesses need to move forward.
+        </p>
+        <p className={styles.text}>
+          Our own ventures are where we test our thinking. Selected client
+          work is where we demonstrate that the same engineering discipline
+          holds up in the real world.
         </p>
       </section>
 
