@@ -2,39 +2,39 @@ import type { HomeContent } from "./types";
 
 export const home: HomeContent = {
   hero: {
-    kicker: "Independent technology company",
-    headlineLines: ["We build", "what's next."],
+    kicker: "An independent technology company",
+    headlineLines: ["We make", "what's next."],
     supportingLine:
-      "Engineering, innovation and products that change how businesses operate.",
+      "Useful technology, thoughtful products and better ways to get things done.",
     ctaLabel: "Explore our products",
     ctaHref: "/work#products",
   },
   whatWeDo: {
-    sectionLine: "Technology should move things forward.",
+    sectionLine: "Good ideas deserve to become real things.",
     pillars: [
       {
-        name: "Engineering",
+        name: "Make",
         outcome:
-          "We turn complex problems into dependable software, platforms and connected systems.",
+          "We build the software, platforms and digital products that help people and businesses do more.",
       },
       {
-        name: "Applied innovation",
+        name: "Shape",
         outcome:
-          "We bring emerging technology into practical use — making everyday business operations work better.",
+          "We explore what is possible, find the useful idea, then shape it into something people can use.",
       },
     ],
   },
   venturesTeaser: {
-    headline: "Our products. Our bets.",
+    headline: "Ideas, made real.",
     supportingLine:
-      "We create, develop and operate technology of our own — starting with ideas that solve real problems.",
+      "These are the products we are building, learning from and putting into the world.",
   },
   studioTeaser: {
-    body: "We build, launch and stand behind technology. GeeGee Co. is an independent technology company based in Nairobi, working across products, platforms and business systems.",
-    linkLabel: "Inside GeeGee Co",
+    body: "We are GeeGee Co. — a Nairobi-based technology company. We make our own products and work with ambitious people to bring useful ideas to life.",
+    linkLabel: "Get to know us",
   },
   contactBand: {
-    line: "Have a problem worth solving?",
+    line: "Got an idea? Let’s make it happen.",
     ctaLabel: "Start a conversation",
     ctaHref: "/contact",
   },
