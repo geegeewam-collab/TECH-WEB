@@ -6,8 +6,8 @@ export const home: HomeContent = {
     headlineLines: ["We make", "what's next."],
     supportingLine:
       "Useful technology, thoughtful products and better ways to get things done.",
-    ctaLabel: "Explore our products",
-    ctaHref: "/work#products",
+    ctaLabel: "See what we are making",
+    ctaHref: "/work",
   },
   whatWeDo: {
     sectionLine: "Good ideas deserve to become real things.",
