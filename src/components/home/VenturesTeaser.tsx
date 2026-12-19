@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { HomeContent, Venture, WorkStatus } from "@/content/types";
 import Reveal from "@/components/Reveal";
-import styles from "./VenturesTeaser.module.css";
+import styles from "./Products we are makingTeaser.module.css";
 
 const statusLabel: Record<WorkStatus, string> = {
   live: "Live",
@@ -63,7 +63,7 @@ export default function VenturesTeaser({
 
         <div className={styles.more}>
           <Link href="/work#products" className={styles.moreLink}>
-            All products <span aria-hidden="true">→</span>
+            Meet the products <span aria-hidden="true">→</span>
           </Link>
         </div>
       </div>
