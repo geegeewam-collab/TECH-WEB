@@ -17,7 +17,7 @@ export default async function AboutPage() {
   return (
     <main className={styles.page}>
       <section className={`container ${styles.hero}`}>
-        <span className="eyebrow">The company</span>
+        <span className="eyebrow">A little about us</span>
         <h1 className={styles.headline}>
           <span>We build</span>
           <span>what&apos;s <em>next.</em></span>
@@ -26,16 +26,10 @@ export default async function AboutPage() {
 
       <section className={`container ${styles.body}`}>
         <p className={styles.text}>
-          GeeGee Co. is an independent technology company based in Nairobi,
-          Kenya. We engineer products, platforms and connected systems that
-          make businesses work better. We explore emerging technology, turn
-          useful ideas into real products, and build the infrastructure
-          businesses need to move forward.
+          We are GeeGee Co., an independent technology company based in Nairobi, Kenya. We make our own products, build useful digital tools and help businesses turn good ideas into working technology.
         </p>
         <p className={styles.text}>
-          Our own ventures are where we test our thinking. Selected client
-          work is where we demonstrate that the same engineering discipline
-          holds up in the real world.
+          Some of our work starts with our own ideas. Some starts with a challenge from a partner. Either way, we care about making something useful, making it well and making it work in the real world.
         </p>
       </section>
 
