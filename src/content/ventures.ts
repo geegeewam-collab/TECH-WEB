@@ -6,7 +6,7 @@ export const ventures: Venture[] = [
   {
     slug: "nfly",
     name: "NFLY",
-    what: "Tap or scan to pay — M-Pesa on the everyday places money changes hands.",
+    what: "Make everyday interactions simpler with a tap — from sharing details to connecting services.",
     status: "in-development",
     url: "",
     order: 1,
@@ -15,7 +15,7 @@ export const ventures: Venture[] = [
   {
     slug: "itinerary-builder",
     name: "Itinerary Builder",
-    what: "Knowledge-based trip planning that thinks like a guide.",
+    what: "Turn trusted travel knowledge into thoughtful trip plans, with people always in control.",
     status: "in-development",
     url: "",
     order: 2,
