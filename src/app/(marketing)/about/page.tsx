@@ -19,7 +19,7 @@ export default async function AboutPage() {
       <section className={`container ${styles.hero}`}>
         <span className="eyebrow">A little about us</span>
         <h1 className={styles.headline}>
-          <span>We build</span>
+          <span>We make</span>
           <span>what&apos;s <em>next.</em></span>
         </h1>
       </section>
