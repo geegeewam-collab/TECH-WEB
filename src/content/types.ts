@@ -36,6 +36,7 @@ export interface Pillar {
 export interface Hero {
   kicker: string;
   headlineLines: string[];
+  supportingLine?: string;
   ctaLabel: string;
   ctaHref: string;
 }
