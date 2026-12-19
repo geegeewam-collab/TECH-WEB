@@ -70,7 +70,7 @@
 .letter:nth-child(2) {
   margin-right: 0.02em;
   font-style: italic;
-  color: var(--orange);
+  color: var(--black);
   letter-spacing: -0.03em;
 }
 
@@ -126,8 +126,8 @@
 .marquee {
   margin: clamp(3rem, 7vw, 5.5rem) -3% clamp(3rem, 7vw, 5.5rem);
   padding-block: clamp(0.7rem, 1.6vw, 1.1rem);
-  background: var(--orange);
-  color: var(--black);
+  background: var(--black);
+  color: var(--white);
   transform: rotate(-1.4deg);
   overflow: hidden;
 }
@@ -217,11 +217,11 @@
   isolation: isolate;
 }
 .panelOrange {
-  --bg: var(--orange);
+  --bg: var(--bg-raised);
   --ink: var(--black);
-  --soft: rgba(0, 0, 0, 0.72);
-  --line: rgba(0, 0, 0, 0.34);
-  --accent: var(--black);
+  --soft: rgba(0, 0, 0, 0.68);
+  --line: rgba(0, 0, 0, 0.16);
+  --accent: var(--orange);
   --pillbg: var(--black);
   --pillink: var(--white);
 }
@@ -405,8 +405,8 @@
 .band {
   position: relative;
   overflow: hidden;
-  background: var(--black);
-  color: var(--white);
+  background: var(--bg-raised);
+  color: var(--black);
   padding-block: clamp(4.5rem, 10vw, 8.5rem);
   scroll-margin-top: 4rem;
 }
@@ -417,7 +417,7 @@
   right: -12rem;
   width: clamp(26rem, 52vw, 46rem);
   aspect-ratio: 1;
-  border: 1px solid rgba(255, 133, 0, 0.28);
+  border: 1px solid rgba(0, 0, 0, 0.12);
   border-radius: 50%;
   pointer-events: none;
 }
@@ -425,7 +425,7 @@
   content: "";
   position: absolute;
   inset: 22%;
-  border: 1px solid rgba(250, 246, 241, 0.08);
+  border: 1px solid rgba(0, 0, 0, 0.08);
   border-radius: 50%;
 }
 
@@ -433,10 +433,10 @@
   position: relative;
 }
 .bandLabel {
-  color: rgba(250, 246, 241, 0.55);
+  color: var(--muted);
 }
 .bandLabel i {
-  background: rgba(250, 246, 241, 0.14);
+  background: var(--hairline);
 }
 
 .bandHeadline {
@@ -445,7 +445,7 @@
   font-weight: 500;
   line-height: 0.96;
   letter-spacing: -0.04em;
-  color: var(--white);
+  color: var(--black);
 }
 .bandHeadline em {
   font-style: italic;
@@ -457,16 +457,16 @@
   max-width: 36ch;
   font-size: var(--step-1);
   line-height: 1.45;
-  color: rgba(250, 246, 241, 0.6);
+  color: var(--muted);
 }
 
 .rows {
   list-style: none;
   margin-top: clamp(3rem, 7vw, 5.5rem);
-  border-top: 1px solid rgba(250, 246, 241, 0.14);
+  border-top: 1px solid var(--hairline);
 }
 .rows > li {
-  border-bottom: 1px solid rgba(250, 246, 241, 0.14);
+  border-bottom: 1px solid var(--hairline);
 }
 
 .row {
@@ -482,7 +482,7 @@
 }
 /* hover floods the row orange */
 .rowLink:hover {
-  background: var(--orange);
+  background: #eee8df;
   color: var(--black);
   padding-inline: clamp(1rem, 2.4vw, 1.8rem);
 }
@@ -505,7 +505,7 @@
   max-width: 40ch;
   font-size: var(--step-0);
   line-height: 1.5;
-  color: rgba(250, 246, 241, 0.62);
+  color: var(--muted);
   transition: color 0.45s var(--ease);
 }
 .rowMeta {
@@ -544,7 +544,7 @@
 .rowLink:hover .rowArrow {
   color: var(--black);
 }
-.rowLink:hover .rowWhat {
+ .rowLink:hover .rowWhat {
   color: rgba(0, 0, 0, 0.75);
 }
 .rowLink:hover .rowDot {
