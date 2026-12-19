@@ -1,0 +1,56 @@
+/* ==========================================================================
+   NFLY — Brand Design System
+   Deep Navy #031525 · Electric Cyan #08D4E5 · Technology Blue #0878D5
+   Scoped under .nflyTheme so it never leaks into the GeeGee Co site, which
+   has its own (black/cream/orange) system in globals.css.
+   ========================================================================== */
+
+.nflyTheme {
+  --nfly-navy: #031525;
+  --nfly-navy-raised: #06253d;
+  --nfly-cyan: #08d4e5;
+  --nfly-blue: #0878d5;
+  --nfly-ice: #f7fafc;
+  --nfly-slate: #64748b;
+  --nfly-hairline: rgba(247, 250, 252, 0.12);
+
+  --nfly-font-display: "Space Grotesk Variable", "Space Grotesk", system-ui,
+    sans-serif;
+  --nfly-font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --nfly-font-mono: "IBM Plex Mono", ui-monospace, "SF Mono", monospace;
+
+  --nfly-max: 1100px;
+  --nfly-gutter: clamp(1.25rem, 0.8rem + 2.2vw, 2.75rem);
+  --nfly-radius: 16px;
+
+  background: var(--nfly-navy);
+  color: var(--nfly-ice);
+  font-family: var(--nfly-font-body);
+  min-height: 100vh;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.nflyTheme h1,
+.nflyTheme h2,
+.nflyTheme h3 {
+  font-family: var(--nfly-font-display);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.1;
+  color: var(--nfly-ice);
+}
+
+.nflyTheme a {
+  color: inherit;
+}
+
+.nflyTheme code,
+.nflyTheme .mono {
+  font-family: var(--nfly-font-mono);
+}
+
+.nflyTheme ::selection {
+  background: var(--nfly-cyan);
+  color: var(--nfly-navy);
+}
