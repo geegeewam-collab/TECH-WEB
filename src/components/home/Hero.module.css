@@ -185,3 +185,21 @@
     display: none;
   }
 }
+
+.supportingLine {
+  max-width: 35rem;
+  margin-top: clamp(1.25rem, 2.5vw, 2rem);
+  color: rgba(250, 246, 241, 0.82);
+  font-size: clamp(1rem, 0.85rem + 0.8vw, 1.3rem);
+  line-height: 1.5;
+  opacity: 0;
+  animation: rise 0.8s var(--ease-out) 0.45s forwards;
+}
+
+@media (max-width: 760px) {
+  .supportingLine { max-width: 29ch; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .supportingLine { opacity: 1; animation: none; }
+}
