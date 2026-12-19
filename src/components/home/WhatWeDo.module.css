@@ -38,9 +38,9 @@
 }
 .pillar:nth-child(even) {
   --ink: var(--black);
-  --soft: rgba(0, 0, 0, 0.72);
-  --line: rgba(0, 0, 0, 0.34);
-  background: var(--orange);
+  --soft: rgba(0, 0, 0, 0.68);
+  --line: rgba(0, 0, 0, 0.16);
+  background: var(--bg-raised);
 }
 .pillar::before {
   content: "";
