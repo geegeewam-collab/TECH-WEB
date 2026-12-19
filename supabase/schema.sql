@@ -338,3 +338,5 @@ on conflict (slug) do nothing;
 -- Then go to Table Editor → profiles, sign up through /portal once,
 -- find your row, and change role from 'client' to 'admin'.
 -- ════════════════════════════════════════════════════════════════
+
+-- Leads (contact form) live in supabase/leads.sql — run it after this file.

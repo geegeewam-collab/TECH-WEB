@@ -8,6 +8,7 @@ import styles from "./AdminShell.module.css";
 const NAV = [
   { href: "/admin", label: "Overview" },
   { href: "/admin/content", label: "Site Content" },
+  { href: "/admin/leads", label: "Leads" },
   { href: "/admin/clients", label: "Clients" },
   { href: "/admin/invoices", label: "Invoices" },
 ];

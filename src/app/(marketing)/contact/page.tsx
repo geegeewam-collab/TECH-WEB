@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { getSiteSettings } from "@/lib/content";
+import ContactForm from "./ContactForm";
 import styles from "./contact.module.css";
 
 export const metadata: Metadata = {
@@ -24,6 +25,8 @@ export default async function ContactPage() {
       </section>
 
       <section className={`container ${styles.grid}`}>
+        <ContactForm />
+
         {/* direct channels */}
         <div className={styles.channels}>
           <div className={styles.channel}>

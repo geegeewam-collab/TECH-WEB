@@ -92,3 +92,91 @@ a.channelValue:hover {
     grid-template-columns: 1fr;
   }
 }
+
+/* ── lead form ──────────────────────────────── */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  max-width: 40rem;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.formField {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.input {
+  font: inherit;
+  font-size: 1rem;
+  color: var(--black);
+  background: transparent;
+  border: 1px solid var(--dim);
+  border-radius: 0;
+  padding: 0.75rem 0.85rem;
+}
+
+.input:focus {
+  outline: none;
+  border-color: var(--orange);
+}
+
+.submit {
+  align-self: flex-start;
+  font: inherit;
+  font-size: 0.95rem;
+  color: var(--cream);
+  background: var(--black);
+  border: 0;
+  padding: 0.9rem 1.8rem;
+  cursor: pointer;
+}
+
+.submit:hover:not(:disabled) {
+  background: var(--orange);
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.formError {
+  color: #b3261e;
+  font-size: 0.95rem;
+  margin: 0;
+}
+
+.formDone {
+  max-width: 40rem;
+  padding: 2rem 0;
+}
+
+.formDoneTitle {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  font-weight: 300;
+  margin: 0 0 0.5rem;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+@media (max-width: 640px) {
+  .formRow {
+    grid-template-columns: 1fr;
+  }
+}
