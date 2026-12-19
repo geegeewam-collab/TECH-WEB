@@ -4,6 +4,8 @@ export const home: HomeContent = {
   hero: {
     kicker: "Independent technology company",
     headlineLines: ["We build", "what's next."],
+    supportingLine:
+      "Engineering, innovation and products that change how businesses operate.",
     ctaLabel: "Explore our products",
     ctaHref: "/work#products",
   },
