@@ -6,7 +6,7 @@ export const projects: Project[] = [
   {
     slug: "arverdor",
     name: "Arverdor",
-    outcome: "Turned safari inquiries into booked trips.",
+    outcome: "A clearer way for travellers to discover trips and plan their next adventure.",
     tags: ["Tourism", "Next.js", "Supabase"],
     status: "live",
     liveUrl: "https://arverdor.com",
@@ -22,7 +22,7 @@ export const projects: Project[] = [
   {
     slug: "african-el-suites",
     name: "African El Suites",
-    outcome: "Ran a property's bookings without the back-and-forth.",
+    outcome: "A smoother digital experience for guests and the team behind the stay.",
     tags: ["Hospitality", "SaaS", "Supabase"],
     status: "live",
     liveUrl: "",
