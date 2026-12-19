@@ -12,9 +12,9 @@ import ContactBand from "@/components/home/ContactBand";
 import styles from "./work.module.css";
 
 export const metadata: Metadata = {
-  title: "Products & selected work",
+  title: "Things we make",
   description:
-    "Explore GeeGee Co. products and selected examples of technology delivered in the real world.",
+    "Meet the products we are building and the work we have made with our partners.",
 };
 
 export const revalidate = 60;
@@ -27,8 +27,8 @@ const statusLabel: Record<WorkStatus, string> = {
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
-// panel colourways — black, orange, cream
-const panels = ["panelBlack", "panelOrange", "panelCream"] as const;
+// Keep the work gallery mostly neutral; orange is a small brand accent.
+const panels = ["panelBlack", "panelCream", "panelBlack"] as const;
 
 function Case({ project, index }: { project: Project; index: number }) {
   const [main, second] = project.screens ?? [];
@@ -60,7 +60,7 @@ function Case({ project, index }: { project: Project; index: number }) {
           </ul>
 
           <span className={styles.pill}>
-            View case study
+            See the project
             <span aria-hidden="true">→</span>
           </span>
         </div>
@@ -180,8 +180,7 @@ export default async function WorkPage() {
         </div>
 
         <p className={styles.lede}>
-          Products we are building and selected work delivered with our
-          partners.
+          A look at what we are building — and what we have made together.
         </p>
       </section>
 
@@ -205,16 +204,16 @@ export default async function WorkPage() {
           <div className={`container ${styles.bandInner}`}>
             <div className={styles.bandLabel}>
               <span>01</span>
-              <span>Our products</span>
+              <span>Products we are building</span>
               <i aria-hidden="true" />
               <span className={styles.count}>{pad(ventures.length)}</span>
             </div>
             <Reveal>
               <h2 className={styles.bandHeadline}>
-                Built for the <em>world.</em>
+                Made to be <em>useful.</em>
               </h2>
               <p className={styles.bandSub}>
-                Products we create, develop and operate ourselves.
+                Our own ideas, growing into products people can use.
               </p>
             </Reveal>
 
@@ -230,7 +229,7 @@ export default async function WorkPage() {
       <section id="client-work" className={styles.work}>
         <div className={`container ${styles.sectionLabel}`}>
           <span>02</span>
-          <span>Selected client work</span>
+          <span>Made with partners</span>
           <i aria-hidden="true" />
           <span className={styles.count}>{pad(projects.length)}</span>
         </div>
