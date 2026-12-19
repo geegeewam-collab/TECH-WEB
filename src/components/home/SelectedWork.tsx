@@ -16,9 +16,9 @@ export default function SelectedWork({
     <section className={styles.section} aria-labelledby="work-heading">
       <div className={`container ${styles.head}`}>
         <Reveal>
-          <SectionLabel>Selected client work</SectionLabel>
+          <SectionLabel>Made with our partners</SectionLabel>
           <h2 id="work-heading" className={styles.title}>
-            Built in the real world.
+            A few ideas we brought to life.
           </h2>
         </Reveal>
       </div>
@@ -29,7 +29,7 @@ export default function SelectedWork({
 
       <div className={`container ${styles.more}`}>
         <Link href="/work#client-work" className={styles.moreLink}>
-          View selected work <span aria-hidden="true">→</span>
+          See what we have made <span aria-hidden="true">→</span>
         </Link>
       </div>
     </section>
