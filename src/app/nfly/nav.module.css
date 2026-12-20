@@ -7,15 +7,11 @@
   right: 0;
   z-index: 20;
   background: #fff;
-  transition: background 0.3s ease, border-color 0.3s ease;
-  border-bottom: 1px solid var(--nfly-hairline);
+  transition: box-shadow 0.3s ease;
 }
 
 .headerScrolled {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom-color: var(--nfly-hairline);
+  box-shadow: 0 1px 0 var(--nfly-hairline);
 }
 
 .headerInner {
@@ -23,7 +19,8 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  padding: 1rem var(--nfly-gutter);
+  height: 4.5rem;
+  padding: 0 var(--nfly-gutter);
   gap: 1rem;
 }
 
