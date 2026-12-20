@@ -1,18 +1,20 @@
 "use client";
 
 import { useState } from "react";
+import { submitNflyLead } from "@/app/nfly/c/[code]/actions";
 import styles from "@/app/nfly/c/[code]/profile.module.css";
 
 /**
  * "Leave your number for follow-up" — the no-app-needed alternative to
- * saving contact details directly. Until NFLY Core's lead capture exists,
- * this opens a pre-filled WhatsApp message straight to the rep, so the
- * follow-up actually happens today instead of waiting on a backend.
+ * saving contact details directly. Saves the lead into NFLY Core and also
+ * opens a pre-filled WhatsApp message to the rep, so follow-up starts at once.
  */
 export default function LeaveNumberForm({
+  code,
   repWhatsapp,
   repName,
 }: {
+  code: string;
   repWhatsapp: string;
   repName: string;
 }) {
@@ -28,6 +30,9 @@ export default function LeaveNumberForm({
     const url = `https://wa.me/${repWhatsapp}?text=${encodeURIComponent(message)}`;
 
     setSent(true);
+    // Store the lead in NFLY Core (no await — keeps window.open inside
+    // the tap so popup blockers allow it), and ping the rep on WhatsApp.
+    void submitNflyLead(code, name.trim(), phone.trim());
     window.open(url, "_blank", "noopener,noreferrer");
   }
 

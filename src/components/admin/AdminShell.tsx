@@ -10,6 +10,7 @@ const NAV = [
   { href: "/admin/content", label: "Site Content" },
   { href: "/admin/clients", label: "Clients" },
   { href: "/admin/invoices", label: "Invoices" },
+  { href: "/admin/nfly", label: "NFLY" },
 ];
 
 export default function AdminShell({

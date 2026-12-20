@@ -1,6 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { getProfileByCode, buildVCard } from "@/lib/nfly/profiles";
+import { after } from "next/server";
+import { headers } from "next/headers";
+import { buildVCard } from "@/lib/nfly/profiles";
+import { resolveDevice, logTap } from "@/lib/nfly/core";
 import LeaveNumberForm from "@/components/nfly/LeaveNumberForm";
 import styles from "./profile.module.css";
 
@@ -10,7 +13,7 @@ export async function generateMetadata({
   params: Promise<{ code: string }>;
 }): Promise<Metadata> {
   const { code } = await params;
-  const profile = getProfileByCode(code);
+  const profile = await resolveDevice(code);
   if (!profile) return { title: { absolute: "Card not found — NFLY" } };
   return {
     // Plain string here — the nfly layout's "%s — NFLY" template adds
@@ -26,7 +29,7 @@ export default async function TapProfilePage({
   params: Promise<{ code: string }>;
 }) {
   const { code } = await params;
-  const profile = getProfileByCode(code);
+  const profile = await resolveDevice(code);
 
   if (!profile) {
     return (
@@ -44,6 +47,9 @@ export default async function TapProfilePage({
       </div>
     );
   }
+
+  const ua = (await headers()).get("user-agent") ?? "";
+  after(() => logTap(code, ua));
 
   const vcard = buildVCard(profile);
   const vcardHref = `data:text/vcard;charset=utf-8,${encodeURIComponent(vcard)}`;
@@ -90,6 +96,7 @@ export default async function TapProfilePage({
 
       <p className={styles.formLabel}>Prefer a callback?</p>
       <LeaveNumberForm
+        code={profile.code}
         repWhatsapp={profile.whatsapp}
         repName={profile.name}
       />
