@@ -135,7 +135,7 @@ export default function NflyHomePage() {
     <>
       <NflyNav />
 
-      {/* ---- Hero — Flash.co style ---- */}
+      {/* ---- Hero ---- */}
       <section className={styles.hero}>
         <div className={styles.heroInner}>
           <div className={styles.heroText}>
@@ -143,23 +143,41 @@ export default function NflyHomePage() {
               Connecting<br />
               <em>possibilities.</em>
             </h1>
-            <p className={styles.heroSub}>
-              We design NFC-powered products and the infrastructure
-              behind them — turning physical objects into connected
-              experiences.
+            <p className={styles.heroTagline}>
+              Make the physical world do&nbsp;more.
             </p>
+            <div className={styles.heroAccent}>
+              <span className={styles.heroAccentBar} />
+              <p className={styles.heroAccentText}>
+                NFC technology. Connected solutions.<br />
+                Real-world impact.
+              </p>
+            </div>
             <div className={styles.heroActions}>
               <Link href="/solutions" className={styles.btnPill}>
-                Explore solutions <IconArrowRight size={16} />
+                Explore Solutions <IconArrowRight size={16} />
               </Link>
               <Link href="/smart-sales" className={styles.btnOutline}>
-                Smart Sales
+                Discover Smart Sales
               </Link>
             </div>
           </div>
 
           <div className={styles.heroVisualWrap}>
             <HeroVisual />
+          </div>
+        </div>
+
+        {/* Capability strip */}
+        <div className={styles.capStrip}>
+          <div className={styles.capStripInner}>
+            <CapItem icon="nfc" label="NFC" sublabel="Technology" />
+            <span className={styles.capDivider} />
+            <CapItem icon="hardware" label="Connected" sublabel="Hardware" />
+            <span className={styles.capDivider} />
+            <CapItem icon="solutions" label="Digital" sublabel="Solutions" />
+            <span className={styles.capDivider} />
+            <CapItem icon="impact" label="Business" sublabel="Impact" />
           </div>
         </div>
       </section>
@@ -226,6 +244,54 @@ export default function NflyHomePage() {
 
       <NflyFooter />
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Capability strip item                                              */
+/* ------------------------------------------------------------------ */
+
+function CapItem({ icon, label, sublabel }: { icon: string; label: string; sublabel: string }) {
+  const icons: Record<string, React.ReactNode> = {
+    nfc: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+        <circle cx="12" cy="12" r="3" />
+        <path d="M8 16a8 8 0 0 1 0-8" />
+        <path d="M5 19a13 13 0 0 1 0-14" opacity="0.5" />
+      </svg>
+    ),
+    hardware: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="4" y="4" width="16" height="16" rx="2" />
+        <rect x="8" y="8" width="8" height="8" rx="1" opacity="0.5" />
+        <line x1="12" y1="2" x2="12" y2="4" />
+        <line x1="12" y1="20" x2="12" y2="22" />
+        <line x1="2" y1="12" x2="4" y2="12" />
+        <line x1="20" y1="12" x2="22" y2="12" />
+      </svg>
+    ),
+    solutions: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z" opacity="0.5" />
+        <path d="M2 17l10 5 10-5" />
+        <path d="M2 12l10 5 10-5" />
+      </svg>
+    ),
+    impact: (
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+        <rect x="3" y="12" width="4" height="9" rx="1" opacity="0.4" />
+        <rect x="10" y="7" width="4" height="14" rx="1" opacity="0.6" />
+        <rect x="17" y="3" width="4" height="18" rx="1" />
+      </svg>
+    ),
+  };
+
+  return (
+    <div className={styles.capItem}>
+      <span className={styles.capIcon}>{icons[icon]}</span>
+      <span className={styles.capLabel}>{label}</span>
+      <span className={styles.capSublabel}>{sublabel}</span>
+    </div>
   );
 }
 
