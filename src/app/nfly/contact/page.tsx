@@ -17,8 +17,8 @@ const CONTACT_CHANNELS = [
   },
   {
     label: "WhatsApp",
-    value: "Chat with us",
-    href: "https://wa.me/254700000000",
+    value: "0187 133 944",
+    href: "https://wa.me/254187133944",
   },
 ];
 
