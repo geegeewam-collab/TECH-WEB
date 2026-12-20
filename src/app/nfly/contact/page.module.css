@@ -157,7 +157,7 @@
   font-family: var(--nfly-font-body);
   font-size: 0.95rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid var(--nfly-card-border);
+  border: 1px solid rgba(3, 21, 37, 0.2);
   border-radius: 10px;
   background: var(--nfly-bg);
   color: var(--nfly-navy);
