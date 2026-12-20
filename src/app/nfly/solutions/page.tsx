@@ -18,7 +18,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "Solutions — NFLY" },
   description:
-    "Connected hardware, digital experiences, a unified platform and deep integration — NFLY builds NFC solutions for every industry.",
+    "From chip to dashboard — NFLY designs, builds and manages the full NFC stack. Hardware, software and infrastructure for connected experiences.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -96,11 +96,11 @@ export default function SolutionsPage() {
       <section className={styles.hero}>
         <p className={styles.eyebrow}>Solutions</p>
         <h1 className={styles.heroTitle}>
-          Four layers.<br />One platform.
+          Hardware, software<br />and everything between.
         </h1>
         <p className={styles.heroSub}>
-          Every NFLY product shares the same underlying architecture.
-          What we ship next runs on the infrastructure we&apos;ve already built.
+          From the chip in the card to the dashboard on your screen —
+          we design, build and manage the full stack.
         </p>
       </section>
 
@@ -126,11 +126,11 @@ export default function SolutionsPage() {
       {/* ---- Industries ---- */}
       <section className={`${styles.section} ${styles.altBg}`}>
         <div className={styles.sectionInner}>
-          <p className={styles.label}>Industries</p>
-          <h2 className={styles.sectionTitle}>One platform. Every industry.</h2>
+          <p className={styles.label}>Where it works</p>
+          <h2 className={styles.sectionTitle}>Built for how industries actually operate.</h2>
           <p className={styles.sectionLead}>
-            NFC touches every sector. We build the foundation once and deploy
-            tailored solutions for each.
+            Each deployment is configured around the workflows, compliance
+            and customer journeys that define the space.
           </p>
           <div className={styles.industryGrid}>
             {INDUSTRIES.map((ind) => (
@@ -170,11 +170,11 @@ export default function SolutionsPage() {
       <section className={styles.ctaSection}>
         <div className={styles.sectionInner}>
           <h2 className={styles.ctaTitle}>
-            See it in action.
+            Smart Sales
           </h2>
           <p className={styles.ctaLead}>
-            Smart Sales is our first product — NFC business cards for
-            field sales teams. Launching January 2027.
+            NFC business cards built for field sales teams.
+            Launching January 2027.
           </p>
           <Link href="/smart-sales" className={styles.btnPill}>
             Explore Smart Sales <IconArrowRight size={16} />

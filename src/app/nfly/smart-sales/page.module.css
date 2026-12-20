@@ -95,17 +95,17 @@
   padding: 0.9rem 1.8rem;
   border-radius: 999px;
   text-decoration: none;
-  background: var(--nfly-navy);
+  background: linear-gradient(135deg, var(--nfly-blue), var(--nfly-cyan));
   color: #fff;
   transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
     gap 0.3s cubic-bezier(0.16, 1, 0.3, 1),
-    background 0.2s ease;
+    box-shadow 0.2s ease;
 }
 
 .btnPill:hover {
   transform: translateY(-2px);
   gap: 1rem;
-  background: var(--nfly-blue);
+  box-shadow: 0 8px 24px rgba(8, 120, 213, 0.25);
 }
 
 .btnOutline {
