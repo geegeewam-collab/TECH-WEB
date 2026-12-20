@@ -1,53 +1,8 @@
-/* NFLY — Shared footer */
+/* NFLY — Shared footer (end of every page) */
 
 .footer {
-  padding: 3rem var(--nfly-gutter) 2.5rem;
-  border-top: 1px solid var(--nfly-hairline);
-}
-
-.contact {
-  max-width: var(--nfly-max);
-  margin: 0 auto 2.5rem;
-  padding-bottom: 2.5rem;
-  border-bottom: 1px solid var(--nfly-hairline);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1.5rem;
-}
-
-.contactTitle {
-  font-family: var(--nfly-font-display);
-  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  color: var(--nfly-navy);
-  margin: 0 0 0.5rem;
-}
-
-.contactEmail {
-  font-size: 1.05rem;
-  color: var(--nfly-text-muted);
-  text-decoration: none;
-  transition: color 0.2s ease;
-}
-
-.contactEmail:hover {
-  color: var(--nfly-navy);
-}
-
-.contactBtn {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.9rem 1.8rem;
-  border-radius: 100px;
-  background: linear-gradient(135deg, var(--nfly-blue) 0%, var(--nfly-cyan) 100%);
-  color: #fff !important;
-  font-weight: 600;
-  font-size: 0.95rem;
-  text-decoration: none;
+  background: var(--nfly-navy);
+  padding: clamp(3.5rem, 7vw, 5.5rem) var(--nfly-gutter) 2rem;
 }
 
 .inner {
@@ -55,24 +10,24 @@
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 2rem;
+  justify-content: space-between;
+  gap: 2.5rem;
+  padding-bottom: clamp(2.5rem, 5vw, 4rem);
 }
 
-.left {
+.brand {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  min-width: 160px;
+  gap: 0.5rem;
 }
 
 .wordmark {
   font-family: var(--nfly-font-display);
   font-weight: 700;
-  font-size: 1.3rem;
+  font-size: 1.6rem;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--nfly-navy);
+  color: #fff;
 }
 
 .dot {
@@ -80,51 +35,69 @@
 }
 
 .tagline {
-  font-size: 0.82rem;
-  color: var(--nfly-text-muted);
+  font-size: 0.95rem;
+  color: rgba(255, 255, 255, 0.7);
   margin: 0;
 }
 
-.nav {
+.col {
   display: flex;
-  gap: 1.5rem;
-  margin-left: auto;
+  flex-direction: column;
+  gap: 0.9rem;
+  min-width: 220px;
+}
+
+.label {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--nfly-cyan);
 }
 
 .link {
-  font-size: 0.88rem;
-  color: var(--nfly-text-muted);
+  font-size: 1.05rem;
+  color: #fff;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .link:hover {
-  color: var(--nfly-navy);
+  color: var(--nfly-cyan);
 }
 
-.right {
+.muted {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.bar {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
   display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  gap: 0.3rem;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--nfly-font-mono);
+  font-size: 0.78rem;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.55);
 }
 
-.copy {
-  font-size: 0.78rem;
-  color: var(--nfly-text-muted);
+.barLink {
+  color: rgba(255, 255, 255, 0.55);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.barLink:hover {
+  color: var(--nfly-cyan);
 }
 
 @media (max-width: 760px) {
   .inner {
     flex-direction: column;
-    gap: 1.5rem;
-  }
-
-  .nav {
-    margin-left: 0;
-  }
-
-  .right {
-    align-items: flex-start;
   }
 }
