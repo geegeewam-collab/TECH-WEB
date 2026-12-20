@@ -5,7 +5,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "NFLY — Connecting possibilities" },
   description:
-    "NFLY builds connected-technology products on NFC. From smart business cards to connected spaces — we engineer what happens after the tap. A GeeGee Co company.",
+    "NFLY designs NFC-powered products and infrastructure — from intelligent business cards to connected commercial spaces. A GeeGee Co company, built in Nairobi.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -16,31 +16,31 @@ const CAPABILITIES = [
   {
     icon: "◈",
     title: "Connected Hardware",
-    body: "Cards, tags, stickers, plaques — physical objects that start a digital interaction the moment they're touched.",
+    body: "Cards, tags, stickers and plaques — purpose-built hardware that initiates a digital interaction on contact.",
   },
   {
     icon: "◉",
     title: "Digital Experiences",
-    body: "Profiles, product pages, guest portals — what people actually see and do after the tap.",
+    body: "Profiles, product pages and guest portals — the interfaces people see and interact with after every tap.",
   },
   {
     icon: "⬡",
     title: "Connected Systems",
-    body: "One core platform that registers every device, routes every tap, and reports every interaction.",
+    body: "A unified platform that registers every device, routes every tap and surfaces real-time interaction data.",
   },
   {
     icon: "△",
     title: "Technology Integration",
-    body: "APIs, custom hardware, embedded NFC — we bring connected tech into the environments businesses already run.",
+    body: "APIs, custom hardware and embedded NFC modules — deployed into the environments businesses already operate.",
   },
 ];
 
 const INDUSTRIES = [
-  { name: "Retail & Commerce", brief: "Tap for product info, promotions, authenticity." },
-  { name: "Hospitality", brief: "Room info, services, digital concierge." },
-  { name: "Professional Services", brief: "Instant profiles, contact exchange, lead capture." },
-  { name: "Asset Management", brief: "Equipment records, maintenance, workflow." },
-  { name: "Access & Identity", brief: "Connected credentials and secure readers." },
+  { name: "Retail & Commerce", brief: "Product information, promotions and authenticity verification." },
+  { name: "Hospitality", brief: "Guest services, room controls and digital concierge." },
+  { name: "Professional Services", brief: "Contact exchange, lead capture and rep analytics." },
+  { name: "Asset Management", brief: "Equipment records, maintenance logs and workflow automation." },
+  { name: "Access & Identity", brief: "Connected credentials, secure entry and visitor management." },
 ];
 
 /* ------------------------------------------------------------------ */
@@ -74,9 +74,9 @@ export default function NflyLandingPage() {
             <em>possibilities.</em>
           </h1>
           <p className={styles.heroSub}>
-            A tap is just the beginning. We engineer what happens after it —
-            turning physical objects into connected experiences through NFC
-            technology, intelligent software and one unified platform.
+            We design NFC-powered products and the infrastructure behind
+            them — turning physical objects into connected experiences
+            through intelligent software and one unified platform.
           </p>
           <div className={styles.heroActions}>
             <a href="#what-we-build" className={styles.btnPill}>
@@ -97,8 +97,8 @@ export default function NflyLandingPage() {
       {/* ---- Manifesto strip ---- */}
       <section className={styles.manifesto}>
         <p className={styles.manifestoText}>
-          We don&apos;t sell cards.<br />
-          We engineer what happens <em>after the tap.</em>
+          Hardware is the handshake.<br />
+          Software is <em>the relationship.</em>
         </p>
       </section>
 
@@ -110,8 +110,8 @@ export default function NflyLandingPage() {
             Four layers, one platform.
           </h2>
           <p className={styles.sectionLead}>
-            Every NFLY product is built from the same set of capabilities.
-            That means anything we build tomorrow runs on what we built today.
+            Every product shares the same underlying architecture.
+            What we ship next runs on the infrastructure we&apos;ve already built.
           </p>
           <div className={styles.capGrid}>
             {CAPABILITIES.map((c) => (
@@ -134,17 +134,16 @@ export default function NflyLandingPage() {
               Smart Sales
             </h2>
             <p className={styles.showcaseStatus}>
-              In development · Pilot from January 2027
+              Launching January 2027
             </p>
             <p className={styles.showcaseLead}>
-              One durable NFC card per salesperson. A prospect taps it to
-              see the rep&apos;s profile, save the contact, call, WhatsApp —
-              or leave their own number to be called back.
+              A single NFC-enabled card per sales representative. Prospects
+              tap to view the rep&apos;s profile, save contact details, call
+              or WhatsApp directly — or submit their number for a callback.
             </p>
             <p className={styles.showcaseLead}>
-              Sales managers see taps, leads and conversions per rep.
-              No more printing hundreds of paper cards that run out
-              mid-month.
+              Managers get a real-time dashboard: taps, leads and
+              conversion rates per rep, per team.
             </p>
             <Link href="/c/DEMO" className={styles.btnPill}>
               Try the demo card <span aria-hidden="true">→</span>
@@ -171,7 +170,7 @@ export default function NflyLandingPage() {
         <div className={styles.sectionInner}>
           <p className={styles.label}>Solutions</p>
           <h2 className={styles.sectionTitle}>
-            One technology. Completely different businesses.
+            One platform. Every industry.
           </h2>
           <div className={styles.industryGrid}>
             {INDUSTRIES.map((ind) => (
@@ -182,8 +181,8 @@ export default function NflyLandingPage() {
             ))}
           </div>
           <p className={styles.industryNote}>
-            Smart Sales is what we&apos;re building first. The rest are designed
-            for — available as custom builds on NFLY Core.
+            Smart Sales is our first product. Additional solutions are
+            available as custom deployments on NFLY Core.
           </p>
         </div>
       </section>
@@ -196,9 +195,9 @@ export default function NflyLandingPage() {
             NFLY Core
           </h2>
           <p className={styles.sectionLead}>
-            One registry for every NFC device. One engine that decides what
-            each tap does. One dashboard that measures every interaction.
-            Build the foundation once — power everything from it.
+            A single registry for every NFC device. One routing engine that
+            determines what each tap does. One analytics layer that measures
+            every interaction across every product.
           </p>
           <div className={styles.coreDiagram}>
             <div className={styles.coreBlock}>
@@ -228,13 +227,13 @@ export default function NflyLandingPage() {
       <section className={styles.aboutSection}>
         <div className={styles.sectionInner}>
           <h2 className={styles.aboutTitle}>
-            An engineering company,<br />not a card shop.
+            Built in Nairobi.<br />Engineered for scale.
           </h2>
           <p className={styles.aboutBody}>
-            NFLY is a GeeGee Co company, built in Nairobi. We start with
-            real problems, build infrastructure that solves more than one of
-            them, and ship products on top. NFC is where we begin —
-            we&apos;ll add other proximity technologies as they earn their place.
+            NFLY is a GeeGee Co company. We build infrastructure first,
+            then ship products on top of it — each one strengthening the
+            platform beneath. NFC is our foundation. Additional proximity
+            technologies will follow as the market demands them.
           </p>
         </div>
       </section>
@@ -243,13 +242,13 @@ export default function NflyLandingPage() {
       <section className={styles.ctaSection}>
         <div className={styles.sectionInner}>
           <h2 className={styles.ctaTitle}>
-            Bring us a challenge<br />worth <em>connecting.</em>
+            Ready to build<br />something <em>connected?</em>
           </h2>
           <a
             href="mailto:griffins@geegee.co.ke?subject=NFLY%20enquiry"
             className={styles.btnPill}
           >
-            Start a conversation <span aria-hidden="true">→</span>
+            Get in touch <span aria-hidden="true">→</span>
           </a>
         </div>
       </section>
