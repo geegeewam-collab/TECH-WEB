@@ -34,7 +34,7 @@ export default function NflyHomePage() {
         <div className={styles.heroOverlay} />
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>
-            Turn every surface into your next&nbsp;customer&nbsp;touchpoint.
+            Connecting possibilities.
           </h1>
           <p className={styles.heroSub}>
             Your hotel lobby. Your sales team's business cards. Your

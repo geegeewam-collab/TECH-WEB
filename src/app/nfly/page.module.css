@@ -15,7 +15,7 @@
   min-height: 90dvh;
   display: flex;
   align-items: flex-end;
-  padding: 0 var(--nfly-gutter) clamp(4rem, 10vw, 8rem);
+  padding: clamp(5rem, 8vw, 7rem) var(--nfly-gutter) clamp(4rem, 10vw, 8rem);
   background: #fff;
   overflow: hidden;
 }
