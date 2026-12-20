@@ -12,99 +12,116 @@ export const metadata: Metadata = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Hero visual: Phone showing tap profile + floating NFLY card        */
+/*  Hero visual: NFC tap point radiating into multiple use cases       */
 /* ------------------------------------------------------------------ */
 
 function HeroVisual() {
   return (
     <svg
-      viewBox="0 0 480 520"
+      viewBox="0 0 480 480"
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
       className={styles.heroSvg}
     >
       <defs>
-        <linearGradient id="hCardGrad" x1="0" y1="0" x2="1" y2="1">
+        <linearGradient id="hGrad" x1="0" y1="0" x2="1" y2="1">
           <stop stopColor="#0878D5" />
           <stop offset="1" stopColor="#08D4E5" />
         </linearGradient>
-        <filter id="hPhoneShadow" x="-15%" y="-10%" width="130%" height="130%">
-          <feDropShadow dx="0" dy="12" stdDeviation="20" floodColor="#031525" floodOpacity="0.12" />
+        <filter id="hGlow" x="-40%" y="-40%" width="180%" height="180%">
+          <feGaussianBlur stdDeviation="18" />
         </filter>
-        <filter id="hCardShadow" x="-20%" y="-20%" width="140%" height="140%">
-          <feDropShadow dx="0" dy="8" stdDeviation="14" floodColor="#0878D5" floodOpacity="0.2" />
+        <filter id="hShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="6" stdDeviation="12" floodColor="#031525" floodOpacity="0.1" />
         </filter>
       </defs>
 
-      {/* Concentric rings behind phone */}
-      <circle cx="240" cy="250" r="160" stroke="#031525" strokeWidth="0.5" opacity="0.06" fill="none" />
-      <circle cx="240" cy="250" r="220" stroke="#031525" strokeWidth="0.5" opacity="0.04" fill="none" />
+      {/* Concentric pulse rings from centre */}
+      <circle cx="240" cy="240" r="60" stroke="#08D4E5" strokeWidth="1" opacity="0.15" fill="none" />
+      <circle cx="240" cy="240" r="110" stroke="#08D4E5" strokeWidth="0.7" opacity="0.1" fill="none" />
+      <circle cx="240" cy="240" r="165" stroke="#0878D5" strokeWidth="0.5" opacity="0.07" fill="none" />
+      <circle cx="240" cy="240" r="220" stroke="#0878D5" strokeWidth="0.4" opacity="0.04" fill="none" />
 
-      {/* Phone */}
-      <g filter="url(#hPhoneShadow)">
-        {/* Phone body */}
-        <rect x="155" y="60" width="170" height="350" rx="28" fill="#fff" stroke="#031525" strokeWidth="1.5" />
-        {/* Status bar notch */}
-        <rect x="210" y="72" width="60" height="6" rx="3" fill="#031525" opacity="0.12" />
-        {/* Screen area */}
-        <rect x="167" y="100" width="146" height="280" rx="4" fill="#f4f8fb" />
+      {/* Centre glow */}
+      <circle cx="240" cy="240" r="38" fill="url(#hGrad)" opacity="0.12" filter="url(#hGlow)" />
 
-        {/* Profile content on screen */}
-        {/* Avatar */}
-        <circle cx="240" cy="160" r="30" fill="#031525" opacity="0.06" />
-        <circle cx="240" cy="160" r="30" stroke="#08D4E5" strokeWidth="1.5" fill="none" />
-        {/* NFLY icon inside avatar */}
-        <text x="240" y="167" fontFamily="var(--nfly-font-display)" fontSize="14" fontWeight="700" fill="#031525" textAnchor="middle" opacity="0.5">N</text>
-        {/* Name */}
-        <rect x="200" y="200" width="80" height="6" rx="3" fill="#031525" opacity="0.6" />
-        {/* Title */}
-        <rect x="210" y="214" width="60" height="4" rx="2" fill="#64748B" opacity="0.35" />
-        {/* Call + Save buttons */}
-        <rect x="182" y="240" width="52" height="28" rx="8" fill="#08D4E5" opacity="0.12" stroke="#08D4E5" strokeWidth="0.8" />
-        <text x="208" y="258" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#031525" textAnchor="middle" fontWeight="600">Call</text>
-        <rect x="246" y="240" width="52" height="28" rx="8" fill="#0878D5" opacity="0.12" stroke="#0878D5" strokeWidth="0.8" />
-        <text x="272" y="258" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#031525" textAnchor="middle" fontWeight="600">Save</text>
-        {/* WhatsApp button */}
-        <rect x="182" y="278" width="116" height="28" rx="8" fill="#25D366" opacity="0.1" stroke="#25D366" strokeWidth="0.8" />
-        <text x="240" y="296" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#1a8d47" textAnchor="middle" fontWeight="600">WhatsApp</text>
-        {/* Callback */}
-        <rect x="182" y="316" width="116" height="28" rx="8" fill="#fff" stroke="#031525" strokeWidth="0.5" opacity="0.4" />
-        <text x="240" y="334" fontFamily="var(--nfly-font-body)" fontSize="8" fill="#64748B" textAnchor="middle">Request a callback</text>
-        {/* Home indicator */}
-        <rect x="215" y="394" width="50" height="4" rx="2" fill="#031525" opacity="0.1" />
+      {/* Centre NFC tap circle */}
+      <circle cx="240" cy="240" r="38" fill="#fff" stroke="url(#hGrad)" strokeWidth="2" />
+      {/* NFC wave icon */}
+      <path d="M232 248 a12 12 0 0 1 0 -16" stroke="#0878D5" strokeWidth="1.8" strokeLinecap="round" fill="none" />
+      <path d="M228 252 a20 20 0 0 1 0 -24" stroke="#08D4E5" strokeWidth="1.5" strokeLinecap="round" fill="none" />
+      <path d="M224 256 a28 28 0 0 1 0 -32" stroke="#08D4E5" strokeWidth="1.2" strokeLinecap="round" fill="none" opacity="0.6" />
+      <circle cx="240" cy="240" r="4" fill="url(#hGrad)" />
+      <text x="240" y="234" fontFamily="var(--nfly-font-mono)" fontSize="6" fill="#64748B" textAnchor="middle" letterSpacing="0.12em">TAP</text>
+
+      {/* ---- Floating use-case nodes ---- */}
+
+      {/* Top-left: Business card */}
+      <g transform="translate(100,100)" filter="url(#hShadow)">
+        <rect x="-44" y="-28" width="88" height="56" rx="10" fill="#fff" />
+        <text x="-28" y="-8" fontFamily="var(--nfly-font-display)" fontSize="9" fontWeight="700" fill="#031525">NFLY<tspan fill="#08D4E5">.</tspan></text>
+        <rect x="-28" y="2" width="44" height="2.5" rx="1.25" fill="#031525" opacity="0.12" />
+        <rect x="-28" y="10" width="30" height="2" rx="1" fill="#031525" opacity="0.06" />
+        <circle cx="28" cy="12" r="5" stroke="#08D4E5" strokeWidth="0.7" fill="none" opacity="0.4" />
       </g>
+      {/* Connector line */}
+      <line x1="144" y1="128" x2="210" y2="210" stroke="#08D4E5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
 
-      {/* Floating NFLY card — bottom right, tilted */}
-      <g transform="translate(340,400) rotate(-12)" filter="url(#hCardShadow)">
-        <rect x="-100" y="-62" width="200" height="124" rx="14" fill="url(#hCardGrad)" />
-        {/* NFLY wordmark */}
-        <text x="-72" y="-22" fontFamily="var(--nfly-font-display)" fontSize="20" fontWeight="700" fill="#fff">
-          NFLY<tspan fill="rgba(255,255,255,0.5)">.</tspan>
-        </text>
-        {/* Contact lines */}
-        <rect x="-72" y="-2" width="90" height="3.5" rx="1.75" fill="#fff" opacity="0.6" />
-        <rect x="-72" y="8" width="60" height="3" rx="1.5" fill="#fff" opacity="0.3" />
-        {/* Smart Sales badge */}
-        <rect x="-72" y="24" width="68" height="18" rx="9" fill="rgba(255,255,255,0.18)" />
-        <text x="-38" y="36" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#fff" textAnchor="middle" letterSpacing="0.1em">SMART SALES</text>
-        {/* NFC waves */}
-        <circle cx="70" cy="30" r="8" stroke="#fff" strokeWidth="1" opacity="0.4" fill="none" />
-        <circle cx="70" cy="30" r="15" stroke="#fff" strokeWidth="0.7" opacity="0.2" fill="none" />
-        <circle cx="70" cy="30" r="22" stroke="#fff" strokeWidth="0.5" opacity="0.1" fill="none" />
+      {/* Top-right: Dashboard screen */}
+      <g transform="translate(380,105)" filter="url(#hShadow)">
+        <rect x="-42" y="-30" width="84" height="60" rx="8" fill="#fff" />
+        <rect x="-34" y="-22" width="68" height="4" rx="2" fill="#031525" opacity="0.06" />
+        {/* Mini bar chart */}
+        <rect x="-28" y="6" width="8" height="18" rx="2" fill="#08D4E5" opacity="0.3" />
+        <rect x="-16" y="-2" width="8" height="26" rx="2" fill="#0878D5" opacity="0.4" />
+        <rect x="-4" y="2" width="8" height="22" rx="2" fill="#08D4E5" opacity="0.5" />
+        <rect x="8" y="-6" width="8" height="30" rx="2" fill="url(#hGrad)" opacity="0.6" />
+        <rect x="20" y="0" width="8" height="24" rx="2" fill="#08D4E5" opacity="0.35" />
       </g>
+      <line x1="338" y1="135" x2="275" y2="215" stroke="#0878D5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
 
-      {/* Small floating white card — top left, tilted */}
-      <g transform="translate(100,120) rotate(10)" filter="url(#hCardShadow)">
-        <rect x="-60" y="-38" width="120" height="76" rx="10" fill="#fff" stroke="#031525" strokeWidth="0.5" opacity="0.9" />
-        <text x="-38" y="-14" fontFamily="var(--nfly-font-display)" fontSize="12" fontWeight="700" fill="#031525">
-          NFLY<tspan fill="#08D4E5">.</tspan>
-        </text>
-        <rect x="-38" y="-2" width="60" height="2.5" rx="1.25" fill="#031525" opacity="0.1" />
-        <rect x="-38" y="6" width="40" height="2.5" rx="1.25" fill="#031525" opacity="0.06" />
-        {/* NFC icon */}
-        <circle cx="38" cy="16" r="6" stroke="#08D4E5" strokeWidth="0.8" opacity="0.4" fill="none" />
-        <circle cx="38" cy="16" r="11" stroke="#08D4E5" strokeWidth="0.5" opacity="0.2" fill="none" />
+      {/* Bottom-left: Access / door */}
+      <g transform="translate(90,370)" filter="url(#hShadow)">
+        <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#fff" />
+        {/* Lock icon */}
+        <rect x="-10" y="-2" width="20" height="16" rx="3" fill="#031525" opacity="0.08" stroke="#0878D5" strokeWidth="1" />
+        <path d="M-4 -2 v-6 a8 8 0 0 1 8 -8 v0 a8 8 0 0 1 8 8 v6" stroke="#0878D5" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+        <circle cx="0" cy="8" r="2" fill="#0878D5" />
       </g>
+      <line x1="122" y1="348" x2="210" y2="270" stroke="#08D4E5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
+
+      {/* Bottom-right: Payment / POS */}
+      <g transform="translate(385,365)" filter="url(#hShadow)">
+        <rect x="-32" y="-32" width="64" height="64" rx="14" fill="#fff" />
+        {/* Payment symbol */}
+        <text x="0" y="6" fontFamily="var(--nfly-font-display)" fontSize="22" fontWeight="600" fill="#031525" textAnchor="middle" opacity="0.12">$</text>
+        <circle cx="0" cy="0" r="18" stroke="url(#hGrad)" strokeWidth="1.2" fill="none" opacity="0.5" />
+        <path d="M-6 10 l4 4 l10 -12" stroke="#08D4E5" strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round" />
+      </g>
+      <line x1="353" y1="345" x2="270" y2="268" stroke="#0878D5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
+
+      {/* Right: Connected space / building */}
+      <g transform="translate(420,240)" filter="url(#hShadow)">
+        <rect x="-28" y="-28" width="56" height="56" rx="12" fill="#fff" />
+        {/* Simple building icon */}
+        <rect x="-12" y="-10" width="24" height="26" rx="2" fill="#031525" opacity="0.06" stroke="#0878D5" strokeWidth="0.8" />
+        <rect x="-6" y="-4" width="6" height="6" rx="1" fill="#08D4E5" opacity="0.4" />
+        <rect x="2" y="-4" width="6" height="6" rx="1" fill="#08D4E5" opacity="0.3" />
+        <rect x="-6" y="6" width="6" height="6" rx="1" fill="#08D4E5" opacity="0.3" />
+        <rect x="2" y="6" width="6" height="10" rx="1" fill="#0878D5" opacity="0.3" />
+      </g>
+      <line x1="392" y1="240" x2="278" y2="240" stroke="#08D4E5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
+
+      {/* Left: Identity / badge */}
+      <g transform="translate(60,235)" filter="url(#hShadow)">
+        <rect x="-28" y="-28" width="56" height="56" rx="12" fill="#fff" />
+        {/* Badge icon */}
+        <circle cx="0" cy="-8" r="8" fill="#031525" opacity="0.05" stroke="#08D4E5" strokeWidth="0.8" />
+        <text x="0" y="-5" fontFamily="var(--nfly-font-display)" fontSize="7" fontWeight="700" fill="#031525" textAnchor="middle" opacity="0.4">ID</text>
+        <rect x="-10" y="6" width="20" height="2.5" rx="1.25" fill="#031525" opacity="0.1" />
+        <rect x="-7" y="12" width="14" height="2" rx="1" fill="#031525" opacity="0.06" />
+      </g>
+      <line x1="88" y1="237" x2="202" y2="239" stroke="#0878D5" strokeWidth="0.6" opacity="0.2" strokeDasharray="3 3" />
     </svg>
   );
 }
