@@ -6,7 +6,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "Contact — NFLY" },
   description:
-    "Get in touch with NFLY — NFC technologies and solutions by GeeGee Co, Nairobi.",
+    "Tell us what you're trying to solve. NFLY builds NFC technology for businesses across hospitality, retail, events and field sales.",
 };
 
 const CONTACT_CHANNELS = [
@@ -31,11 +31,11 @@ export default function ContactPage() {
       <section className={styles.hero}>
         <p className={styles.eyebrow}>Contact</p>
         <h1 className={styles.heroTitle}>
-          Let&apos;s talk.
+          Tell us what you&apos;re trying to solve.
         </h1>
         <p className={styles.heroSub}>
-          Whether you&apos;re exploring NFC for your business or ready
-          to deploy, we&apos;d like to hear from you.
+          Whether you have a specific project in mind or just want to
+          understand what NFC can do for your business — start here.
         </p>
       </section>
 
@@ -45,7 +45,7 @@ export default function ContactPage() {
           <div className={styles.contactGrid}>
             {/* Left — channels */}
             <div className={styles.channels}>
-              <h2 className={styles.channelsTitle}>Reach us directly</h2>
+              <h2 className={styles.channelsTitle}>Prefer a direct conversation?</h2>
               {CONTACT_CHANNELS.map((ch) => (
                 <a
                   key={ch.label}
@@ -67,7 +67,7 @@ export default function ContactPage() {
 
             {/* Right — enquiry form placeholder */}
             <div className={styles.formCard}>
-              <h3 className={styles.formTitle}>Send an enquiry</h3>
+              <h3 className={styles.formTitle}>Describe your project</h3>
               <form className={styles.form}>
                 <div className={styles.fieldGroup}>
                   <label htmlFor="name" className={styles.fieldLabel}>
@@ -112,7 +112,7 @@ export default function ContactPage() {
                     id="message"
                     className={styles.textarea}
                     rows={4}
-                    placeholder="Tell us about your project or what you're looking for"
+                    placeholder="What problem are you trying to solve? What does your business do?"
                     required
                   />
                 </div>
@@ -133,11 +133,12 @@ export default function ContactPage() {
       <section className={styles.aboutStrip}>
         <div className={styles.sectionInner}>
           <h2 className={styles.aboutTitle}>
-            Built in Nairobi. Engineered for scale.
+            Nairobi-built. Ready for anywhere.
           </h2>
           <p className={styles.aboutBody}>
-            NFLY is a GeeGee Co company. We build NFC-powered products
-            and the infrastructure behind them.
+            NFLY is a GeeGee Co company. We design, build and deploy NFC
+            technology that helps businesses connect with their customers
+            in the physical world.
           </p>
         </div>
       </section>

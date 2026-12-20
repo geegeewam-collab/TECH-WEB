@@ -8,7 +8,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "Smart Sales — NFLY" },
   description:
-    "NFC-enabled business cards for field sales teams. One tap to share contacts, capture leads and measure performance.",
+    "Stop losing leads at events and meetings. Smart Sales NFC cards let your reps share contacts and capture prospects in one tap — then track every follow-up from a team dashboard.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -19,41 +19,41 @@ const STEPS = [
   {
     num: "01",
     title: "Tap",
-    desc: "A prospect taps the rep's NFC card with their phone. No app required.",
+    desc: "Your rep holds out their card. The prospect taps it with their phone — no app to install, nothing to download.",
   },
   {
     num: "02",
     title: "Connect",
-    desc: "The rep's profile opens instantly — contact details, social links, company info.",
+    desc: "The prospect sees the rep's full profile instantly — name, role, company, direct contact details.",
   },
   {
     num: "03",
     title: "Capture",
-    desc: "The prospect saves the contact, calls, WhatsApps or submits their number for a callback.",
+    desc: "They save the contact, start a WhatsApp thread or request a callback. Either way, you've got their details.",
   },
   {
     num: "04",
-    title: "Measure",
-    desc: "Every interaction is logged. Managers see taps, leads and conversion rates in real time.",
+    title: "Follow up",
+    desc: "The lead appears on your team dashboard in real time. No business cards to decipher later — just a clean list to work.",
   },
 ];
 
 const FEATURES = [
   {
-    title: "One card per rep",
-    desc: "Physical NFC-enabled cards branded to your company. No printing new cards when details change — the profile updates live.",
+    title: "One card, always current",
+    desc: "When a rep changes roles or numbers, update the profile once — no reprinting, no lost contacts, no outdated information in the field.",
   },
   {
-    title: "Lead capture",
-    desc: "Prospects submit their number directly from the tap profile. Leads flow to the manager dashboard and your CRM.",
+    title: "Leads that don't get lost",
+    desc: "Every prospect who interacts with the card is captured automatically. No manual data entry, no forgotten follow-ups.",
   },
   {
-    title: "Team dashboard",
-    desc: "Taps, leads and conversion rates per rep, per team. Identify top performers and optimise field strategy.",
+    title: "See how your team performs",
+    desc: "Track taps, leads and conversions per rep. Spot who's connecting and who needs coaching — before the quarter ends.",
   },
   {
-    title: "Works everywhere",
-    desc: "No app to download. Compatible with every modern smartphone — iPhone and Android — using built-in NFC.",
+    title: "Works on every phone",
+    desc: "iPhone, Android — if the phone was made in the last five years, it works. Your prospects don't need to do anything special.",
   },
 ];
 
@@ -183,12 +183,12 @@ export default function SmartSalesPage() {
       <section className={styles.hero}>
         <div className={styles.heroContent}>
           <div className={styles.heroText}>
-            <span className={styles.badge}>Launching January 2027</span>
+            <span className={styles.badge}>Available January 2027</span>
             <h1 className={styles.heroTitle}>Smart Sales</h1>
             <p className={styles.heroSub}>
-              NFC-enabled business cards for field sales teams. One tap
-              to share contacts, capture leads and measure performance
-              — no app required.
+              Your reps meet hundreds of prospects a month. How many
+              of those contacts actually make it into your pipeline?
+              Smart Sales makes sure none of them get lost.
             </p>
             <div className={styles.heroActions}>
               <Link href="/c/DEMO" className={styles.btnPill}>
@@ -210,7 +210,7 @@ export default function SmartSalesPage() {
         <div className={styles.sectionInner}>
           <p className={styles.label}>How it works</p>
           <h2 className={styles.sectionTitle}>
-            Four steps. Zero friction.
+            From handshake to pipeline in seconds.
           </h2>
           <div className={styles.stepsGrid}>
             {STEPS.map((s) => (
@@ -232,18 +232,19 @@ export default function SmartSalesPage() {
               <PhoneVisual />
             </div>
             <div className={styles.experienceText}>
-              <p className={styles.label}>The tap experience</p>
+              <p className={styles.label}>What your prospect sees</p>
               <h2 className={styles.sectionTitle}>
-                Instant. Professional. Measurable.
+                A profile that makes you easy to reach.
               </h2>
               <p className={styles.sectionLead}>
-                When a prospect taps a Smart Sales card, they see the
-                rep&apos;s full profile — photo, role, company, contact
-                details and action buttons — in under a second.
+                One tap and the prospect has everything they need —
+                your rep&apos;s name, role, direct number and a one-touch
+                button to call, save or message.
               </p>
               <p className={styles.sectionLead}>
-                Every tap is logged. Every lead is captured. Every
-                interaction feeds back into your team&apos;s dashboard.
+                No searching for a lost business card. No misspelled
+                email addresses. The connection is made before the
+                conversation is over.
               </p>
             </div>
           </div>
@@ -254,7 +255,7 @@ export default function SmartSalesPage() {
       <section className={styles.section}>
         <div className={styles.sectionInner}>
           <p className={styles.label}>Features</p>
-          <h2 className={styles.sectionTitle}>Built for teams.</h2>
+          <h2 className={styles.sectionTitle}>Built for how sales teams actually work.</h2>
           <div className={styles.featureGrid}>
             {FEATURES.map((f) => (
               <div key={f.title} className={styles.featureCard}>
@@ -270,11 +271,11 @@ export default function SmartSalesPage() {
       <section className={styles.ctaSection}>
         <div className={styles.sectionInner}>
           <h2 className={styles.ctaTitle}>
-            Equip your sales team.
+            Put your team ahead.
           </h2>
           <p className={styles.ctaLead}>
-            Smart Sales launches in January 2027. Contact us to
-            discuss pilot programs for your team.
+            Smart Sales is available from January 2027. Tell us about
+            your sales team and we'll scope a pilot.
           </p>
           <Link href="/contact" className={styles.btnPill}>
             Talk to us <IconArrowRight size={16} />

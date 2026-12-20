@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import type { Metadata } from "next";
 import NflyNav from "./nav";
 import NflyFooter from "./footer";
@@ -8,7 +9,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: { absolute: "NFLY — Connecting possibilities" },
   description:
-    "NFLY designs NFC-powered products and infrastructure — from intelligent business cards to connected commercial spaces. A GeeGee Co company, built in Nairobi.",
+    "Turn any physical surface into a business tool. NFLY builds NFC technology that helps sales teams capture leads, hotels serve guests and retailers move faster — all from a single tap.",
 };
 
 /* ------------------------------------------------------------------ */
@@ -22,21 +23,30 @@ export default function NflyHomePage() {
 
       {/* ---- Hero ---- */}
       <section className={styles.hero}>
+        <Image
+          src="/nfly/hero.jpg"
+          alt=""
+          fill
+          priority
+          className={styles.heroBg}
+          sizes="100vw"
+        />
+        <div className={styles.heroOverlay} />
         <div className={styles.heroInner}>
-          <p className={styles.heroEyebrow}>NFC Technologies &amp; Solutions</p>
           <h1 className={styles.heroTitle}>
-            We make the physical&nbsp;world <em>programmable.</em>
+            Turn every surface into your next&nbsp;customer&nbsp;touchpoint.
           </h1>
           <p className={styles.heroSub}>
-            Hardware, software and infrastructure — engineered so a
-            single tap does exactly what your business needs it to.
+            Your hotel lobby. Your sales team's business cards. Your
+            retail display. One tap connects each one to the right
+            digital experience — no apps, no waiting.
           </p>
           <div className={styles.heroActions}>
             <Link href="/solutions" className={styles.btn}>
-              See what we build <IconArrowRight size={16} />
+              See what's possible <IconArrowRight size={16} />
             </Link>
             <Link href="/contact" className={styles.btnGhost}>
-              Talk to us
+              Start a conversation
             </Link>
           </div>
         </div>
@@ -48,14 +58,15 @@ export default function NflyHomePage() {
           <div className={styles.beliefLeft}>
             <span className={styles.beliefMarker} />
             <p className={styles.beliefText}>
-              Hardware is the handshake.<br />
-              Software is the relationship.
+              Your customers are already reaching for their phones.<br />
+              Give them a reason to tap.
             </p>
           </div>
           <p className={styles.beliefRight}>
-            We don't sell chips. We design connected experiences —
-            then build every layer needed to run them, from the
-            antenna to the analytics.
+            We build NFC technology that turns physical objects into
+            interactive business tools — from lead capture to guest
+            services to secure access — so every interaction works
+            harder for your bottom line.
           </p>
         </div>
       </section>
@@ -64,44 +75,44 @@ export default function NflyHomePage() {
       <section className={styles.domains}>
         <div className={styles.domainsInner}>
           <div className={styles.domainsHeader}>
-            <h2 className={styles.domainsTitle}>Where NFC goes to&nbsp;work.</h2>
+            <h2 className={styles.domainsTitle}>One tap. Infinite&nbsp;applications.</h2>
           </div>
 
           <div className={styles.domainGrid}>
             <DomainCard
               number="01"
               title="Sales"
-              description="NFC business cards that capture leads, share contacts and report back to a team dashboard."
+              description="Hand someone your card and walk away with their contact details, automatically synced to your team dashboard."
             />
             <DomainCard
               number="02"
               title="Hospitality"
-              description="Room keys, table menus, review prompts — tappable surfaces that replace friction with flow."
+              description="Let guests order from their table, check in at the front desk or leave a review — all without downloading anything."
             />
             <DomainCard
               number="03"
               title="Access"
-              description="Secure entry points for buildings, events and restricted areas. One credential, one tap."
+              description="Replace keycards, lanyards and sign-in sheets with a single secure tap at the door."
             />
             <DomainCard
               number="04"
               title="Payments"
-              description="Tap-to-pay infrastructure for retail, field teams and pop-up points of sale."
+              description="Accept payments anywhere your team operates — pop-ups, field visits, market stalls — with no extra hardware."
             />
             <DomainCard
               number="05"
               title="Identity"
-              description="Digital ID badges, membership cards and authentication tokens — verifiable on contact."
+              description="Issue tamper-proof digital credentials your staff and members carry in their pocket, verifiable on contact."
             />
             <DomainCard
               number="06"
               title="Asset Tracking"
-              description="Tag equipment, inventory and logistics checkpoints. Scan history, location, maintenance."
+              description="Know where your equipment is, when it was last serviced and who signed for it — tap the tag, get the history."
             />
           </div>
 
           <Link href="/solutions" className={styles.linkInline}>
-            Full solutions overview <IconArrowRight size={14} />
+            Explore all solutions <IconArrowRight size={14} />
           </Link>
         </div>
       </section>
@@ -109,7 +120,7 @@ export default function NflyHomePage() {
       {/* ---- Smart Sales spotlight ---- */}
       <section className={styles.spotlight}>
         <div className={styles.spotlightInner}>
-          <div className={styles.spotlightBadge}>First Product</div>
+          <div className={styles.spotlightBadge}>Available January 2027</div>
 
           <div className={styles.spotlightContent}>
             <div className={styles.spotlightText}>
@@ -117,16 +128,17 @@ export default function NflyHomePage() {
                 Smart Sales
               </h2>
               <p className={styles.spotlightLead}>
-                NFC-enabled business cards for field teams. One tap to share
-                your contact, capture a lead and measure what happens next.
+                Your sales team meets hundreds of people. Smart Sales
+                makes sure none of them slip through the cracks — tap a
+                card, capture the lead, track the follow-up.
               </p>
               <ul className={styles.spotlightPoints}>
-                <li>No app needed — works on any modern phone</li>
-                <li>Real-time team dashboard</li>
-                <li>Launching January 2027</li>
+                <li>Works on any modern phone — no app to install</li>
+                <li>Every lead lands in a shared team dashboard</li>
+                <li>See which reps are connecting and who needs support</li>
               </ul>
               <Link href="/smart-sales" className={styles.btn}>
-                Learn more <IconArrowRight size={16} />
+                See how it works <IconArrowRight size={16} />
               </Link>
             </div>
 
@@ -142,15 +154,16 @@ export default function NflyHomePage() {
         <div className={styles.ctaInner}>
           <div className={styles.ctaText}>
             <h2 className={styles.ctaTitle}>
-              Have an NFC use case?
+              Ready to put NFC to work?
             </h2>
             <p className={styles.ctaSub}>
-              We'll scope the hardware, design the experience and build
-              the platform. Let's talk.
+              Tell us what you're trying to solve. We'll design the
+              experience, build the technology and get it into your
+              team's hands.
             </p>
           </div>
           <Link href="/contact" className={styles.btn}>
-            Get in touch <IconArrowRight size={16} />
+            Start a project <IconArrowRight size={16} />
           </Link>
         </div>
       </section>
