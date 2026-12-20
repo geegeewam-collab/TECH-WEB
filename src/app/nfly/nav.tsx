@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import styles from "./nav.module.css";
 
 const NAV_ITEMS = [
@@ -15,6 +15,14 @@ const NAV_ITEMS = [
 export default function NflyNav() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 60);
+    onScroll(); // check initial position
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   /* Resolve active link — /nfly prefix is stripped by proxy for the user,
      but present in the internal routing. We match both shapes. */
@@ -24,7 +32,7 @@ export default function NflyNav() {
   };
 
   return (
-    <header className={styles.header}>
+    <header className={`${styles.header} ${scrolled ? styles.headerScrolled : ""}`}>
       <div className={styles.headerInner}>
         <Link href="/" className={styles.wordmark}>
           NFLY<span className={styles.dot}>.</span>

@@ -6,10 +6,16 @@
   left: 0;
   right: 0;
   z-index: 20;
-  background: rgba(255, 255, 255, 0.85);
+  background: transparent;
+  transition: background 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+}
+
+.headerScrolled {
+  background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--nfly-hairline);
+  border-bottom-color: var(--nfly-hairline);
 }
 
 .headerInner {
@@ -27,8 +33,13 @@
   font-size: 1.5rem;
   letter-spacing: -0.02em;
   text-decoration: none;
-  color: var(--nfly-navy);
+  color: #fff;
   flex-shrink: 0;
+  transition: color 0.3s ease;
+}
+
+.headerScrolled .wordmark {
+  color: var(--nfly-navy);
 }
 
 .dot {
@@ -47,39 +58,61 @@
   font-family: var(--nfly-font-body);
   font-size: 0.88rem;
   font-weight: 500;
-  color: var(--nfly-text-muted);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
   padding: 0.4rem 0.75rem;
   border-radius: 8px;
-  transition: color 0.2s ease, background 0.2s ease;
+  transition: color 0.3s ease, background 0.3s ease;
 }
 
 .navLink:hover {
+  color: #fff;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.navLink.active {
+  color: #fff;
+  font-weight: 600;
+}
+
+.headerScrolled .navLink {
+  color: var(--nfly-text-muted);
+}
+
+.headerScrolled .navLink:hover {
   color: var(--nfly-navy);
   background: rgba(3, 21, 37, 0.04);
 }
 
-.navLink.active {
+.headerScrolled .navLink.active {
   color: var(--nfly-navy);
-  font-weight: 600;
 }
 
 .parentLink {
   font-family: var(--nfly-font-mono);
   font-size: 0.72rem;
   letter-spacing: 0.06em;
-  color: var(--nfly-text-muted);
+  color: rgba(255, 255, 255, 0.5);
   margin-left: auto;
+  transition: color 0.3s ease;
 }
 
 .parentLink a {
-  color: var(--nfly-navy);
+  color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
-  transition: color 0.2s ease;
+  transition: color 0.3s ease;
 }
 
 .parentLink a:hover {
   color: var(--nfly-cyan);
+}
+
+.headerScrolled .parentLink {
+  color: var(--nfly-text-muted);
+}
+
+.headerScrolled .parentLink a {
+  color: var(--nfly-navy);
 }
 
 /* ---- Mobile burger ---- */
@@ -98,9 +131,13 @@
   display: block;
   width: 20px;
   height: 2px;
-  background: var(--nfly-navy);
+  background: #fff;
   border-radius: 2px;
-  transition: transform 0.25s ease, opacity 0.2s ease;
+  transition: transform 0.25s ease, opacity 0.2s ease, background 0.3s ease;
+}
+
+.headerScrolled .burgerLine {
+  background: var(--nfly-navy);
 }
 
 .burgerLine.burgerOpen:first-child {

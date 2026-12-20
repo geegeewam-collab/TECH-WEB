@@ -77,7 +77,7 @@
 /* Hero button overrides for dark background */
 .hero .btn {
   background: #fff;
-  color: var(--nfly-navy);
+  color: var(--nfly-navy) !important;
 }
 
 .hero .btn:hover {
@@ -116,10 +116,10 @@
   font-weight: 600;
   font-size: 0.9rem;
   padding: 0.85rem 1.6rem;
-  border-radius: 8px;
+  border-radius: 100px;
   text-decoration: none;
-  background: var(--nfly-navy);
-  color: #fff;
+  background: linear-gradient(135deg, var(--nfly-blue) 0%, var(--nfly-cyan) 100%);
+  color: #fff !important;
   transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     gap 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     box-shadow 0.2s ease;
@@ -372,7 +372,7 @@
 .spotlight .btn {
   align-self: flex-start;
   background: #fff;
-  color: var(--nfly-navy);
+  color: var(--nfly-navy) !important;
 }
 
 .spotlight .btn:hover {
