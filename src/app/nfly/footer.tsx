@@ -2,14 +2,29 @@ import Link from "next/link";
 import styles from "./footer.module.css";
 
 const LINKS = [
+  { href: "/", label: "Home" },
   { href: "/solutions", label: "Solutions" },
   { href: "/smart-sales", label: "Smart Sales" },
-  { href: "/contact", label: "Contact" },
 ];
 
 export default function NflyFooter() {
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} id="contact">
+      <div className={styles.contact}>
+        <div className={styles.contactText}>
+          <h2 className={styles.contactTitle}>Let&apos;s talk.</h2>
+          <a
+            href="mailto:griffins@geegee.co.ke?subject=NFLY%20enquiry"
+            className={styles.contactEmail}
+          >
+            griffins@geegee.co.ke
+          </a>
+        </div>
+        <Link href="/contact" className={styles.contactBtn}>
+          Contact us
+        </Link>
+      </div>
+
       <div className={styles.inner}>
         <div className={styles.left}>
           <Link href="/" className={styles.wordmark}>

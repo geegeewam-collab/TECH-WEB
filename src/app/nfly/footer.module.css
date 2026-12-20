@@ -5,6 +5,51 @@
   border-top: 1px solid var(--nfly-hairline);
 }
 
+.contact {
+  max-width: var(--nfly-max);
+  margin: 0 auto 2.5rem;
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--nfly-hairline);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.contactTitle {
+  font-family: var(--nfly-font-display);
+  font-size: clamp(1.8rem, 1.2rem + 2vw, 2.8rem);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--nfly-navy);
+  margin: 0 0 0.5rem;
+}
+
+.contactEmail {
+  font-size: 1.05rem;
+  color: var(--nfly-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.contactEmail:hover {
+  color: var(--nfly-navy);
+}
+
+.contactBtn {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.9rem 1.8rem;
+  border-radius: 100px;
+  background: linear-gradient(135deg, var(--nfly-blue) 0%, var(--nfly-cyan) 100%);
+  color: #fff !important;
+  font-weight: 600;
+  font-size: 0.95rem;
+  text-decoration: none;
+}
+
 .inner {
   max-width: var(--nfly-max);
   margin: 0 auto;
