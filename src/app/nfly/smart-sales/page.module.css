@@ -1,0 +1,330 @@
+/* NFLY — Smart Sales page */
+
+/* ---- Hero ---- */
+.hero {
+  padding: 10rem var(--nfly-gutter) 5rem;
+  background: var(--nfly-bg);
+}
+
+.heroContent {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .heroContent {
+    grid-template-columns: 1fr;
+  }
+}
+
+.heroText {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.badge {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  color: var(--nfly-blue);
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--nfly-blue);
+  border-radius: 999px;
+  align-self: flex-start;
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 2rem + 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--nfly-navy);
+  margin: 0 0 1.2rem;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
+  color: var(--nfly-text-muted);
+  max-width: 45ch;
+  margin: 0 0 2rem;
+  line-height: 1.65;
+}
+
+.heroActions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+}
+
+.heroVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cardSvg {
+  width: 100%;
+  max-width: 340px;
+  filter: drop-shadow(0 20px 40px rgba(8, 120, 213, 0.15));
+}
+
+@media (max-width: 760px) {
+  .heroVisual {
+    order: -1;
+  }
+
+  .cardSvg {
+    max-width: 260px;
+  }
+}
+
+/* ---- Buttons ---- */
+.btnPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--nfly-font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--nfly-navy);
+  color: #fff;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease;
+}
+
+.btnPill:hover {
+  transform: translateY(-2px);
+  gap: 1rem;
+  background: var(--nfly-blue);
+}
+
+.btnOutline {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--nfly-font-body);
+  font-weight: 500;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  border: 1px solid rgba(3, 21, 37, 0.2);
+  color: var(--nfly-navy);
+  transition: border-color 0.2s ease, background 0.2s ease,
+    transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btnOutline:hover {
+  border-color: var(--nfly-blue);
+  background: rgba(8, 120, 213, 0.06);
+  transform: translateY(-2px);
+}
+
+/* ---- Sections ---- */
+.section {
+  padding: clamp(4rem, 8vw, 7rem) var(--nfly-gutter);
+  border-top: 1px solid var(--nfly-hairline);
+}
+
+.altBg {
+  background: var(--nfly-bg-alt);
+}
+
+.sectionInner {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+}
+
+.label {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nfly-blue);
+  margin-bottom: 0.9rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.8rem, 1.3rem + 2.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--nfly-navy);
+  margin: 0 0 1.2rem;
+  max-width: 20ch;
+}
+
+.sectionLead {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1rem);
+  color: var(--nfly-text-muted);
+  max-width: 50ch;
+  margin: 0 0 1rem;
+  line-height: 1.6;
+}
+
+/* ---- Steps ---- */
+.stepsGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.5rem;
+  margin-top: clamp(2rem, 4vw, 3rem);
+}
+
+@media (max-width: 760px) {
+  .stepsGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .stepsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.step {
+  position: relative;
+  padding: 1.5rem;
+  border-left: 2px solid var(--nfly-hairline);
+}
+
+.stepNum {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.72rem;
+  color: var(--nfly-blue);
+  letter-spacing: 0.08em;
+  display: block;
+  margin-bottom: 0.6rem;
+}
+
+.stepTitle {
+  font-family: var(--nfly-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--nfly-navy);
+  margin: 0 0 0.4rem;
+}
+
+.stepDesc {
+  font-size: 0.88rem;
+  color: var(--nfly-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Experience visual section ---- */
+.experienceGrid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+@media (max-width: 760px) {
+  .experienceGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.experienceVisual {
+  display: flex;
+  justify-content: center;
+}
+
+.phoneSvg {
+  width: 180px;
+  filter: drop-shadow(0 10px 30px rgba(3, 21, 37, 0.08));
+}
+
+@media (max-width: 760px) {
+  .phoneSvg {
+    width: 140px;
+  }
+
+  .experienceVisual {
+    order: -1;
+  }
+}
+
+.experienceText {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ---- Features ---- */
+.featureGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (max-width: 680px) {
+  .featureGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.featureCard {
+  background: var(--nfly-card-bg);
+  border: 1px solid var(--nfly-card-border);
+  border-radius: var(--nfly-radius);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.featureCard:hover {
+  border-color: rgba(8, 212, 229, 0.3);
+  transform: translateY(-2px);
+}
+
+.featureTitle {
+  font-family: var(--nfly-font-display);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--nfly-navy);
+  margin: 0 0 0.5rem;
+}
+
+.featureDesc {
+  font-size: 0.9rem;
+  color: var(--nfly-text-muted);
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- CTA ---- */
+.ctaSection {
+  padding: clamp(5rem, 10vw, 8rem) var(--nfly-gutter);
+  text-align: center;
+  background: var(--nfly-bg-alt);
+  border-top: 1px solid var(--nfly-hairline);
+}
+
+.ctaTitle {
+  font-size: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--nfly-navy);
+  margin: 0 0 1rem;
+}
+
+.ctaLead {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1rem);
+  color: var(--nfly-text-muted);
+  max-width: 50ch;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}

@@ -1,0 +1,272 @@
+/* NFLY — Solutions page */
+
+/* ---- Hero ---- */
+.hero {
+  padding: 10rem var(--nfly-gutter) 5rem;
+  text-align: center;
+  background: var(--nfly-bg);
+}
+
+.eyebrow {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nfly-blue);
+  margin-bottom: 1.2rem;
+}
+
+.heroTitle {
+  font-size: clamp(2.4rem, 2rem + 4vw, 4.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--nfly-navy);
+  margin: 0 0 1.5rem;
+}
+
+.heroSub {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
+  color: var(--nfly-text-muted);
+  max-width: 50ch;
+  margin: 0 auto;
+  line-height: 1.65;
+}
+
+/* ---- Sections ---- */
+.section {
+  padding: clamp(4rem, 8vw, 7rem) var(--nfly-gutter);
+  border-top: 1px solid var(--nfly-hairline);
+}
+
+.altBg {
+  background: var(--nfly-bg-alt);
+}
+
+.sectionInner {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+}
+
+.label {
+  font-family: var(--nfly-font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--nfly-blue);
+  margin-bottom: 0.9rem;
+}
+
+.sectionTitle {
+  font-size: clamp(1.8rem, 1.3rem + 2.5vw, 3rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  color: var(--nfly-navy);
+  margin: 0 0 1.2rem;
+  max-width: 20ch;
+}
+
+.sectionLead {
+  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.1rem);
+  color: var(--nfly-text-muted);
+  max-width: 55ch;
+  margin: 0 0 clamp(2rem, 4vw, 3.5rem);
+  line-height: 1.6;
+}
+
+/* ---- Capability cards ---- */
+.capGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.25rem;
+}
+
+@media (max-width: 680px) {
+  .capGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.capCard {
+  background: var(--nfly-card-bg);
+  border: 1px solid var(--nfly-card-border);
+  border-radius: var(--nfly-radius);
+  padding: clamp(1.5rem, 3vw, 2.2rem);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.3s ease;
+}
+
+.capCard:hover {
+  border-color: rgba(8, 120, 213, 0.3);
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(8, 120, 213, 0.08);
+}
+
+.capIconWrap {
+  margin-bottom: 1rem;
+  color: var(--nfly-navy);
+}
+
+.capTitle {
+  font-family: var(--nfly-font-display);
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 0 0 0.6rem;
+  color: var(--nfly-navy);
+}
+
+.capBody {
+  color: var(--nfly-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ---- Industries ---- */
+.industryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.industryCard {
+  background: var(--nfly-card-bg);
+  border: 1px solid var(--nfly-card-border);
+  border-radius: var(--nfly-radius);
+  padding: clamp(1.4rem, 3vw, 2rem);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.industryCard:hover {
+  border-color: rgba(8, 212, 229, 0.3);
+  transform: translateY(-2px);
+}
+
+.industryIcon {
+  margin-bottom: 0.8rem;
+  color: var(--nfly-navy);
+}
+
+.industryName {
+  font-family: var(--nfly-font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0 0 0.4rem;
+  color: var(--nfly-navy);
+}
+
+.industryBrief {
+  font-size: 0.88rem;
+  color: var(--nfly-text-muted);
+  margin: 0;
+  line-height: 1.55;
+}
+
+/* ---- NFLY Core ---- */
+.coreSection {
+  padding: clamp(4rem, 8vw, 7rem) var(--nfly-gutter);
+  background: var(--nfly-navy);
+  color: #fff;
+}
+
+.coreLabel {
+  composes: label;
+  color: var(--nfly-cyan);
+}
+
+.coreTitle {
+  composes: sectionTitle;
+  color: #fff;
+}
+
+.coreLead {
+  composes: sectionLead;
+  color: rgba(255, 255, 255, 0.65);
+}
+
+.coreGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--nfly-radius);
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .coreGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.coreFeature {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1.5rem 1.6rem;
+  background: var(--nfly-navy);
+}
+
+.coreFeatureLabel {
+  font-family: var(--nfly-font-display);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.coreFeatureDesc {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.55);
+  line-height: 1.5;
+}
+
+/* ---- CTA ---- */
+.ctaSection {
+  padding: clamp(5rem, 10vw, 8rem) var(--nfly-gutter);
+  text-align: center;
+  background: var(--nfly-bg-alt);
+  border-top: 1px solid var(--nfly-hairline);
+}
+
+.ctaTitle {
+  font-size: clamp(2rem, 1.5rem + 3vw, 3.5rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--nfly-navy);
+  margin: 0 0 1rem;
+}
+
+.ctaLead {
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.1rem);
+  color: var(--nfly-text-muted);
+  max-width: 50ch;
+  margin: 0 auto 2rem;
+  line-height: 1.6;
+}
+
+.btnPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--nfly-font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  padding: 0.9rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  background: var(--nfly-navy);
+  color: #fff;
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    gap 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    background 0.2s ease;
+}
+
+.btnPill:hover {
+  transform: translateY(-2px);
+  gap: 1rem;
+  background: var(--nfly-blue);
+}
