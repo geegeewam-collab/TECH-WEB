@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import NflyNav from "../nav";
 import NflyFooter from "../footer";
 import styles from "./page.module.css";
+import ContactForm from "./form";
 
 export const metadata: Metadata = {
   title: { absolute: "Contact — NFLY" },
@@ -65,65 +66,10 @@ export default function ContactPage() {
               </div>
             </div>
 
-            {/* Right — enquiry form placeholder */}
+            {/* Right — enquiry form */}
             <div className={styles.formCard}>
               <h3 className={styles.formTitle}>Describe your project</h3>
-              <form className={styles.form}>
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="name" className={styles.fieldLabel}>
-                    Name
-                  </label>
-                  <input
-                    id="name"
-                    type="text"
-                    className={styles.input}
-                    placeholder="Your name"
-                    required
-                  />
-                </div>
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="email" className={styles.fieldLabel}>
-                    Email
-                  </label>
-                  <input
-                    id="email"
-                    type="email"
-                    className={styles.input}
-                    placeholder="you@company.com"
-                    required
-                  />
-                </div>
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="company" className={styles.fieldLabel}>
-                    Company
-                  </label>
-                  <input
-                    id="company"
-                    type="text"
-                    className={styles.input}
-                    placeholder="Your company"
-                  />
-                </div>
-                <div className={styles.fieldGroup}>
-                  <label htmlFor="message" className={styles.fieldLabel}>
-                    Message
-                  </label>
-                  <textarea
-                    id="message"
-                    className={styles.textarea}
-                    rows={4}
-                    placeholder="What problem are you trying to solve? What does your business do?"
-                    required
-                  />
-                </div>
-                <button type="submit" className={styles.submitBtn}>
-                  Send message
-                </button>
-                <p className={styles.formNote}>
-                  This form is not yet connected. For now, please email us
-                  directly or message on WhatsApp.
-                </p>
-              </form>
+              <ContactForm />
             </div>
           </div>
         </div>

@@ -157,17 +157,23 @@
   font-family: var(--nfly-font-body);
   font-size: 0.95rem;
   padding: 0.7rem 0.9rem;
-  border: 1px solid rgba(3, 21, 37, 0.2);
+  border: 1.5px solid rgba(8, 120, 213, 0.4);
   border-radius: 10px;
   background: var(--nfly-bg);
   color: var(--nfly-navy);
   outline: none;
-  transition: border-color 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.input:hover,
+.textarea:hover {
+  border-color: rgba(8, 120, 213, 0.7);
 }
 
 .input:focus,
 .textarea:focus {
   border-color: var(--nfly-blue);
+  box-shadow: 0 0 0 4px rgba(8, 120, 213, 0.16);
 }
 
 .input::placeholder,
@@ -188,7 +194,7 @@
   padding: 0.9rem 1.8rem;
   border-radius: 999px;
   border: none;
-  background: var(--nfly-navy);
+  background: linear-gradient(135deg, var(--nfly-blue) 0%, var(--nfly-cyan) 100%);
   color: #fff;
   cursor: pointer;
   align-self: flex-start;
@@ -198,14 +204,14 @@
 
 .submitBtn:hover {
   transform: translateY(-2px);
-  background: var(--nfly-blue);
+  box-shadow: 0 6px 18px rgba(8, 120, 213, 0.3);
 }
 
 .formNote {
   font-size: 0.78rem;
   color: var(--nfly-text-muted);
   margin: 0;
-  font-style: italic;
+  line-height: 1.5;
 }
 
 /* ---- About strip ---- */
