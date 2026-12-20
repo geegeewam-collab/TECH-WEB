@@ -158,14 +158,14 @@ export default function NflyHomePage() {
       {/* ---- Quick capabilities ---- */}
       <section className={styles.section}>
         <div className={styles.sectionInner}>
-          <p className={styles.label}>What we build</p>
+          <p className={styles.label}>What we do</p>
           <h2 className={styles.sectionTitle}>
-            NFC technologies &amp; solutions.
+            From chip to dashboard.
           </h2>
           <p className={styles.sectionLead}>
-            Connected hardware, digital experiences and a unified
-            platform that ties everything together — deployed across
-            every industry that benefits from proximity technology.
+            We design the hardware, build the software and run the
+            infrastructure — so a single tap does exactly what your
+            business needs it to.
           </p>
           <Link href="/solutions" className={styles.linkArrow}>
             See all solutions <IconArrowRight size={14} />
