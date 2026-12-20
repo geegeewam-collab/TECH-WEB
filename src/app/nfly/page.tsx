@@ -24,7 +24,7 @@ export default function NflyHomePage() {
       {/* ---- Hero ---- */}
       <section className={styles.hero}>
         <Image
-          src="/nfly/hero.jpg"
+          src="/nfly/hero.png"
           alt=""
           fill
           priority

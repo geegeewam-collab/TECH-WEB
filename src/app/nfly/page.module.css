@@ -16,14 +16,14 @@
   display: flex;
   align-items: flex-end;
   padding: 0 var(--nfly-gutter) clamp(4rem, 10vw, 8rem);
-  background: var(--nfly-navy);
+  background: #fff;
   overflow: hidden;
 }
 
 .heroBg {
   object-fit: cover;
   object-position: center 30%;
-  opacity: 0.35;
+  opacity: 1;
   pointer-events: none;
 }
 
@@ -32,9 +32,9 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    var(--nfly-navy) 0%,
-    rgba(3, 21, 37, 0.75) 40%,
-    rgba(3, 21, 37, 0.55) 100%
+    rgba(255, 255, 255, 0.95) 0%,
+    rgba(255, 255, 255, 0.6) 40%,
+    rgba(255, 255, 255, 0.15) 100%
   );
   pointer-events: none;
 }
@@ -52,22 +52,20 @@
 
 .heroTitle {
   font-size: clamp(2.6rem, 1.8rem + 5vw, 5rem);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1;
   letter-spacing: -0.04em;
-  color: #fff;
+  color: var(--nfly-navy);
   margin: 0 0 clamp(1.2rem, 2.5vw, 2rem);
   max-width: 20ch;
-  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
 }
 
 .heroSub {
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
-  color: rgba(255, 255, 255, 0.9);
+  color: var(--nfly-text-muted);
   line-height: 1.6;
   max-width: 48ch;
   margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
-  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.2);
 }
 
 .heroActions {
@@ -76,24 +74,24 @@
   gap: 1rem;
 }
 
-/* Hero button overrides for dark background */
+/* Hero button overrides for light background */
 .hero .btn {
-  background: #fff;
-  color: var(--nfly-navy) !important;
+  background: var(--nfly-navy);
+  color: #fff !important;
 }
 
 .hero .btn:hover {
-  box-shadow: 0 2px 8px rgba(255, 255, 255, 0.1);
+  box-shadow: 0 4px 16px rgba(3, 21, 37, 0.25);
 }
 
 .hero .btnGhost {
-  border-color: rgba(255, 255, 255, 0.3);
-  color: #fff;
+  border-color: rgba(3, 21, 37, 0.2);
+  color: var(--nfly-navy);
 }
 
 .hero .btnGhost:hover {
-  border-color: #fff;
-  background: rgba(255, 255, 255, 0.08);
+  border-color: var(--nfly-navy);
+  background: rgba(3, 21, 37, 0.04);
 }
 
 @media (max-width: 760px) {
