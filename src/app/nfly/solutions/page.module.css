@@ -99,9 +99,7 @@
 }
 
 .capCard:hover {
-  border-color: rgba(8, 120, 213, 0.3);
-  transform: translateY(-3px);
-  box-shadow: 0 8px 24px rgba(8, 120, 213, 0.08);
+  border-color: rgba(8, 120, 213, 0.2);
 }
 
 .capIconWrap {
@@ -141,8 +139,7 @@
 }
 
 .industryCard:hover {
-  border-color: rgba(8, 212, 229, 0.3);
-  transform: translateY(-2px);
+  border-color: rgba(8, 212, 229, 0.2);
 }
 
 .industryIcon {
@@ -184,16 +181,14 @@
 
 .coreLead {
   composes: sectionLead;
-  color: rgba(255, 255, 255, 0.65);
+  color: rgba(255, 255, 255, 0.8);
 }
 
 .coreGrid {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 1px;
-  background: rgba(255, 255, 255, 0.1);
-  border-radius: var(--nfly-radius);
-  overflow: hidden;
+  gap: clamp(0.75rem, 1.5vw, 1rem);
+  margin-top: clamp(2rem, 4vw, 3rem);
 }
 
 @media (max-width: 600px) {
@@ -207,7 +202,8 @@
   flex-direction: column;
   gap: 0.3rem;
   padding: 1.5rem 1.6rem;
-  background: var(--nfly-navy);
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 12px;
 }
 
 .coreFeatureLabel {
@@ -219,7 +215,7 @@
 
 .coreFeatureDesc {
   font-size: 0.88rem;
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.75);
   line-height: 1.5;
 }
 
@@ -266,7 +262,6 @@
 }
 
 .btnPill:hover {
-  transform: translateY(-2px);
   gap: 1rem;
-  box-shadow: 0 8px 24px rgba(8, 120, 213, 0.25);
+  box-shadow: 0 2px 8px rgba(8, 120, 213, 0.15);
 }
