@@ -13,8 +13,8 @@
 .hero {
   position: relative;
   /* starts below the fixed nav (~72px) so the image never runs behind it */
-  margin-top: 4.5rem;
-  min-height: calc(90dvh - 4.5rem);
+  margin-top: calc(4.5rem - 1px);
+  min-height: calc(100dvh - 4.5rem);
   display: flex;
   align-items: flex-end;
   padding: clamp(3rem, 6vw, 5rem) var(--nfly-gutter) clamp(4rem, 10vw, 8rem);
@@ -32,10 +32,13 @@
 .heroOverlay {
   position: absolute;
   inset: 0;
+  /* no bottom fade: image runs to the bottom of the screen.
+     soft wash on the left only, so the text stays readable */
   background: linear-gradient(
-    to top,
-    #fff 0%,
-    rgba(255, 255, 255, 0) 14%
+    to right,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0.3) 45%,
+    rgba(255, 255, 255, 0) 75%
   );
   pointer-events: none;
 }
@@ -97,7 +100,7 @@
 
 @media (max-width: 760px) {
   .hero {
-    min-height: calc(80dvh - 4.5rem);
+    min-height: calc(100dvh - 4.5rem);
     align-items: center;
     padding-top: 3rem;
     padding-bottom: 3rem;
