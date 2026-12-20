@@ -1,5 +1,8 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import NflyNav from "./nav";
+import NflyFooter from "./footer";
+import { IconArrowRight } from "./icons";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -9,88 +12,138 @@ export const metadata: Metadata = {
 };
 
 /* ------------------------------------------------------------------ */
-/*  Data                                                               */
+/*  Hero visual: Phone showing tap profile + floating NFLY card        */
 /* ------------------------------------------------------------------ */
 
-const CAPABILITIES = [
-  {
-    icon: "◈",
-    title: "Connected Hardware",
-    body: "Cards, tags, stickers and plaques — purpose-built hardware that initiates a digital interaction on contact.",
-  },
-  {
-    icon: "◉",
-    title: "Digital Experiences",
-    body: "Profiles, product pages and guest portals — the interfaces people see and interact with after every tap.",
-  },
-  {
-    icon: "⬡",
-    title: "Connected Systems",
-    body: "A unified platform that registers every device, routes every tap and surfaces real-time interaction data.",
-  },
-  {
-    icon: "△",
-    title: "Technology Integration",
-    body: "APIs, custom hardware and embedded NFC modules — deployed into the environments businesses already operate.",
-  },
-];
+function HeroVisual() {
+  return (
+    <svg
+      viewBox="0 0 480 520"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={styles.heroSvg}
+    >
+      <defs>
+        <linearGradient id="hCardGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#0878D5" />
+          <stop offset="1" stopColor="#08D4E5" />
+        </linearGradient>
+        <filter id="hPhoneShadow" x="-15%" y="-10%" width="130%" height="130%">
+          <feDropShadow dx="0" dy="12" stdDeviation="20" floodColor="#031525" floodOpacity="0.12" />
+        </filter>
+        <filter id="hCardShadow" x="-20%" y="-20%" width="140%" height="140%">
+          <feDropShadow dx="0" dy="8" stdDeviation="14" floodColor="#0878D5" floodOpacity="0.2" />
+        </filter>
+      </defs>
 
-const INDUSTRIES = [
-  { name: "Retail & Commerce", brief: "Product information, promotions and authenticity verification." },
-  { name: "Hospitality", brief: "Guest services, room controls and digital concierge." },
-  { name: "Professional Services", brief: "Contact exchange, lead capture and rep analytics." },
-  { name: "Asset Management", brief: "Equipment records, maintenance logs and workflow automation." },
-  { name: "Access & Identity", brief: "Connected credentials, secure entry and visitor management." },
-];
+      {/* Concentric rings behind phone */}
+      <circle cx="240" cy="250" r="160" stroke="#031525" strokeWidth="0.5" opacity="0.06" fill="none" />
+      <circle cx="240" cy="250" r="220" stroke="#031525" strokeWidth="0.5" opacity="0.04" fill="none" />
+
+      {/* Phone */}
+      <g filter="url(#hPhoneShadow)">
+        {/* Phone body */}
+        <rect x="155" y="60" width="170" height="350" rx="28" fill="#fff" stroke="#031525" strokeWidth="1.5" />
+        {/* Status bar notch */}
+        <rect x="210" y="72" width="60" height="6" rx="3" fill="#031525" opacity="0.12" />
+        {/* Screen area */}
+        <rect x="167" y="100" width="146" height="280" rx="4" fill="#f4f8fb" />
+
+        {/* Profile content on screen */}
+        {/* Avatar */}
+        <circle cx="240" cy="160" r="30" fill="#031525" opacity="0.06" />
+        <circle cx="240" cy="160" r="30" stroke="#08D4E5" strokeWidth="1.5" fill="none" />
+        {/* NFLY icon inside avatar */}
+        <text x="240" y="167" fontFamily="var(--nfly-font-display)" fontSize="14" fontWeight="700" fill="#031525" textAnchor="middle" opacity="0.5">N</text>
+        {/* Name */}
+        <rect x="200" y="200" width="80" height="6" rx="3" fill="#031525" opacity="0.6" />
+        {/* Title */}
+        <rect x="210" y="214" width="60" height="4" rx="2" fill="#64748B" opacity="0.35" />
+        {/* Call + Save buttons */}
+        <rect x="182" y="240" width="52" height="28" rx="8" fill="#08D4E5" opacity="0.12" stroke="#08D4E5" strokeWidth="0.8" />
+        <text x="208" y="258" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#031525" textAnchor="middle" fontWeight="600">Call</text>
+        <rect x="246" y="240" width="52" height="28" rx="8" fill="#0878D5" opacity="0.12" stroke="#0878D5" strokeWidth="0.8" />
+        <text x="272" y="258" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#031525" textAnchor="middle" fontWeight="600">Save</text>
+        {/* WhatsApp button */}
+        <rect x="182" y="278" width="116" height="28" rx="8" fill="#25D366" opacity="0.1" stroke="#25D366" strokeWidth="0.8" />
+        <text x="240" y="296" fontFamily="var(--nfly-font-body)" fontSize="9" fill="#1a8d47" textAnchor="middle" fontWeight="600">WhatsApp</text>
+        {/* Callback */}
+        <rect x="182" y="316" width="116" height="28" rx="8" fill="#fff" stroke="#031525" strokeWidth="0.5" opacity="0.4" />
+        <text x="240" y="334" fontFamily="var(--nfly-font-body)" fontSize="8" fill="#64748B" textAnchor="middle">Request a callback</text>
+        {/* Home indicator */}
+        <rect x="215" y="394" width="50" height="4" rx="2" fill="#031525" opacity="0.1" />
+      </g>
+
+      {/* Floating NFLY card — bottom right, tilted */}
+      <g transform="translate(340,400) rotate(-12)" filter="url(#hCardShadow)">
+        <rect x="-100" y="-62" width="200" height="124" rx="14" fill="url(#hCardGrad)" />
+        {/* NFLY wordmark */}
+        <text x="-72" y="-22" fontFamily="var(--nfly-font-display)" fontSize="20" fontWeight="700" fill="#fff">
+          NFLY<tspan fill="rgba(255,255,255,0.5)">.</tspan>
+        </text>
+        {/* Contact lines */}
+        <rect x="-72" y="-2" width="90" height="3.5" rx="1.75" fill="#fff" opacity="0.6" />
+        <rect x="-72" y="8" width="60" height="3" rx="1.5" fill="#fff" opacity="0.3" />
+        {/* Smart Sales badge */}
+        <rect x="-72" y="24" width="68" height="18" rx="9" fill="rgba(255,255,255,0.18)" />
+        <text x="-38" y="36" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#fff" textAnchor="middle" letterSpacing="0.1em">SMART SALES</text>
+        {/* NFC waves */}
+        <circle cx="70" cy="30" r="8" stroke="#fff" strokeWidth="1" opacity="0.4" fill="none" />
+        <circle cx="70" cy="30" r="15" stroke="#fff" strokeWidth="0.7" opacity="0.2" fill="none" />
+        <circle cx="70" cy="30" r="22" stroke="#fff" strokeWidth="0.5" opacity="0.1" fill="none" />
+      </g>
+
+      {/* Small floating white card — top left, tilted */}
+      <g transform="translate(100,120) rotate(10)" filter="url(#hCardShadow)">
+        <rect x="-60" y="-38" width="120" height="76" rx="10" fill="#fff" stroke="#031525" strokeWidth="0.5" opacity="0.9" />
+        <text x="-38" y="-14" fontFamily="var(--nfly-font-display)" fontSize="12" fontWeight="700" fill="#031525">
+          NFLY<tspan fill="#08D4E5">.</tspan>
+        </text>
+        <rect x="-38" y="-2" width="60" height="2.5" rx="1.25" fill="#031525" opacity="0.1" />
+        <rect x="-38" y="6" width="40" height="2.5" rx="1.25" fill="#031525" opacity="0.06" />
+        {/* NFC icon */}
+        <circle cx="38" cy="16" r="6" stroke="#08D4E5" strokeWidth="0.8" opacity="0.4" fill="none" />
+        <circle cx="38" cy="16" r="11" stroke="#08D4E5" strokeWidth="0.5" opacity="0.2" fill="none" />
+      </g>
+    </svg>
+  );
+}
 
 /* ------------------------------------------------------------------ */
 /*  Page                                                               */
 /* ------------------------------------------------------------------ */
 
-export default function NflyLandingPage() {
+export default function NflyHomePage() {
   return (
     <>
-      {/* ---- Header ---- */}
-      <header className={styles.header}>
-        <Link href="/" className={styles.wordmark}>
-          NFLY<span className={styles.dot}>.</span>
-        </Link>
-        <span className={styles.parentLink}>
-          A <a href="https://geegee.co.ke">GeeGee Co</a> company
-        </span>
-      </header>
+      <NflyNav />
 
-      {/* ---- Hero — full viewport ---- */}
+      {/* ---- Hero — Flash.co style ---- */}
       <section className={styles.hero}>
-        <div className={styles.heroGlow} aria-hidden="true" />
-        <div className={styles.heroRings} aria-hidden="true">
-          <span /><span /><span />
-        </div>
-
-        <div className={styles.heroContent}>
-          <p className={styles.eyebrow}>NFC Technologies & Solutions</p>
-          <h1 className={styles.heroTitle}>
-            Connecting<br />
-            <em>possibilities.</em>
-          </h1>
-          <p className={styles.heroSub}>
-            We design NFC-powered products and the infrastructure behind
-            them — turning physical objects into connected experiences
-            through intelligent software and one unified platform.
-          </p>
-          <div className={styles.heroActions}>
-            <a href="#what-we-build" className={styles.btnPill}>
-              What we build <span aria-hidden="true">→</span>
-            </a>
-            <Link href="/c/DEMO" className={styles.btnOutline}>
-              Try a live tap
-            </Link>
+        <div className={styles.heroInner}>
+          <div className={styles.heroText}>
+            <h1 className={styles.heroTitle}>
+              Connecting<br />
+              <em>possibilities.</em>
+            </h1>
+            <p className={styles.heroSub}>
+              We design NFC-powered products and the infrastructure
+              behind them — turning physical objects into connected
+              experiences.
+            </p>
+            <div className={styles.heroActions}>
+              <Link href="/solutions" className={styles.btnPill}>
+                Explore solutions <IconArrowRight size={16} />
+              </Link>
+              <Link href="/smart-sales" className={styles.btnOutline}>
+                Smart Sales
+              </Link>
+            </div>
           </div>
-        </div>
 
-        <div className={styles.scrollCue} aria-hidden="true">
-          <span className={styles.scrollText}>Scroll</span>
-          <span className={styles.scrollLine} />
+          <div className={styles.heroVisualWrap}>
+            <HeroVisual />
+          </div>
         </div>
       </section>
 
@@ -102,170 +155,110 @@ export default function NflyLandingPage() {
         </p>
       </section>
 
-      {/* ---- Capabilities ---- */}
-      <section id="what-we-build" className={styles.section}>
+      {/* ---- Quick capabilities ---- */}
+      <section className={styles.section}>
         <div className={styles.sectionInner}>
-          <p className={styles.label}>Technology</p>
+          <p className={styles.label}>What we build</p>
           <h2 className={styles.sectionTitle}>
-            Four layers, one platform.
+            NFC technologies &amp; solutions.
           </h2>
           <p className={styles.sectionLead}>
-            Every product shares the same underlying architecture.
-            What we ship next runs on the infrastructure we&apos;ve already built.
+            Connected hardware, digital experiences and a unified
+            platform that ties everything together — deployed across
+            every industry that benefits from proximity technology.
           </p>
-          <div className={styles.capGrid}>
-            {CAPABILITIES.map((c) => (
-              <div key={c.title} className={styles.capCard}>
-                <span className={styles.capIcon}>{c.icon}</span>
-                <h3 className={styles.capTitle}>{c.title}</h3>
-                <p className={styles.capBody}>{c.body}</p>
-              </div>
-            ))}
-          </div>
+          <Link href="/solutions" className={styles.linkArrow}>
+            See all solutions <IconArrowRight size={14} />
+          </Link>
         </div>
       </section>
 
-      {/* ---- Smart Sales showcase ---- */}
+      {/* ---- Smart Sales teaser ---- */}
       <section className={styles.showcase}>
         <div className={styles.showcaseInner}>
           <div className={styles.showcaseText}>
             <p className={styles.label}>First Product</p>
-            <h2 className={styles.showcaseTitle}>
-              Smart Sales
-            </h2>
-            <p className={styles.showcaseStatus}>
-              Launching January 2027
-            </p>
+            <h2 className={styles.showcaseTitle}>Smart Sales</h2>
+            <span className={styles.showcaseStatus}>Launching January 2027</span>
             <p className={styles.showcaseLead}>
-              A single NFC-enabled card per sales representative. Prospects
-              tap to view the rep&apos;s profile, save contact details, call
-              or WhatsApp directly — or submit their number for a callback.
+              NFC-enabled business cards for field sales teams. One tap to
+              share contacts, capture leads and measure performance — no
+              app required.
             </p>
-            <p className={styles.showcaseLead}>
-              Managers get a real-time dashboard: taps, leads and
-              conversion rates per rep, per team.
-            </p>
-            <Link href="/c/DEMO" className={styles.btnPill}>
-              Try the demo card <span aria-hidden="true">→</span>
+            <Link href="/smart-sales" className={styles.btnPill}>
+              Learn more <IconArrowRight size={16} />
             </Link>
           </div>
           <div className={styles.showcaseVisual}>
-            <div className={styles.tapDemo}>
-              <div className={styles.tapPhone}>
-                <span className={styles.tapPhoneScreen}>
-                  <span className={styles.tapLabel}>Tap.</span>
-                  <span className={styles.tapSublabel}>Save. Call. Connect.</span>
-                </span>
-              </div>
-              <div className={styles.tapCard}>
-                <span>NFLY</span>
-              </div>
-            </div>
+            <SmartSalesCards />
           </div>
         </div>
       </section>
 
-      {/* ---- Industries ---- */}
-      <section className={styles.section}>
-        <div className={styles.sectionInner}>
-          <p className={styles.label}>Solutions</p>
-          <h2 className={styles.sectionTitle}>
-            One platform. Every industry.
-          </h2>
-          <div className={styles.industryGrid}>
-            {INDUSTRIES.map((ind) => (
-              <div key={ind.name} className={styles.industryItem}>
-                <h3 className={styles.industryName}>{ind.name}</h3>
-                <p className={styles.industryBrief}>{ind.brief}</p>
-              </div>
-            ))}
-          </div>
-          <p className={styles.industryNote}>
-            Smart Sales is our first product. Additional solutions are
-            available as custom deployments on NFLY Core.
-          </p>
-        </div>
-      </section>
-
-      {/* ---- NFLY Core ---- */}
-      <section className={styles.coreSection}>
-        <div className={styles.sectionInner}>
-          <p className={styles.label}>Platform</p>
-          <h2 className={styles.sectionTitle}>
-            NFLY Core
-          </h2>
-          <p className={styles.sectionLead}>
-            A single registry for every NFC device. One routing engine that
-            determines what each tap does. One analytics layer that measures
-            every interaction across every product.
-          </p>
-          <div className={styles.coreDiagram}>
-            <div className={styles.coreBlock}>
-              <span className={styles.coreBlockLabel}>Physical</span>
-              <span>Cards</span>
-              <span>Tags</span>
-              <span>Devices</span>
-            </div>
-            <div className={styles.coreCenter}>
-              <span className={styles.coreCenterTitle}>NFLY CORE</span>
-              <span className={styles.coreCenterSub}>
-                Register · Route · Connect · Measure
-              </span>
-            </div>
-            <div className={styles.coreBlock}>
-              <span className={styles.coreBlockLabel}>Experiences</span>
-              <span>Sales & leads</span>
-              <span>Guest services</span>
-              <span>Asset tracking</span>
-              <span>Digital identity</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ---- About ---- */}
-      <section className={styles.aboutSection}>
-        <div className={styles.sectionInner}>
-          <h2 className={styles.aboutTitle}>
-            Built in Nairobi.<br />Engineered for scale.
-          </h2>
-          <p className={styles.aboutBody}>
-            NFLY is a GeeGee Co company. We build infrastructure first,
-            then ship products on top of it — each one strengthening the
-            platform beneath. NFC is our foundation. Additional proximity
-            technologies will follow as the market demands them.
-          </p>
-        </div>
-      </section>
-
-      {/* ---- Contact CTA ---- */}
+      {/* ---- CTA ---- */}
       <section className={styles.ctaSection}>
         <div className={styles.sectionInner}>
           <h2 className={styles.ctaTitle}>
             Ready to build<br />something <em>connected?</em>
           </h2>
-          <a
-            href="mailto:griffins@geegee.co.ke?subject=NFLY%20enquiry"
-            className={styles.btnPill}
-          >
-            Get in touch <span aria-hidden="true">→</span>
-          </a>
+          <Link href="/contact" className={styles.btnPill}>
+            Get in touch <IconArrowRight size={16} />
+          </Link>
         </div>
       </section>
 
-      {/* ---- Footer ---- */}
-      <footer className={styles.footer}>
-        <div className={styles.footerInner}>
-          <span className={styles.footerBrand}>
-            NFLY<span className={styles.dot}>.</span> Connecting possibilities.
-          </span>
-          <span className={styles.footerLinks}>
-            <a href="https://geegee.co.ke">A GeeGee Co company</a>
-            <span className={styles.footerSep}>·</span>
-            <span>© {new Date().getFullYear()}</span>
-          </span>
-        </div>
-      </footer>
+      <NflyFooter />
     </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/*  Smart Sales cards SVG for showcase section                         */
+/* ------------------------------------------------------------------ */
+
+function SmartSalesCards() {
+  return (
+    <svg
+      viewBox="0 0 360 260"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={styles.showcaseSvg}
+    >
+      <defs>
+        <linearGradient id="ssGrad" x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#0878D5" />
+          <stop offset="1" stopColor="#08D4E5" />
+        </linearGradient>
+        <filter id="ssShad" x="-15%" y="-15%" width="130%" height="140%">
+          <feDropShadow dx="0" dy="6" stdDeviation="10" floodColor="#031525" floodOpacity="0.12" />
+        </filter>
+      </defs>
+
+      {/* Back card — white, tilted right */}
+      <g transform="translate(185,130) rotate(7)" filter="url(#ssShad)">
+        <rect x="-130" y="-80" width="260" height="160" rx="14" fill="#fff" />
+        <text x="-100" y="-38" fontFamily="var(--nfly-font-display)" fontSize="18" fontWeight="700" fill="#031525">NFLY<tspan fill="#08D4E5">.</tspan></text>
+        <text x="-100" y="-18" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#64748B" letterSpacing="0.1em">SMART SALES</text>
+        <rect x="-100" y="6" width="120" height="3.5" rx="1.75" fill="#031525" opacity="0.1" />
+        <rect x="-100" y="16" width="80" height="3" rx="1.5" fill="#031525" opacity="0.06" />
+        <circle cx="95" cy="45" r="8" stroke="#08D4E5" strokeWidth="1" opacity="0.4" fill="none" />
+        <circle cx="95" cy="45" r="15" stroke="#08D4E5" strokeWidth="0.7" opacity="0.2" fill="none" />
+        <text x="-100" y="55" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#64748B" opacity="0.5">nfly.geegee.co.ke</text>
+      </g>
+
+      {/* Front card — gradient, tilted left */}
+      <g transform="translate(170,140) rotate(-5)" filter="url(#ssShad)">
+        <rect x="-130" y="-80" width="260" height="160" rx="14" fill="url(#ssGrad)" />
+        <text x="-100" y="-38" fontFamily="var(--nfly-font-display)" fontSize="20" fontWeight="700" fill="#fff">NFLY<tspan fill="rgba(255,255,255,0.5)">.</tspan></text>
+        <rect x="-100" y="-14" width="110" height="4" rx="2" fill="#fff" opacity="0.6" />
+        <rect x="-100" y="-2" width="70" height="3.5" rx="1.75" fill="#fff" opacity="0.3" />
+        <rect x="-100" y="22" width="78" height="20" rx="10" fill="rgba(255,255,255,0.18)" />
+        <text x="-61" y="36" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#fff" textAnchor="middle" letterSpacing="0.1em">SMART SALES</text>
+        <circle cx="95" cy="40" r="8" stroke="#fff" strokeWidth="1" opacity="0.4" fill="none" />
+        <circle cx="95" cy="40" r="15" stroke="#fff" strokeWidth="0.7" opacity="0.2" fill="none" />
+        <circle cx="95" cy="40" r="22" stroke="#fff" strokeWidth="0.5" opacity="0.1" fill="none" />
+        <text x="-100" y="60" fontFamily="var(--nfly-font-mono)" fontSize="7" fill="#fff" opacity="0.4" letterSpacing="0.08em">TAP TO CONNECT</text>
+      </g>
+    </svg>
   );
 }

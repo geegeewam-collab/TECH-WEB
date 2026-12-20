@@ -1,0 +1,85 @@
+/* NFLY — Shared footer */
+
+.footer {
+  padding: 3rem var(--nfly-gutter) 2.5rem;
+  border-top: 1px solid var(--nfly-hairline);
+}
+
+.inner {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  min-width: 160px;
+}
+
+.wordmark {
+  font-family: var(--nfly-font-display);
+  font-weight: 700;
+  font-size: 1.3rem;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  color: var(--nfly-navy);
+}
+
+.dot {
+  color: var(--nfly-cyan);
+}
+
+.tagline {
+  font-size: 0.82rem;
+  color: var(--nfly-text-muted);
+  margin: 0;
+}
+
+.nav {
+  display: flex;
+  gap: 1.5rem;
+  margin-left: auto;
+}
+
+.link {
+  font-size: 0.88rem;
+  color: var(--nfly-text-muted);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--nfly-navy);
+}
+
+.right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.3rem;
+}
+
+.copy {
+  font-size: 0.78rem;
+  color: var(--nfly-text-muted);
+}
+
+@media (max-width: 760px) {
+  .inner {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .nav {
+    margin-left: 0;
+  }
+
+  .right {
+    align-items: flex-start;
+  }
+}
