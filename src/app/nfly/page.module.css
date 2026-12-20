@@ -22,7 +22,7 @@
 
 .heroBg {
   object-fit: cover;
-  object-position: center 30%;
+  object-position: center top;
   opacity: 1;
   pointer-events: none;
 }
@@ -32,9 +32,9 @@
   inset: 0;
   background: linear-gradient(
     to top,
-    rgba(255, 255, 255, 0.95) 0%,
-    rgba(255, 255, 255, 0.6) 40%,
-    rgba(255, 255, 255, 0.15) 100%
+    #fff 0%,
+    rgba(255, 255, 255, 0.35) 30%,
+    rgba(255, 255, 255, 0) 65%
   );
   pointer-events: none;
 }
@@ -62,7 +62,7 @@
 
 .heroSub {
   font-size: clamp(1rem, 0.9rem + 0.5vw, 1.15rem);
-  color: var(--nfly-text-muted);
+  color: #1e3550;
   line-height: 1.6;
   max-width: 48ch;
   margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
@@ -171,7 +171,6 @@
 .belief {
   padding: clamp(3.5rem, 7vw, 6rem) var(--nfly-gutter);
   background: var(--nfly-bg);
-  border-top: 1px solid var(--nfly-hairline);
   border-bottom: 1px solid var(--nfly-hairline);
 }
 
