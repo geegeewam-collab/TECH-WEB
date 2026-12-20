@@ -20,6 +20,9 @@ export default function NflyFooter() {
           >
             griffins@geegee.co.ke
           </a>
+          <a href="tel:+254187133944" className={styles.link}>
+            0187 133 944
+          </a>
           <span className={styles.muted}>Nairobi, Kenya</span>
         </div>
       </div>
