@@ -10,18 +10,18 @@ export const metadata: Metadata = {
     // `absolute` stops the root layout's "%s — Geegee Co" template from
     // being applied on top of this — NFLY is its own brand, not a page
     // of the main site.
-    absolute: "NFLY — NFC technologies and solutions",
+    absolute: "NFLY — Connecting possibilities",
     template: "%s — NFLY",
   },
   description:
-    "NFLY builds connected-technology products on NFC — starting with Smart Sales, the NFC business card for field sales teams. A GeeGee Co product.",
+    "NFLY engineers connections between physical objects, people, businesses and digital services using NFC technology, connected hardware and intelligent software. A GeeGee Co company.",
   openGraph: {
     type: "website",
     locale: "en_KE",
     siteName: "NFLY",
-    title: "NFLY — NFC technologies and solutions",
+    title: "NFLY — Connecting possibilities",
     description:
-      "Tap to connect. NFLY Smart Sales replaces paper business cards with one durable NFC card per salesperson — instant contact sharing and tap analytics.",
+      "A tap is just the beginning. NFC technology, connected hardware and intelligent software.",
   },
   robots: { index: true, follow: true },
 };
