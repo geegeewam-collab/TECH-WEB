@@ -19,9 +19,10 @@
   position: relative;
   min-height: 100dvh;
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  justify-content: center;
   overflow: hidden;
-  padding: 7rem var(--nfly-gutter) 3rem;
+  padding: 7rem var(--nfly-gutter) 5rem;
   background: var(--nfly-bg);
 }
 
@@ -54,12 +55,94 @@
   color: var(--nfly-blue);
 }
 
-.heroSub {
-  font-size: clamp(1rem, 0.9rem + 0.4vw, 1.15rem);
+/* Tagline under the main title */
+.heroTagline {
+  font-size: clamp(1.15rem, 1rem + 0.6vw, 1.5rem);
+  font-weight: 400;
   color: var(--nfly-text-muted);
-  max-width: 42ch;
-  margin: 0 0 clamp(1.6rem, 3vw, 2.2rem);
+  max-width: 36ch;
+  margin: 0 0 clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.5;
+  letter-spacing: -0.01em;
+}
+
+/* Accent bar + tagline phrase */
+.heroAccent {
+  display: flex;
+  align-items: stretch;
+  gap: 1rem;
+  margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
+}
+
+.heroAccentBar {
+  width: 3px;
+  flex-shrink: 0;
+  border-radius: 2px;
+  background: linear-gradient(180deg, var(--nfly-blue), var(--nfly-cyan));
+}
+
+.heroAccentText {
+  font-family: var(--nfly-font-mono);
+  font-size: clamp(0.72rem, 0.68rem + 0.2vw, 0.82rem);
+  letter-spacing: 0.04em;
+  color: var(--nfly-slate, #64748B);
   line-height: 1.65;
+  margin: 0;
+}
+
+/* ---- Capability strip at bottom of hero ---- */
+.capStrip {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  border-top: 1px solid var(--nfly-hairline);
+  background: var(--nfly-bg);
+}
+
+.capStripInner {
+  max-width: var(--nfly-max);
+  margin: 0 auto;
+  padding: 1.2rem var(--nfly-gutter);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(1.2rem, 3vw, 2.5rem);
+}
+
+.capItem {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.capIcon {
+  color: var(--nfly-blue);
+  display: flex;
+  align-items: center;
+}
+
+.capLabel {
+  font-family: var(--nfly-font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--nfly-navy);
+  line-height: 1;
+}
+
+.capSublabel {
+  font-family: var(--nfly-font-body);
+  font-size: 0.75rem;
+  color: var(--nfly-text-muted);
+  line-height: 1;
+  margin-left: -0.3rem;
+}
+
+.capDivider {
+  width: 1px;
+  height: 1.6rem;
+  background: var(--nfly-hairline);
+  flex-shrink: 0;
 }
 
 .heroActions {
@@ -89,6 +172,10 @@
     text-align: center;
   }
 
+  .hero {
+    padding-bottom: 5rem;
+  }
+
   .heroText {
     order: 1;
   }
@@ -97,9 +184,13 @@
     order: 0;
   }
 
-  .heroSub {
+  .heroTagline {
     margin-left: auto;
     margin-right: auto;
+  }
+
+  .heroAccent {
+    justify-content: center;
   }
 
   .heroActions {
@@ -108,6 +199,15 @@
 
   .heroSvg {
     max-width: 300px;
+  }
+
+  .capStripInner {
+    flex-wrap: wrap;
+    gap: 1rem 1.5rem;
+  }
+
+  .capDivider {
+    display: none;
   }
 }
 
