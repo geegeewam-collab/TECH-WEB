@@ -3,262 +3,269 @@ import type { Metadata } from "next";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
-  // Page-level `absolute` stops the root layout's "%s — Geegee Co" template
-  // from being appended to NFLY's own title.
   title: { absolute: "NFLY — Connecting possibilities" },
   description:
-    "NFLY engineers connections between physical objects, people, businesses and digital services using NFC technology, connected hardware and intelligent software. A GeeGee Co company.",
+    "NFLY builds connected-technology products on NFC. From smart business cards to connected spaces — we engineer what happens after the tap. A GeeGee Co company.",
 };
 
-const NAV = [
-  { href: "#technology", label: "Technology" },
-  { href: "#solutions", label: "Solutions" },
-  { href: "#products", label: "Products" },
-  { href: "#platform", label: "Platform" },
-  { href: "#about", label: "About" },
-  { href: "#contact", label: "Contact" },
-];
+/* ------------------------------------------------------------------ */
+/*  Data                                                               */
+/* ------------------------------------------------------------------ */
 
 const CAPABILITIES = [
   {
-    n: "01",
+    icon: "◈",
     title: "Connected Hardware",
-    lead: "Physical technology that starts a digital interaction.",
-    items: ["NFC cards and business cards", "NFC tags and stickers", "Smart stands and plaques", "Custom connected devices"],
+    body: "Cards, tags, stickers, plaques — physical objects that start a digital interaction the moment they're touched.",
   },
   {
-    n: "02",
+    icon: "◉",
     title: "Digital Experiences",
-    lead: "What happens when someone interacts with a connected object.",
-    items: ["Digital identities", "Product information", "Customer experiences", "Profiles and portals"],
+    body: "Profiles, product pages, guest portals — what people actually see and do after the tap.",
   },
   {
-    n: "03",
+    icon: "⬡",
     title: "Connected Systems",
-    lead: "Software that manages devices, interactions and workflows.",
-    items: ["NFLY Core", "Device management", "Analytics and reporting", "Business automation"],
+    body: "One core platform that registers every device, routes every tap, and reports every interaction.",
   },
   {
-    n: "04",
+    icon: "△",
     title: "Technology Integration",
-    lead: "Bringing NFC into the environments businesses already run.",
-    items: ["Custom integrations", "Hardware prototyping", "API development", "Connected infrastructure"],
+    body: "APIs, custom hardware, embedded NFC — we bring connected tech into the environments businesses already run.",
   },
 ];
 
-const SOLUTIONS = [
-  {
-    title: "Retail & Commerce",
-    body: "A customer taps a product and sees product information, promotions, authenticity details or a way to buy.",
-  },
-  {
-    title: "Hospitality & Tourism",
-    body: "A guest taps a room plaque for room information, services, activities and a digital concierge.",
-  },
-  {
-    title: "Business & Professional Services",
-    body: "A prospect taps a representative's card to see their profile, save their contact and send an enquiry.",
-  },
-  {
-    title: "Industry & Asset Management",
-    body: "A technician taps an asset tag for equipment records, maintenance history and the next workflow step.",
-  },
-  {
-    title: "Access & Identification",
-    body: "Connected credentials for identification and access, using secure NFC hardware and trusted readers.",
-  },
+const INDUSTRIES = [
+  { name: "Retail & Commerce", brief: "Tap for product info, promotions, authenticity." },
+  { name: "Hospitality", brief: "Room info, services, digital concierge." },
+  { name: "Professional Services", brief: "Instant profiles, contact exchange, lead capture." },
+  { name: "Asset Management", brief: "Equipment records, maintenance, workflow." },
+  { name: "Access & Identity", brief: "Connected credentials and secure readers." },
 ];
+
+/* ------------------------------------------------------------------ */
+/*  Page                                                               */
+/* ------------------------------------------------------------------ */
 
 export default function NflyLandingPage() {
   return (
     <>
+      {/* ---- Header ---- */}
       <header className={styles.header}>
         <Link href="/" className={styles.wordmark}>
-          NFLY<span>.</span>
+          NFLY<span className={styles.dot}>.</span>
         </Link>
-        <nav className={styles.nav} aria-label="NFLY">
-          {NAV.map((n) => (
-            <a key={n.href} href={n.href} className={styles.navLink}>
-              {n.label}
-            </a>
-          ))}
-        </nav>
+        <span className={styles.parentLink}>
+          A <a href="https://geegee.co.ke">GeeGee Co</a> company
+        </span>
       </header>
 
-      {/* Vision */}
+      {/* ---- Hero — full viewport ---- */}
       <section className={styles.hero}>
-        <div className={styles.tapRings} aria-hidden="true">
-          <span />
-          <span />
-          <span />
+        <div className={styles.heroGlow} aria-hidden="true" />
+        <div className={styles.heroRings} aria-hidden="true">
+          <span /><span /><span />
         </div>
-        <p className={styles.kicker}>NFC technology · Connected systems · Digital experiences</p>
-        <h1 className={styles.heroTitle}>Connecting possibilities.</h1>
-        <p className={styles.heroLine}>A tap is just the beginning.</p>
-        <p className={styles.heroSub}>
-          We engineer connections between physical objects, people, businesses
-          and digital services. Through NFC technology, connected hardware and
-          intelligent software, we turn everyday interactions into meaningful
-          experiences.
-        </p>
-        <div className={styles.heroActions}>
-          <a href="#solutions" className={styles.btnPrimary}>
-            See what a tap can do
-          </a>
-          <Link href="/c/DEMO" className={styles.btnGhost}>
-            Try a live tap →
-          </Link>
+
+        <div className={styles.heroContent}>
+          <p className={styles.eyebrow}>NFC Technologies & Solutions</p>
+          <h1 className={styles.heroTitle}>
+            Connecting<br />
+            <em>possibilities.</em>
+          </h1>
+          <p className={styles.heroSub}>
+            A tap is just the beginning. We engineer what happens after it —
+            turning physical objects into connected experiences through NFC
+            technology, intelligent software and one unified platform.
+          </p>
+          <div className={styles.heroActions}>
+            <a href="#what-we-build" className={styles.btnPill}>
+              What we build <span aria-hidden="true">→</span>
+            </a>
+            <Link href="/c/DEMO" className={styles.btnOutline}>
+              Try a live tap
+            </Link>
+          </div>
+        </div>
+
+        <div className={styles.scrollCue} aria-hidden="true">
+          <span className={styles.scrollText}>Scroll</span>
+          <span className={styles.scrollLine} />
         </div>
       </section>
 
-      {/* Technology */}
-      <section id="technology" className={styles.section}>
-        <p className={styles.sectionLabel}>Technology</p>
-        <h2 className={styles.sectionTitle}>
-          We don&apos;t sell cards. We engineer what happens after the tap.
-        </h2>
-        <p className={styles.sectionLead}>
-          NFC lets a phone and a physical object recognise each other in a
-          touch — no app, no pairing. NFLY is built around four capabilities
-          that turn that moment into something useful.
-        </p>
-        <div className={styles.grid4}>
-          {CAPABILITIES.map((c) => (
-            <div key={c.n} className={styles.card}>
-              <span className={styles.stepNum}>{c.n}</span>
-              <h3 className={styles.cardTitle}>{c.title}</h3>
-              <p className={styles.cardBody}>{c.lead}</p>
-              <ul className={styles.list}>
-                {c.items.map((i) => (
-                  <li key={i}>{i}</li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Solutions */}
-      <section id="solutions" className={styles.section}>
-        <p className={styles.sectionLabel}>Solutions</p>
-        <h2 className={styles.sectionTitle}>
-          One technology. Completely different businesses.
-        </h2>
-        <div className={styles.grid3}>
-          {SOLUTIONS.map((s) => (
-            <div key={s.title} className={styles.card}>
-              <h3 className={styles.cardTitle}>{s.title}</h3>
-              <p className={styles.cardBody}>{s.body}</p>
-            </div>
-          ))}
-        </div>
-        <p className={styles.footnote}>
-          These are the situations NFLY is built for. Which of them are
-          available today, in prototype, or custom-built is listed honestly
-          under Products.
+      {/* ---- Manifesto strip ---- */}
+      <section className={styles.manifesto}>
+        <p className={styles.manifestoText}>
+          We don&apos;t sell cards.<br />
+          We engineer what happens <em>after the tap.</em>
         </p>
       </section>
 
-      {/* Products */}
-      <section id="products" className={styles.section}>
-        <p className={styles.sectionLabel}>Products</p>
-        <h2 className={styles.sectionTitle}>What NFLY is actually building.</h2>
-        <div className={styles.productRow}>
-          <div className={styles.productMain}>
-            <span className={`${styles.status} ${styles.statusBuilding}`}>
-              In development · pilot from January 2027
-            </span>
-            <h3 className={styles.productName}>NFLY Smart Sales</h3>
-            <p className={styles.cardBody}>
-              One durable NFC card per salesperson. A prospect taps to save the
-              contact, call, message on WhatsApp or leave their number — and
-              sales managers see taps and leads per rep. Built for field teams
-              that print and lose paper cards by the hundred.
+      {/* ---- Capabilities ---- */}
+      <section id="what-we-build" className={styles.section}>
+        <div className={styles.sectionInner}>
+          <p className={styles.label}>Technology</p>
+          <h2 className={styles.sectionTitle}>
+            Four layers, one platform.
+          </h2>
+          <p className={styles.sectionLead}>
+            Every NFLY product is built from the same set of capabilities.
+            That means anything we build tomorrow runs on what we built today.
+          </p>
+          <div className={styles.capGrid}>
+            {CAPABILITIES.map((c) => (
+              <div key={c.title} className={styles.capCard}>
+                <span className={styles.capIcon}>{c.icon}</span>
+                <h3 className={styles.capTitle}>{c.title}</h3>
+                <p className={styles.capBody}>{c.body}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---- Smart Sales showcase ---- */}
+      <section className={styles.showcase}>
+        <div className={styles.showcaseInner}>
+          <div className={styles.showcaseText}>
+            <p className={styles.label}>First Product</p>
+            <h2 className={styles.showcaseTitle}>
+              Smart Sales
+            </h2>
+            <p className={styles.showcaseStatus}>
+              In development · Pilot from January 2027
             </p>
-            <div className={styles.heroActions}>
-              <Link href="/c/DEMO" className={styles.btnGhost}>
-                Try the live demo card →
-              </Link>
-            </div>
+            <p className={styles.showcaseLead}>
+              One durable NFC card per salesperson. A prospect taps it to
+              see the rep&apos;s profile, save the contact, call, WhatsApp —
+              or leave their own number to be called back.
+            </p>
+            <p className={styles.showcaseLead}>
+              Sales managers see taps, leads and conversions per rep.
+              No more printing hundreds of paper cards that run out
+              mid-month.
+            </p>
+            <Link href="/c/DEMO" className={styles.btnPill}>
+              Try the demo card <span aria-hidden="true">→</span>
+            </Link>
           </div>
-          <div className={styles.productList}>
-            <div className={styles.productItem}>
-              <span className={`${styles.status} ${styles.statusCustom}`}>Custom build</span>
-              <strong>Connected experiences</strong>
-              <span className={styles.cardBody}>
-                Hospitality, retail and asset solutions designed with a partner
-                on NFLY Core.
-              </span>
-            </div>
-            <div className={styles.productItem}>
-              <span className={`${styles.status} ${styles.statusExplore}`}>Exploring</span>
-              <strong>Access &amp; payments</strong>
-              <span className={styles.cardBody}>
-                Needs secure NFC hardware and trusted readers. Not offered yet.
-              </span>
+          <div className={styles.showcaseVisual}>
+            <div className={styles.tapDemo}>
+              <div className={styles.tapPhone}>
+                <span className={styles.tapPhoneScreen}>
+                  <span className={styles.tapLabel}>Tap.</span>
+                  <span className={styles.tapSublabel}>Save. Call. Connect.</span>
+                </span>
+              </div>
+              <div className={styles.tapCard}>
+                <span>NFLY</span>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* Platform */}
-      <section id="platform" className={styles.section}>
-        <p className={styles.sectionLabel}>Platform</p>
-        <h2 className={styles.sectionTitle}>NFLY Core. Build the foundation once.</h2>
-        <p className={styles.sectionLead}>
-          Every NFLY card, tag and device is registered in one place. NFLY Core
-          decides what each one does, connects it to the right experience, and
-          measures every interaction.
-        </p>
-        <div className={styles.coreDiagram}>
-          <div className={styles.coreCol}>
-            <span className={styles.coreColLabel}>Physical</span>
-            <span>Card</span>
-            <span>Tag</span>
-            <span>Device</span>
+      {/* ---- Industries ---- */}
+      <section className={styles.section}>
+        <div className={styles.sectionInner}>
+          <p className={styles.label}>Solutions</p>
+          <h2 className={styles.sectionTitle}>
+            One technology. Completely different businesses.
+          </h2>
+          <div className={styles.industryGrid}>
+            {INDUSTRIES.map((ind) => (
+              <div key={ind.name} className={styles.industryItem}>
+                <h3 className={styles.industryName}>{ind.name}</h3>
+                <p className={styles.industryBrief}>{ind.brief}</p>
+              </div>
+            ))}
           </div>
-          <div className={styles.coreMid}>
-            <span className={styles.coreMidTitle}>NFLY CORE</span>
-            <span className={styles.coreMidLine}>
-              Connect · Identify · Route · Integrate · Measure
-            </span>
-          </div>
-          <div className={styles.coreCol}>
-            <span className={styles.coreColLabel}>Experiences</span>
-            <span>Sales &amp; leads</span>
-            <span>Customer experiences</span>
-            <span>Asset management</span>
-            <span>Digital identity</span>
+          <p className={styles.industryNote}>
+            Smart Sales is what we&apos;re building first. The rest are designed
+            for — available as custom builds on NFLY Core.
+          </p>
+        </div>
+      </section>
+
+      {/* ---- NFLY Core ---- */}
+      <section className={styles.coreSection}>
+        <div className={styles.sectionInner}>
+          <p className={styles.label}>Platform</p>
+          <h2 className={styles.sectionTitle}>
+            NFLY Core
+          </h2>
+          <p className={styles.sectionLead}>
+            One registry for every NFC device. One engine that decides what
+            each tap does. One dashboard that measures every interaction.
+            Build the foundation once — power everything from it.
+          </p>
+          <div className={styles.coreDiagram}>
+            <div className={styles.coreBlock}>
+              <span className={styles.coreBlockLabel}>Physical</span>
+              <span>Cards</span>
+              <span>Tags</span>
+              <span>Devices</span>
+            </div>
+            <div className={styles.coreCenter}>
+              <span className={styles.coreCenterTitle}>NFLY CORE</span>
+              <span className={styles.coreCenterSub}>
+                Register · Route · Connect · Measure
+              </span>
+            </div>
+            <div className={styles.coreBlock}>
+              <span className={styles.coreBlockLabel}>Experiences</span>
+              <span>Sales & leads</span>
+              <span>Guest services</span>
+              <span>Asset tracking</span>
+              <span>Digital identity</span>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* About */}
-      <section id="about" className={styles.section}>
-        <p className={styles.sectionLabel}>About</p>
-        <h2 className={styles.sectionTitle}>An engineering company, not a card shop.</h2>
-        <p className={styles.sectionLead}>
-          NFLY is a GeeGee Co company, built in Nairobi. We start with a real
-          problem, build the infrastructure once, and use it to power more than
-          one product. NFC is where we begin; we&apos;ll add other proximity and
-          connected-device technologies as they earn their place.
-        </p>
+      {/* ---- About ---- */}
+      <section className={styles.aboutSection}>
+        <div className={styles.sectionInner}>
+          <h2 className={styles.aboutTitle}>
+            An engineering company,<br />not a card shop.
+          </h2>
+          <p className={styles.aboutBody}>
+            NFLY is a GeeGee Co company, built in Nairobi. We start with
+            real problems, build infrastructure that solves more than one of
+            them, and ship products on top. NFC is where we begin —
+            we&apos;ll add other proximity technologies as they earn their place.
+          </p>
+        </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className={styles.ctaBand}>
-        <p className={styles.ctaLine}>Bring us a challenge worth connecting.</p>
-        <a
-          href="mailto:griffins@geegee.co.ke?subject=NFLY%20enquiry"
-          className={styles.btnPrimary}
-        >
-          Start a conversation
-        </a>
+      {/* ---- Contact CTA ---- */}
+      <section className={styles.ctaSection}>
+        <div className={styles.sectionInner}>
+          <h2 className={styles.ctaTitle}>
+            Bring us a challenge<br />worth <em>connecting.</em>
+          </h2>
+          <a
+            href="mailto:griffins@geegee.co.ke?subject=NFLY%20enquiry"
+            className={styles.btnPill}
+          >
+            Start a conversation <span aria-hidden="true">→</span>
+          </a>
+        </div>
       </section>
 
+      {/* ---- Footer ---- */}
       <footer className={styles.footer}>
-        <span>NFLY. Connecting possibilities. · A GeeGee Co company</span>
-        <a href="https://geegee.co.ke">geegee.co.ke</a>
+        <div className={styles.footerInner}>
+          <span className={styles.footerBrand}>
+            NFLY<span className={styles.dot}>.</span> Connecting possibilities.
+          </span>
+          <span className={styles.footerLinks}>
+            <a href="https://geegee.co.ke">A GeeGee Co company</a>
+            <span className={styles.footerSep}>·</span>
+            <span>© {new Date().getFullYear()}</span>
+          </span>
+        </div>
       </footer>
     </>
   );
