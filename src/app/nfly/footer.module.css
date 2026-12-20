@@ -2,6 +2,7 @@
 
 .footer {
   background: var(--nfly-navy);
+  color: #fff;
   padding: clamp(3.5rem, 7vw, 5.5rem) var(--nfly-gutter) 2rem;
 }
 
@@ -21,7 +22,7 @@
   gap: 0.5rem;
 }
 
-.wordmark {
+.footer .wordmark {
   font-family: var(--nfly-font-display);
   font-weight: 700;
   font-size: 1.6rem;
@@ -55,14 +56,14 @@
   color: var(--nfly-cyan);
 }
 
-.link {
+.footer .link {
   font-size: 1.05rem;
   color: #fff;
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.link:hover {
+.footer .link:hover {
   color: var(--nfly-cyan);
 }
 
@@ -86,13 +87,13 @@
   color: rgba(255, 255, 255, 0.55);
 }
 
-.barLink {
+.footer .barLink {
   color: rgba(255, 255, 255, 0.55);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
-.barLink:hover {
+.footer .barLink:hover {
   color: var(--nfly-cyan);
 }
 
