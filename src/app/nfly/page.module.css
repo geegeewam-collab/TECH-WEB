@@ -29,17 +29,11 @@
   pointer-events: none;
 }
 
+/* a soft wash behind the words only; the picture still runs to the edges */
 .heroOverlay {
   position: absolute;
   inset: 0;
-  /* no bottom fade: image runs to the bottom of the screen.
-     soft wash on the left only, so the text stays readable */
-  background: linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.6) 0%,
-    rgba(255, 255, 255, 0.3) 45%,
-    rgba(255, 255, 255, 0) 75%
-  );
+  background: linear-gradient(to right, rgba(255, 255, 255, 0.94) 12%, rgba(255, 255, 255, 0.8) 38%, rgba(255, 255, 255, 0) 62%);
   pointer-events: none;
 }
 
@@ -61,7 +55,7 @@
   letter-spacing: -0.04em;
   color: var(--nfly-navy);
   margin: 0 0 clamp(1.2rem, 2.5vw, 2rem);
-  max-width: 20ch;
+  max-width: 11ch;
 }
 
 .heroSub {
@@ -72,22 +66,15 @@
   margin: 0 0 clamp(1.6rem, 3vw, 2.4rem);
 }
 
-.heroActions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
 @media (max-width: 760px) {
   .hero {
     min-height: calc(100dvh - 4.5rem);
-    align-items: center;
     padding-top: 3rem;
     padding-bottom: 3rem;
   }
 
-  .heroTitle {
-    max-width: 100%;
+  .heroOverlay {
+    background: linear-gradient(12deg, rgba(255, 255, 255, 0.96) 30%, rgba(255, 255, 255, 0.86) 44%, rgba(255, 255, 255, 0) 60%);
   }
 }
 
@@ -96,7 +83,7 @@
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: clamp(3.5rem, 7vw, 6rem) var(--nfly-gutter);
+  padding: clamp(5rem, 10vw, 8rem) var(--nfly-gutter);
 }
 
 .sweep {
@@ -123,26 +110,12 @@
   gap: clamp(2.5rem, 7vw, 6rem);
 }
 
-.reasonInner h2 span,
 .usesInner h2 span {
   display: block;
 }
 
-.tapped {
-  position: relative;
-  display: grid;
-}
-
-.tapped figcaption {
-  visibility: hidden;
-}
-
-/* the card that was just tapped, lying in front of the phone */
-.tapCard {
-  position: absolute;
-  width: min(62%, 17rem);
-  left: -14%;
-  bottom: 11%;
+.reason h2 {
+  max-width: 8ch;
 }
 
 /* ---- Uses ---- */
@@ -248,16 +221,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
+  .reasonInner {
+    gap: 4.5rem;
+  }
+
   .sweep {
     width: 74%;
     top: auto;
     bottom: 0;
     height: min(160vw, 700px);
-  }
-
-  .tapCard {
-    left: 0;
-    width: min(52%, 16rem);
   }
 
   .spotlightCard {

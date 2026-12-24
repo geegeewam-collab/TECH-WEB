@@ -38,15 +38,10 @@ export default function NflyHomePage() {
         <div className={styles.heroOverlay} />
         <div className={styles.heroInner}>
           <h1 className={styles.heroTitle}>Connecting possibilities.</h1>
-          <p className={styles.heroSub}>One tap opens the right page. No app.</p>
-          <div className={styles.heroActions}>
-            <Link href="/smart-sales" className={parts.primary}>
-              See Smart Sales
-            </Link>
-            <Link href="/contact" className={parts.outline}>
-              Contact us
-            </Link>
-          </div>
+          <p className={styles.heroSub}>One tap opens the right page.</p>
+          <Link href="/smart-sales" className={parts.primary}>
+            See Smart Sales
+          </Link>
         </div>
       </section>
 
@@ -57,18 +52,8 @@ export default function NflyHomePage() {
           <path d="M600 690C500 780 470 880 500 1000H600Z" fill="#ff7a00" />
         </svg>
         <div className={styles.reasonInner}>
-          <div>
-            <h2 className={parts.title}>
-              Your customers are already reaching for their phones. <span>Give them a reason to tap.</span>
-            </h2>
-            <p className={parts.text}>We make cards and tags that open the right page with one tap.</p>
-          </div>
-          <div className={styles.tapped}>
-            <Phone right screen={customerPage} alt="An agent's page, opened by tapping a card" />
-            <div className={styles.tapCard}>
-              <Card />
-            </div>
-          </div>
+          <h2 className={parts.title}>Give them a reason to tap.</h2>
+          <Phone right screen={customerPage} alt="An agent's page, opened by tapping a card" />
         </div>
       </section>
 
