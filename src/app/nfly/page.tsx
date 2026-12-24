@@ -3,7 +3,7 @@ import Image from "next/image";
 import type { Metadata } from "next";
 import NflyNav from "./nav";
 import NflyFooter from "./footer";
-import { Card, CompanyCards, Phone, Row } from "./parts";
+import { Card, Phone, Row } from "./parts";
 import { CARD_PRICE, QUARTER_PRICE, ksh } from "@/lib/nfly/pricing";
 import customerPage from "../../../public/nfly/customer-page.jpg";
 import parts from "./parts.module.css";
@@ -89,7 +89,7 @@ export default function NflyHomePage() {
         <div className={styles.spotlightInner}>
           <div>
             <h2>Smart Sales</h2>
-            <p>A card for every agent, in your company&apos;s colour. From January 2027.</p>
+            <p>A card for every agent, in your colour with your logo. From January 2027.</p>
             <dl>
               {PRICES.map(([price, what]) => (
                 <div key={what}>
@@ -102,7 +102,9 @@ export default function NflyHomePage() {
               See packages
             </Link>
           </div>
-          <CompanyCards />
+          <div className={styles.spotlightCard}>
+            <Card />
+          </div>
         </div>
       </section>
 

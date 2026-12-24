@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import NflyNav from "../nav";
 import NflyFooter from "../footer";
-import { CompanyCards } from "../parts";
+import { Card } from "../parts";
 import ContactForm from "./form";
 import styles from "./page.module.css";
 
@@ -27,7 +27,7 @@ export default function ContactPage() {
               <p>Cards for your team, or any other idea.</p>
             </div>
             <div className={styles.cards}>
-              <CompanyCards caption="Sample cards" />
+              <Card />
             </div>
           </div>
           <ContactForm />

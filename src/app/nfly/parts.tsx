@@ -85,35 +85,3 @@ export function Row({ icon, title, text, href, note }: { icon: keyof typeof ICON
     </li>
   );
 }
-
-const COMPANIES = [
-  ["Mfano Motors", "#ff7a00", "#031525"],
-  ["Mfano Homes", "#f4f1ea", "#031525"],
-  ["Mfano Tours", "#0b6b57", "#ffffff"],
-  ["Mfano Credit", "#0878d5", "#ffffff"],
-];
-
-/** Cards as clients get them: same card, each company's own name and colour. */
-export function CompanyCards({ caption = "Your name, your colour. These companies are made up." }: { caption?: string }) {
-  return (
-    <figure className={styles.deck}>
-      <div>
-        {COMPANIES.map(([company, background, color]) => (
-          <div key={company} style={{ background, color }}>
-            <b>{company}</b>
-            <span>
-              Neema Wanjiku
-              <small>Senior Loan Officer</small>
-            </span>
-            <svg viewBox="0 0 48 48" aria-hidden="true">
-              <circle cx="24" cy="24" r="7" />
-              <circle cx="24" cy="24" r="14" />
-              <circle cx="24" cy="24" r="21" />
-            </svg>
-          </div>
-        ))}
-      </div>
-      <figcaption>{caption}</figcaption>
-    </figure>
-  );
-}

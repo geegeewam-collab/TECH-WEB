@@ -158,8 +158,9 @@
   gap: clamp(2rem, 7vw, 6rem);
 }
 
-/* ---- Smart Sales: what it costs, and what the cards look like ---- */
+/* ---- Smart Sales: the card and what it costs ---- */
 .spotlight {
+  overflow: hidden;
   padding: clamp(3.5rem, 7vw, 6rem) var(--nfly-gutter);
   background: var(--nfly-navy);
   color: #fff;
@@ -216,6 +217,11 @@
   color: #c9d8e5;
 }
 
+.spotlightCard {
+  width: min(100%, 26rem);
+  justify-self: center;
+}
+
 /* ---- Last word ---- */
 .cta {
   padding: clamp(3rem, 6vw, 4.5rem) var(--nfly-gutter) clamp(6.5rem, 13vw, 10.5rem);
@@ -252,5 +258,9 @@
   .tapCard {
     left: 0;
     width: min(52%, 16rem);
+  }
+
+  .spotlightCard {
+    width: min(88%, 24rem);
   }
 }
