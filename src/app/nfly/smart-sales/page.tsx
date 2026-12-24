@@ -1,11 +1,13 @@
 import Link from "next/link";
-import Image, { type StaticImageData } from "next/image";
+import Image from "next/image";
 import type { Metadata } from "next";
 import NflyNav from "../nav";
 import NflyFooter from "../footer";
+import { Card, Phone, Row } from "../parts";
 import Packages from "./packages";
 import callList from "../../../../public/nfly/call-list.jpg";
 import customerPage from "../../../../public/nfly/customer-page.jpg";
+import parts from "../parts.module.css";
 import styles from "./page.module.css";
 
 const description =
@@ -27,6 +29,13 @@ const STEPS = [
   ["Call", "You see who to call first."],
 ];
 
+const FEATURES = [
+  { icon: "card", title: "One card, always current", text: "Change a number or role once. The next tap shows it.", href: "/demo#team" },
+  { icon: "chart", title: "Leads that don't get lost", text: "Every number joins your list, with a reminder to call.", href: "/demo#leads" },
+  { icon: "team", title: "See how your team performs", text: "Taps, leads and sales for each agent.", href: "/demo#performance" },
+  { icon: "tap", title: "Tap or scan", text: "Most phones tap. The rest scan the code on the back.", href: "/demo#card" },
+] as const;
+
 const INCLUDED = [
   "Your colour and logo",
   "Your own questions",
@@ -41,17 +50,6 @@ const QUESTIONS = [
   ["What if an agent leaves?", "Their card stops working. You keep the leads."],
   ["What if there is no internet?", "The code on the back still saves the contact."],
 ];
-
-function Phone({ screen, alt }: { screen: StaticImageData; alt: string }) {
-  return (
-    <figure className={styles.phone}>
-      <div>
-        <Image src={screen} alt={alt} sizes="340px" />
-      </div>
-      <figcaption>Sample data</figcaption>
-    </figure>
-  );
-}
 
 export default function SmartSalesPage() {
   return (
@@ -70,7 +68,7 @@ export default function SmartSalesPage() {
             <h1>
               Smart <span>Sales</span>
             </h1>
-            <i className={styles.rule} />
+            <i className={parts.rule} />
             <p>Every agent gets a card. You get a list of who to call.</p>
             <div className={styles.actions}>
               <a href="/demo" className={styles.primary}>
@@ -81,26 +79,8 @@ export default function SmartSalesPage() {
               </a>
             </div>
           </div>
-          <div className={styles.cards} role="img" aria-label="A blue NFLY card with an agent's name and role">
-            <svg className={styles.signal} viewBox="0 0 400 400">
-              <circle cx="200" cy="200" r="95" />
-              <circle cx="200" cy="200" r="130" />
-              <circle cx="200" cy="200" r="165" />
-              <circle cx="200" cy="200" r="198" />
-            </svg>
-            <div className={styles.cardBack} />
-            <div className={styles.cardFront}>
-              <b>NFLY.</b>
-              <span>
-                Neema Wanjiku
-                <small>Senior Loan Officer</small>
-              </span>
-              <svg viewBox="0 0 48 48">
-                <circle cx="24" cy="24" r="7" />
-                <circle cx="24" cy="24" r="14" />
-                <circle cx="24" cy="24" r="21" />
-              </svg>
-            </div>
+          <div className={styles.cards}>
+            <Card signal />
           </div>
         </div>
       </section>
@@ -118,13 +98,7 @@ export default function SmartSalesPage() {
 
       <section className={styles.sees}>
         <svg className={styles.facets} viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true">
-          <defs>
-            <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
-              <stop stopColor="#12c4ee" />
-              <stop offset="1" stopColor="#0878d5" />
-            </linearGradient>
-          </defs>
-          <path d="M0 60L420 330V720L0 440Z" fill="url(#facet)" />
+          <path d="M0 60L420 330V720L0 440Z" fill="#0878d5" />
           <path d="M0 440L420 720L0 760Z" fill="#07518f" />
           <path d="M0 760L300 520L290 850Z" fill="#031525" />
           <path d="M0 890L400 965L0 1000Z" fill="#ff7a00" />
@@ -132,11 +106,10 @@ export default function SmartSalesPage() {
         <div className={styles.seesInner}>
           <Phone screen={customerPage} alt="An agent's page: photo, name, role and a save contact button" />
           <div className={styles.seesWords}>
-            <span className={styles.label}>What your customer sees</span>
+            <span className={parts.label}>What your customer sees</span>
             <h2>
-              A profile that makes your team <span>easy to reach.</span>
+              A profile that makes your team easy to reach.
             </h2>
-            <i className={styles.rule} />
             <p>One tap opens your agent&apos;s page. The customer can save, call or WhatsApp.</p>
             <div className={styles.note}>
               <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -159,17 +132,27 @@ export default function SmartSalesPage() {
         </div>
         <div className={styles.seesInner}>
           <div className={styles.seesWords}>
-            <span className={styles.label}>What you see</span>
+            <span className={parts.label}>What you see</span>
             <h2>
-              A list that tells you <span>who to call.</span>
+              A list that tells you who to call.
             </h2>
-            <i className={styles.rule} />
             <p>Best leads at the top. Call or WhatsApp in one tap.</p>
             <a href="/demo" className={styles.outline}>
               Try the demo
             </a>
           </div>
-          <Phone screen={callList} alt="The manager's list of leads, each with a call button" />
+          <Phone right screen={callList} alt="The manager's list of leads, each with a call button" />
+        </div>
+      </section>
+
+      <section className={styles.features}>
+        <div className={styles.featuresInner}>
+          <h2 className={parts.title}>Built for how sales teams actually work.</h2>
+          <ul className={parts.rows}>
+            {FEATURES.map((f) => (
+              <Row key={f.title} {...f} />
+            ))}
+          </ul>
         </div>
       </section>
 
