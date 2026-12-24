@@ -23,9 +23,9 @@ export const metadata: Metadata = {
 };
 
 const LEADS = [
-  ["Ann Wairimu", "Came back twice", "KSh 300,000"],
-  ["Moses Barasa", "Opened WhatsApp", "KSh 300,000"],
-  ["Francis Gitau", "Asked for a call", "KSh 80,000"],
+  ["Ann Wairimu", "Came back", "KSh 300,000"],
+  ["Francis Gitau", "Qualified", "KSh 80,000"],
+  ["Rose Atieno", "Saved the contact", "KSh 50,000"],
 ];
 const FEATURES = [
   { icon: "card", title: "One card, always current", text: "Change a number or role once. The next tap shows it.", href: "/demo#team" },
@@ -108,6 +108,10 @@ export default function SmartSalesPage() {
             </a>
           </div>
           <figure>
+            <p>
+              17 people are waiting. They asked for
+              <b>KSh 1,040,000</b>
+            </p>
             <ol>
               {LEADS.map(([name, why, amount]) => (
                 <li key={name}>

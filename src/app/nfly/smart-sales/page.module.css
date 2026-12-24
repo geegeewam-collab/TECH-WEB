@@ -221,6 +221,20 @@
   margin: 0;
 }
 
+.list figure p {
+  margin: 0 0 1.6rem;
+  color: #b9cbdb;
+}
+
+.list figure p b {
+  display: block;
+  margin-top: 4px;
+  color: #fff;
+  font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+}
+
 .list ol {
   list-style: none;
   margin: 0;
