@@ -5,7 +5,6 @@ import NflyNav from "../nav";
 import NflyFooter from "../footer";
 import { Card, Phone, Row } from "../parts";
 import Packages from "./packages";
-import callList from "../../../../public/nfly/call-list.jpg";
 import customerPage from "../../../../public/nfly/customer-page.jpg";
 import parts from "../parts.module.css";
 import styles from "./page.module.css";
@@ -23,12 +22,11 @@ export const metadata: Metadata = {
   },
 };
 
-const STEPS = [
-  ["Tap", "The customer taps the card."],
-  ["Number", "They leave their number."],
-  ["Call", "You see who to call first."],
+const LEADS = [
+  ["Ann Wairimu", "Came back twice", "KSh 300,000"],
+  ["Moses Barasa", "Opened WhatsApp", "KSh 300,000"],
+  ["Francis Gitau", "Asked for a call", "KSh 80,000"],
 ];
-
 const FEATURES = [
   { icon: "card", title: "One card, always current", text: "Change a number or role once. The next tap shows it.", href: "/demo#team" },
   { icon: "chart", title: "Leads that don't get lost", text: "Every number joins your list, with a reminder to call.", href: "/demo#leads" },
@@ -85,17 +83,6 @@ export default function SmartSalesPage() {
         </div>
       </section>
 
-      <section className={styles.steps}>
-        <ol className={styles.inner}>
-          {STEPS.map(([name, what]) => (
-            <li key={name}>
-              <h2>{name}</h2>
-              <p>{what}</p>
-            </li>
-          ))}
-        </ol>
-      </section>
-
       <section className={styles.sees}>
         <svg className={styles.facets} viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true">
           <path d="M0 60L420 330V720L0 440Z" fill="#0878d5" />
@@ -106,42 +93,37 @@ export default function SmartSalesPage() {
         <div className={styles.seesInner}>
           <Phone screen={customerPage} alt="An agent's page: photo, name, role and a save contact button" />
           <div className={styles.seesWords}>
-            <span className={parts.label}>What your customer sees</span>
-            <h2>
-              A profile that makes your team easy to reach.
-            </h2>
+            <h2>A profile that makes your team easy to reach.</h2>
             <p>One tap opens your agent&apos;s page. The customer can save, call or WhatsApp.</p>
-            <div className={styles.note}>
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M6 10a4 4 0 0 1 0 4M10 8a8 8 0 0 1 0 8M14 6a12 12 0 0 1 0 12M18 4a16 16 0 0 1 0 16" />
-              </svg>
-              <span>
-                No lost business cards.
-                <br />
-                No typing numbers.
-              </span>
-            </div>
           </div>
         </div>
       </section>
 
-      <section className={`${styles.sees} ${styles.manager}`}>
-        <div className={styles.shapes} aria-hidden="true">
-          <i className={styles.pale} />
-          <i className={styles.blue} />
-        </div>
-        <div className={styles.seesInner}>
-          <div className={styles.seesWords}>
-            <span className={parts.label}>What you see</span>
-            <h2>
-              A list that tells you who to call.
-            </h2>
-            <p>Best leads at the top. Call or WhatsApp in one tap.</p>
+      <section className={styles.list}>
+        <div className={styles.listInner}>
+          <div>
+            <h2>A list that tells you who to call.</h2>
             <a href="/demo" className={styles.outline}>
               Try the demo
             </a>
           </div>
-          <Phone right screen={callList} alt="The manager's list of leads, each with a call button" />
+          <figure>
+            <ol>
+              {LEADS.map(([name, why, amount]) => (
+                <li key={name}>
+                  <div>
+                    <b>{name}</b>
+                    <span>{why}</span>
+                  </div>
+                  <strong>{amount}</strong>
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M5 3h4l2 5-2.500 2a12 12 0 0 0 5.500 5.500L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />
+                  </svg>
+                </li>
+              ))}
+            </ol>
+            <figcaption>Sample data</figcaption>
+          </figure>
         </div>
       </section>
 
