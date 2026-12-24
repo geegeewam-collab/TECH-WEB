@@ -16,7 +16,7 @@ export const metadata: Metadata = {
 };
 
 const USES = [
-  { icon: "card", title: "Sales", text: "Each agent's card brings you leads to call.", href: "/smart-sales" },
+  { icon: "card", title: "Sales", text: "Each agent's card brings customers to your team.", href: "/smart-sales" },
   { icon: "bell", title: "Hospitality", text: "Menus, orders and reviews from the table.", note: "Coming later" },
   { icon: "door", title: "Access", text: "One tap at the door, in place of keycards.", note: "Coming later" },
   { icon: "pay", title: "Payments", text: "Customers tap to pay, wherever you sell.", note: "Coming later" },
