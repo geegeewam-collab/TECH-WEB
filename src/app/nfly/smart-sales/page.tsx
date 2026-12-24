@@ -10,7 +10,7 @@ import parts from "../parts.module.css";
 import styles from "./page.module.css";
 
 const description =
-  "One card for each sales agent. One list of who to call. Up to 6 months free.";
+  "One card for each sales agent. Your agents call, and you get the customers who are ready. Up to 6 months free.";
 
 export const metadata: Metadata = {
   title: { absolute: "Smart Sales — NFLY" },
@@ -23,14 +23,14 @@ export const metadata: Metadata = {
 };
 
 const LEADS = [
-  ["Ann Wairimu", "Business loan", "Came back"],
-  ["Francis Gitau", "Logbook loan", "Pressed WhatsApp"],
-  ["Rose Atieno", "Emergency loan", "Pressed Call"],
+  ["Ann Wairimu", "Business loan", "From Neema"],
+  ["Francis Gitau", "Logbook loan", "From Asha"],
+  ["Rose Atieno", "School fees loan", "From Brian"],
 ];
 const FEATURES = [
   { icon: "card", title: "One card, always current", text: "Change a number or role once. The next tap shows it.", href: "/demo#team" },
-  { icon: "chart", title: "Leads that don't get lost", text: "Every number joins your list and stays there until you call.", href: "/demo#leads" },
-  { icon: "team", title: "See how your team performs", text: "Taps and leads for each agent, and the sales you mark.", href: "/demo#performance" },
+  { icon: "chart", title: "Leads that don't get lost", text: "Each number goes to the agent who met them. You see any still waiting after 24 hours.", href: "/demo#agent" },
+  { icon: "team", title: "See how your team performs", text: "Numbers left, called and passed to you, for each agent.", href: "/demo#performance" },
   { icon: "tap", title: "Tap or scan", text: "Most phones tap. The rest scan the code on the back.", href: "/demo#card" },
 ] as const;
 
@@ -38,14 +38,15 @@ const INCLUDED = [
   "Your colour and logo",
   "Your own questions",
   "Agents confirmed by you",
-  "Best leads first",
-  "Follow-up list",
+  "Best leads first for agents",
+  "Phone notifications",
   "Results by agent",
 ];
 
 const QUESTIONS = [
   ["Do customers need an app?", "No."],
-  ["What if an agent leaves?", "Their card stops working. You keep the leads."],
+  ["Do agents need an app?", "No. They tap their own card and their page opens."],
+  ["What if an agent leaves?", "Their page closes. You keep the leads. Collect the card."],
   ["What if there is no internet?", "The code on the back still saves the contact."],
 ];
 
@@ -67,7 +68,7 @@ export default function SmartSalesPage() {
               Smart <span>Sales</span>
             </h1>
             <i className={parts.rule} />
-            <p>Every agent gets a card. You get a list of who to call.</p>
+            <p>Every agent gets a card. You get the customers who are ready.</p>
             <div className={styles.actions}>
               <a href="/demo" className={styles.primary}>
                 Try the demo
@@ -102,15 +103,15 @@ export default function SmartSalesPage() {
       <section className={styles.list}>
         <div className={styles.listInner}>
           <div>
-            <h2>A list that tells you who to call.</h2>
+            <h2>Your agents call. You get the ready ones.</h2>
             <a href="/demo" className={styles.outline}>
               Try the demo
             </a>
           </div>
           <figure>
             <p>
-              <b>17 people</b>
-              waiting for your call
+              <b>3 customers</b>
+              ready for you
             </p>
             <ol>
               {LEADS.map(([name, wants, why]) => (
