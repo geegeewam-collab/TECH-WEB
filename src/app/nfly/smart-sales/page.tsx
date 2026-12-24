@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image, { type StaticImageData } from "next/image";
 import type { Metadata } from "next";
 import NflyNav from "../nav";
 import NflyFooter from "../footer";
@@ -42,6 +42,17 @@ const QUESTIONS = [
   ["What if there is no internet?", "The code on the back still saves the contact."],
 ];
 
+function Phone({ screen, alt }: { screen: StaticImageData; alt: string }) {
+  return (
+    <figure className={styles.phone}>
+      <div>
+        <Image src={screen} alt={alt} sizes="340px" />
+      </div>
+      <figcaption>Sample data</figcaption>
+    </figure>
+  );
+}
+
 export default function SmartSalesPage() {
   return (
     <>
@@ -59,6 +70,7 @@ export default function SmartSalesPage() {
             <h1>
               Smart <span>Sales</span>
             </h1>
+            <i className={styles.rule} />
             <p>Every agent gets a card. You get a list of who to call.</p>
             <div className={styles.actions}>
               <a href="/demo" className={styles.primary}>
@@ -94,20 +106,70 @@ export default function SmartSalesPage() {
       </section>
 
       <section className={styles.steps}>
-        <div className={styles.stepsInner}>
-          <ol>
-            {STEPS.map(([name, what]) => (
-              <li key={name}>
-                <h2>{name}</h2>
-                <p>{what}</p>
-              </li>
-            ))}
-          </ol>
-          <div className={styles.phones}>
-            <Image src={customerPage} alt="An agent's page on a phone, with a save contact button" sizes="280px" />
-            <Image src={callList} alt="The manager's list of leads, each with a call button" sizes="280px" />
-            <small>Sample data</small>
+        <ol className={styles.inner}>
+          {STEPS.map(([name, what]) => (
+            <li key={name}>
+              <h2>{name}</h2>
+              <p>{what}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <section className={styles.sees}>
+        <svg className={styles.facets} viewBox="0 0 600 1000" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="facet" x1="0" y1="0" x2="1" y2="1">
+              <stop stopColor="#12c4ee" />
+              <stop offset="1" stopColor="#0878d5" />
+            </linearGradient>
+          </defs>
+          <path d="M0 60L420 330V720L0 440Z" fill="url(#facet)" />
+          <path d="M0 440L420 720L0 760Z" fill="#07518f" />
+          <path d="M0 760L300 520L290 850Z" fill="#031525" />
+          <path d="M0 890L400 965L0 1000Z" fill="#ff7a00" />
+        </svg>
+        <div className={styles.seesInner}>
+          <Phone screen={customerPage} alt="An agent's page: photo, name, role and a save contact button" />
+          <div className={styles.seesWords}>
+            <span className={styles.label}>What your customer sees</span>
+            <h2>
+              A profile that makes your team <span>easy to reach.</span>
+            </h2>
+            <i className={styles.rule} />
+            <p>One tap opens your agent&apos;s page. The customer can save, call or WhatsApp.</p>
+            <div className={styles.note}>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M6 10a4 4 0 0 1 0 4M10 8a8 8 0 0 1 0 8M14 6a12 12 0 0 1 0 12M18 4a16 16 0 0 1 0 16" />
+              </svg>
+              <span>
+                No lost business cards.
+                <br />
+                No typing numbers.
+              </span>
+            </div>
           </div>
+        </div>
+      </section>
+
+      <section className={`${styles.sees} ${styles.manager}`}>
+        <div className={styles.shapes} aria-hidden="true">
+          <i className={styles.pale} />
+          <i className={styles.blue} />
+        </div>
+        <div className={styles.seesInner}>
+          <div className={styles.seesWords}>
+            <span className={styles.label}>What you see</span>
+            <h2>
+              A list that tells you <span>who to call.</span>
+            </h2>
+            <i className={styles.rule} />
+            <p>Best leads at the top. Call or WhatsApp in one tap.</p>
+            <a href="/demo" className={styles.outline}>
+              Try the demo
+            </a>
+          </div>
+          <Phone screen={callList} alt="The manager's list of leads, each with a call button" />
         </div>
       </section>
 
