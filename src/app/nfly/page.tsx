@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import NflyNav from "./nav";
 import NflyFooter from "./footer";
 import { IconArrowRight } from "./icons";
+import { CARD_PRICE, ksh } from "@/lib/nfly/pricing";
 import styles from "./page.module.css";
 
 export const metadata: Metadata = {
@@ -42,8 +43,8 @@ export default function NflyHomePage() {
             digital experience — no apps, no waiting.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/solutions" className={styles.btn}>
-              See what's possible <IconArrowRight size={16} />
+            <Link href="/smart-sales" className={styles.btn}>
+              See Smart Sales <IconArrowRight size={16} />
             </Link>
             <Link href="/contact" className={styles.btnGhost}>
               Start a conversation
@@ -110,10 +111,6 @@ export default function NflyHomePage() {
               description="Know where your equipment is, when it was last serviced and who signed for it — tap the tag, get the history."
             />
           </div>
-
-          <Link href="/solutions" className={styles.linkInline}>
-            Explore all solutions <IconArrowRight size={14} />
-          </Link>
         </div>
       </section>
 
@@ -133,12 +130,13 @@ export default function NflyHomePage() {
                 card, capture the lead, track the follow-up.
               </p>
               <ul className={styles.spotlightPoints}>
-                <li>Works on any modern phone — no app to install</li>
+                <li>{ksh(CARD_PRICE)} per card, with up to 6 months free</li>
+                <li>Customers need no app</li>
                 <li>Every lead lands in a shared team dashboard</li>
                 <li>See which reps are connecting and who needs support</li>
               </ul>
               <Link href="/smart-sales" className={styles.btn}>
-                See how it works <IconArrowRight size={16} />
+                See packages <IconArrowRight size={16} />
               </Link>
             </div>
 

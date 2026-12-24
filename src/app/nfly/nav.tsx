@@ -7,7 +7,6 @@ import styles from "./nav.module.css";
 
 const NAV_ITEMS = [
   { href: "/", label: "Home" },
-  { href: "/solutions", label: "Solutions" },
   { href: "/smart-sales", label: "Smart Sales" },
   { href: "/contact", label: "Contact" },
 ];
