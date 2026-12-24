@@ -94,7 +94,7 @@ const COMPANIES = [
 ];
 
 /** Cards as clients get them: same card, each company's own name and colour. */
-export function CompanyCards() {
+export function CompanyCards({ caption = "Your name, your colour. These companies are made up." }: { caption?: string }) {
   return (
     <figure className={styles.deck}>
       <div>
@@ -113,7 +113,7 @@ export function CompanyCards() {
           </div>
         ))}
       </div>
-      <figcaption>Your name, your colour. These companies are made up.</figcaption>
+      <figcaption>{caption}</figcaption>
     </figure>
   );
 }

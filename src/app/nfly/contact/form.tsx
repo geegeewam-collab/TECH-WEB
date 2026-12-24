@@ -8,8 +8,8 @@ const EMAIL = "griffins@geegee.co.ke";
 const WHATSAPP = "254187133944";
 
 /**
- * The visitor fills the gaps in a message, and it opens in WhatsApp or
- * their email app, ready to send. Nothing is stored here.
+ * The message opens in WhatsApp or the visitor's email app, ready to send.
+ * Nothing is stored here.
  */
 export default function ContactForm() {
   const [opened, setOpened] = useState("");
@@ -19,7 +19,7 @@ export default function ContactForm() {
     const data = new FormData(e.currentTarget);
     const get = (k: string) => String(data.get(k) ?? "").trim();
     const company = get("company");
-    const text = `Hi NFLY, I'm ${get("name")}${company ? ` from ${company}` : ""}. I want to ${get("need").replace(/[.\s]+$/, "")}.`;
+    const text = `Hi NFLY, I'm ${get("name")}${company ? ` from ${company}` : ""}.\n\n${get("message")}`;
     const button = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
 
     if (button?.value === "email") {
@@ -33,20 +33,18 @@ export default function ContactForm() {
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
-      <div className={styles.letter}>
-        <label>
-          Hi NFLY, I&apos;m
-          <input name="name" autoComplete="name" maxLength={80} placeholder="your name" required />
-        </label>
-        <label>
-          from
-          <input name="company" autoComplete="organization" maxLength={80} placeholder="your company" />
-        </label>
-        <label>
-          I want to
-          <textarea name="need" rows={1} maxLength={600} placeholder="give my 15 agents cards" required />
-        </label>
-      </div>
+      <label>
+        Name
+        <input name="name" autoComplete="name" maxLength={80} required />
+      </label>
+      <label>
+        Company
+        <input name="company" autoComplete="organization" maxLength={80} />
+      </label>
+      <label className={styles.message}>
+        Message
+        <textarea name="message" rows={5} maxLength={800} placeholder="We have 15 agents in Nairobi and Mombasa" required />
+      </label>
       <div className={styles.send}>
         <button className={parts.primary} value="whatsapp">
           Send on WhatsApp

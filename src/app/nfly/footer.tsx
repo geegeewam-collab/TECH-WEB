@@ -4,6 +4,11 @@ import styles from "./footer.module.css";
 export default function NflyFooter() {
   return (
     <footer className={styles.footer} id="contact">
+      <svg className={styles.slope} viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M0 120V0L1200 100V120Z" fill="#031525" />
+        <path d="M700 120L840 70L1200 22V120Z" fill="#0878d5" />
+        <path d="M980 120L1200 0V120Z" fill="#ff7a00" />
+      </svg>
       <div className={styles.inner}>
         <div className={styles.brand}>
           <Link href="/" className={styles.wordmark}>

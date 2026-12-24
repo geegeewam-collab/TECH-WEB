@@ -267,6 +267,11 @@
   stroke-linecap: round;
 }
 
+/* room for the sloped footer */
+.more {
+  padding-bottom: clamp(8rem, 15vw, 12rem);
+}
+
 /* ---- Features ---- */
 .features {
   padding: clamp(3.5rem, 7vw, 6rem) var(--nfly-gutter) clamp(1rem, 3vw, 2rem);
