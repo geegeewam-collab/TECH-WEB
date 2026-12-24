@@ -48,36 +48,67 @@ export default function SmartSalesPage() {
       <NflyNav />
 
       <section className={styles.hero}>
+        <div className={styles.shapes} aria-hidden="true">
+          <i className={styles.pale} />
+          <i className={styles.navy} />
+          <i className={styles.orange} />
+        </div>
         <div className={styles.heroInner}>
-          <div>
-            <h1>Turn meetings into leads.</h1>
-            <p>One card for each agent. One list of who to call.</p>
+          <div className={styles.words}>
+            <span className={styles.when}>Available January 2027</span>
+            <h1>
+              Smart <span>Sales</span>
+            </h1>
+            <p>Every agent gets a card. You get a list of who to call.</p>
             <div className={styles.actions}>
-              <a href="#packages" className={styles.primary}>
-                See packages
+              <a href="/demo" className={styles.primary}>
+                Try the demo
               </a>
-              <a href="/demo" className={styles.outline}>
-                Demo
+              <a href="#packages" className={styles.outline}>
+                See packages
               </a>
             </div>
           </div>
-          <div className={styles.phones}>
-            <Image src={customerPage} alt="An agent's page on a phone, with a save contact button" priority sizes="280px" />
-            <Image src={callList} alt="The manager's list of leads, each with a call button" priority sizes="280px" />
-            <small>Sample data</small>
+          <div className={styles.cards} role="img" aria-label="A blue NFLY card with an agent's name and role">
+            <svg className={styles.signal} viewBox="0 0 400 400">
+              <circle cx="200" cy="200" r="95" />
+              <circle cx="200" cy="200" r="130" />
+              <circle cx="200" cy="200" r="165" />
+              <circle cx="200" cy="200" r="198" />
+            </svg>
+            <div className={styles.cardBack} />
+            <div className={styles.cardFront}>
+              <b>NFLY.</b>
+              <span>
+                Neema Wanjiku
+                <small>Senior Loan Officer</small>
+              </span>
+              <svg viewBox="0 0 48 48">
+                <circle cx="24" cy="24" r="7" />
+                <circle cx="24" cy="24" r="14" />
+                <circle cx="24" cy="24" r="21" />
+              </svg>
+            </div>
           </div>
         </div>
       </section>
 
       <section className={styles.steps}>
-        <ol className={styles.inner}>
-          {STEPS.map(([name, what]) => (
-            <li key={name}>
-              <h2>{name}</h2>
-              <p>{what}</p>
-            </li>
-          ))}
-        </ol>
+        <div className={styles.stepsInner}>
+          <ol>
+            {STEPS.map(([name, what]) => (
+              <li key={name}>
+                <h2>{name}</h2>
+                <p>{what}</p>
+              </li>
+            ))}
+          </ol>
+          <div className={styles.phones}>
+            <Image src={customerPage} alt="An agent's page on a phone, with a save contact button" sizes="280px" />
+            <Image src={callList} alt="The manager's list of leads, each with a call button" sizes="280px" />
+            <small>Sample data</small>
+          </div>
+        </div>
       </section>
 
       <Packages />

@@ -12,6 +12,8 @@ const nextConfig = {
       { source: "/ventures", destination: "/work#products", permanent: false },
       // The first sample card. Real cards live on tap.geegee.co.ke.
       { source: "/c/:code", has: [{ type: "host", value: "nfly\\..*" }], destination: "/demo#card", permanent: false },
+      { source: "/solutions", has: [{ type: "host", value: "nfly\\..*" }], destination: "/smart-sales", permanent: false },
+      { source: "/nfly/solutions", destination: "/nfly/smart-sales", permanent: false },
       { source: "/nfly/c/:code", destination: "/nfly/demo#card", permanent: false },
     ];
   },

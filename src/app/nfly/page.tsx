@@ -43,8 +43,8 @@ export default function NflyHomePage() {
             digital experience — no apps, no waiting.
           </p>
           <div className={styles.heroActions}>
-            <Link href="/solutions" className={styles.btn}>
-              See what's possible <IconArrowRight size={16} />
+            <Link href="/smart-sales" className={styles.btn}>
+              See Smart Sales <IconArrowRight size={16} />
             </Link>
             <Link href="/contact" className={styles.btnGhost}>
               Start a conversation
@@ -111,10 +111,6 @@ export default function NflyHomePage() {
               description="Know where your equipment is, when it was last serviced and who signed for it — tap the tag, get the history."
             />
           </div>
-
-          <Link href="/solutions" className={styles.linkInline}>
-            Explore all solutions <IconArrowRight size={14} />
-          </Link>
         </div>
       </section>
 
