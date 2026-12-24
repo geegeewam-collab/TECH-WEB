@@ -12,6 +12,10 @@ const nextConfig = {
       { source: "/ventures", destination: "/work#products", permanent: false },
     ];
   },
+  async rewrites() {
+    // nfly.geegee.co.ke/demo: a single static page with made-up data.
+    return [{ source: "/nfly/demo", destination: "/nfly/demo.html" }];
+  },
 };
 
 export default nextConfig;
