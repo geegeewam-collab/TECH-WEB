@@ -1,107 +1,61 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import parts from "../parts.module.css";
 import styles from "./page.module.css";
 
-const TO = "griffins@geegee.co.ke";
+const EMAIL = "griffins@geegee.co.ke";
+const WHATSAPP = "254187133944";
 
 /**
- * Enquiry form. No backend yet, so submitting opens the visitor's email
- * app with everything pre-filled and addressed to us.
+ * The visitor fills the gaps in a message, and it opens in WhatsApp or
+ * their email app, ready to send. Nothing is stored here.
  */
 export default function ContactForm() {
-  const [sent, setSent] = useState(false);
+  const [opened, setOpened] = useState("");
 
   function onSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    const name = String(data.get("name") ?? "").trim();
-    const email = String(data.get("email") ?? "").trim();
-    const company = String(data.get("company") ?? "").trim();
-    const message = String(data.get("message") ?? "").trim();
+    const get = (k: string) => String(data.get(k) ?? "").trim();
+    const company = get("company");
+    const text = `Hi NFLY, I'm ${get("name")}${company ? ` from ${company}` : ""}. I want to ${get("need").replace(/[.\s]+$/, "")}.`;
+    const button = (e.nativeEvent as SubmitEvent).submitter as HTMLButtonElement | null;
 
-    const subject = `NFLY enquiry${company ? ` — ${company}` : ""}`;
-    const body = [
-      message,
-      "",
-      "—",
-      `Name: ${name}`,
-      `Email: ${email}`,
-      company ? `Company: ${company}` : "",
-    ]
-      .filter((l, i, a) => l !== "" || a[i - 1] !== "")
-      .join("\n");
-
-    setSent(true);
-    window.location.href = `mailto:${TO}?subject=${encodeURIComponent(
-      subject,
-    )}&body=${encodeURIComponent(body)}`;
+    if (button?.value === "email") {
+      setOpened(`Your email app should open. If it doesn't, write to ${EMAIL}.`);
+      window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent("NFLY enquiry")}&body=${encodeURIComponent(text)}`;
+    } else {
+      setOpened("WhatsApp should open with your message. Press send there.");
+      window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
+    }
   }
 
   return (
     <form className={styles.form} onSubmit={onSubmit}>
-      <div className={styles.fieldGroup}>
-        <label htmlFor="name" className={styles.fieldLabel}>
-          Name
+      <div className={styles.letter}>
+        <label>
+          Hi NFLY, I&apos;m
+          <input name="name" autoComplete="name" maxLength={80} placeholder="your name" required />
         </label>
-        <input
-          id="name"
-          name="name"
-          type="text"
-          autoComplete="name"
-          className={styles.input}
-          placeholder="Your name"
-          required
-        />
-      </div>
-      <div className={styles.fieldGroup}>
-        <label htmlFor="email" className={styles.fieldLabel}>
-          Email
+        <label>
+          from
+          <input name="company" autoComplete="organization" maxLength={80} placeholder="your company" />
         </label>
-        <input
-          id="email"
-          name="email"
-          type="email"
-          autoComplete="email"
-          className={styles.input}
-          placeholder="you@company.com"
-          required
-        />
-      </div>
-      <div className={styles.fieldGroup}>
-        <label htmlFor="company" className={styles.fieldLabel}>
-          Company
+        <label>
+          I want to
+          <textarea name="need" rows={1} maxLength={600} placeholder="give my 15 agents cards" required />
         </label>
-        <input
-          id="company"
-          name="company"
-          type="text"
-          autoComplete="organization"
-          className={styles.input}
-          placeholder="Your company"
-        />
       </div>
-      <div className={styles.fieldGroup}>
-        <label htmlFor="message" className={styles.fieldLabel}>
-          Message
-        </label>
-        <textarea
-          id="message"
-          name="message"
-          className={styles.textarea}
-          rows={4}
-          placeholder="What problem are you trying to solve? What does your business do?"
-          required
-        />
+      <div className={styles.send}>
+        <button className={parts.primary} value="whatsapp">
+          Send on WhatsApp
+        </button>
+        <button className={parts.outline} value="email">
+          Send by email
+        </button>
       </div>
-      <button type="submit" className={styles.submitBtn}>
-        Send message
-      </button>
-      <p className={styles.formNote} role="status">
-        {sent
-          ? `Opening your email app with your message. If nothing opens, write to ${TO} or message us on WhatsApp.`
-          : "Sending opens your email app with your message ready to go."}
-      </p>
+      <p role="status">{opened}</p>
     </form>
   );
 }

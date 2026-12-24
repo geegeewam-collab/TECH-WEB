@@ -7,7 +7,7 @@
 }
 
 .inner {
-  max-width: var(--nfly-max);
+  max-width: calc(var(--nfly-max) - 2 * var(--nfly-gutter));
   margin: 0 auto;
   display: flex;
   flex-wrap: wrap;
@@ -73,7 +73,7 @@
 }
 
 .bar {
-  max-width: var(--nfly-max);
+  max-width: calc(var(--nfly-max) - 2 * var(--nfly-gutter));
   margin: 0 auto;
   padding-top: 1.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.12);
