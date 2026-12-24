@@ -23,14 +23,14 @@ export const metadata: Metadata = {
 };
 
 const LEADS = [
-  ["Ann Wairimu", "Came back", "KSh 300,000"],
-  ["Francis Gitau", "Qualified", "KSh 80,000"],
-  ["Rose Atieno", "Saved the contact", "KSh 50,000"],
+  ["Ann Wairimu", "Business loan", "Came back"],
+  ["Francis Gitau", "Logbook loan", "Pressed WhatsApp"],
+  ["Rose Atieno", "Emergency loan", "Pressed Call"],
 ];
 const FEATURES = [
   { icon: "card", title: "One card, always current", text: "Change a number or role once. The next tap shows it.", href: "/demo#team" },
-  { icon: "chart", title: "Leads that don't get lost", text: "Every number joins your list, with a reminder to call.", href: "/demo#leads" },
-  { icon: "team", title: "See how your team performs", text: "Taps, leads and sales for each agent.", href: "/demo#performance" },
+  { icon: "chart", title: "Leads that don't get lost", text: "Every number joins your list and stays there until you call.", href: "/demo#leads" },
+  { icon: "team", title: "See how your team performs", text: "Taps and leads for each agent, and the sales you mark.", href: "/demo#performance" },
   { icon: "tap", title: "Tap or scan", text: "Most phones tap. The rest scan the code on the back.", href: "/demo#card" },
 ] as const;
 
@@ -39,7 +39,7 @@ const INCLUDED = [
   "Your own questions",
   "Agents confirmed by you",
   "Best leads first",
-  "Follow-up reminders",
+  "Follow-up list",
   "Results by agent",
 ];
 
@@ -109,17 +109,17 @@ export default function SmartSalesPage() {
           </div>
           <figure>
             <p>
-              17 people are waiting. They asked for
-              <b>KSh 1,040,000</b>
+              <b>17 people</b>
+              waiting for your call
             </p>
             <ol>
-              {LEADS.map(([name, why, amount]) => (
+              {LEADS.map(([name, wants, why]) => (
                 <li key={name}>
                   <div>
                     <b>{name}</b>
-                    <span>{why}</span>
+                    <span>{wants}</span>
                   </div>
-                  <strong>{amount}</strong>
+                  <em>{why}</em>
                   <svg viewBox="0 0 24 24" aria-hidden="true">
                     <path d="M5 3h4l2 5-2.500 2a12 12 0 0 0 5.500 5.500L16 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 5a2 2 0 0 1 2-2z" />
                   </svg>

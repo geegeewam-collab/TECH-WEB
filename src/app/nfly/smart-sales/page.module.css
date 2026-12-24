@@ -228,7 +228,7 @@
 
 .list figure p b {
   display: block;
-  margin-top: 4px;
+  margin-bottom: 6px;
   color: #fff;
   font-size: clamp(2.6rem, 1.8rem + 3.4vw, 4.2rem);
   line-height: 1.05;
@@ -254,15 +254,14 @@
   border-bottom: 1px solid #2b4761;
 }
 
-.list b,
-.list strong {
+.list b {
   font: 600 clamp(1.25rem, 1rem + 0.9vw, 1.7rem) / 1.2 var(--nfly-font-display);
   letter-spacing: -0.03em;
 }
 
-.list strong {
-  font-size: clamp(1.05rem, 0.9rem + 0.6vw, 1.3rem);
-  white-space: nowrap;
+.list li em {
+  font-style: normal;
+  text-align: right;
 }
 
 .list li span {
